@@ -226,28 +226,15 @@ function internalCreateDateTimeFormat(dtf, locale, options, required) {
   // be lazily created only when needed, using the locale and options provided.
   // But it's possible for callers to mutate those inputs before lazy creation
   // happens. For this reason, we clone the inputs instead of caching the
-  // original objects. To avoid the complexity of deep cloning any inputs that
-  // are themselves objects (e.g. the locales array, or options property values
-  // that will be coerced to strings), we rely on `resolvedOptions()` to do the
-  // coercion and cloning for us. Unfortunately, we can't just use the resolved
-  // options as-is because our options-amending logic adds additional fields if
-  // the user doesn't supply any unit fields like year, month, day, hour, etc.
-  // Therefore, we limit the properties in the clone to properties that were
-  // present in the original input.
-  if (hasOptions) {
-    const clonedResolved = ObjectAssign(ObjectCreate(null), ro);
-    for (const prop in clonedResolved) {
-      if (!ES.HasOwnProperty(options, prop)) delete clonedResolved[prop];
-    }
-    // hour12/hourCycle don't show up in resolvedOptions() unless the chosen
-    // format includes an hour component, so copy them explicitly in case they
-    // would otherwise be lost
-    clonedResolved.hour12 = options.hour12;
-    clonedResolved.hourCycle = options.hourCycle;
-    SetSlot(dtf, OPTIONS, clonedResolved);
-  } else {
-    SetSlot(dtf, OPTIONS, options);
-  }
+  // original objects. The clone above is already such a copy: it is a
+  // null-prototype object holding every option the caller supplied, coerced to
+  // the values the Intl.DateTimeFormat constructor would coerce them to. Use it
+  // as-is. Rebuilding the options from `resolvedOptions()` instead would
+  // replace the requested widths with the widths of the pattern the locale
+  // picked (e.g. `month: 'long'` becomes `month: 'numeric'` in zh-CN, because
+  // the `y年M月d日` pattern is numeric), so the lazily created format would
+  // ignore what the caller asked for.
+  SetSlot(dtf, OPTIONS, options);
 
   SetSlot(dtf, LOCALE, ro.locale);
   SetSlot(dtf, ORIGINAL, original);

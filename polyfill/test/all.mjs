@@ -21,6 +21,9 @@ import './timeduration.mjs';
 
 import './monthcode.mjs';
 
+// Intl formatting of Temporal types
+import './intl.mjs';
+
 Promise.resolve()
   .then(() => {
     return Demitasse.report(Pretty.reporter);
