@@ -512,7 +512,7 @@
 
 	var needsEval = {};
 
-	var TypedArray = typeof Uint8Array === 'undefined' || !getProto ? undefined$1 : getProto(Uint8Array);
+	var TypedArray$1 = typeof Uint8Array === 'undefined' || !getProto ? undefined$1 : getProto(Uint8Array);
 
 	var INTRINSICS$1 = {
 		__proto__: null,
@@ -574,7 +574,7 @@
 		'%Symbol%': hasSymbols$2 ? Symbol : undefined$1,
 		'%SyntaxError%': $SyntaxError,
 		'%ThrowTypeError%': ThrowTypeError,
-		'%TypedArray%': TypedArray,
+		'%TypedArray%': TypedArray$1,
 		'%TypeError%': $TypeError$9,
 		'%Uint8Array%': typeof Uint8Array === 'undefined' ? undefined$1 : Uint8Array,
 		'%Uint8ClampedArray%': typeof Uint8ClampedArray === 'undefined' ? undefined$1 : Uint8ClampedArray,
@@ -831,14 +831,14 @@
 	var callBindBasic = callBindApplyHelpers;
 
 	/** @type {(thisArg: string, searchString: string, position?: number) => number} */
-	var $indexOf = callBindBasic([GetIntrinsic$7('%String.prototype.indexOf%')]);
+	var $indexOf$1 = callBindBasic([GetIntrinsic$7('%String.prototype.indexOf%')]);
 
 	/** @type {import('.')} */
 	var callBound$5 = function callBoundIntrinsic(name, allowMissing) {
 		/* eslint no-extra-parens: 0 */
 
 		var intrinsic = /** @type {(this: unknown, ...args: unknown[]) => unknown} */ (GetIntrinsic$7(name, !!allowMissing));
-		if (typeof intrinsic === 'function' && $indexOf(name, '.prototype.') > -1) {
+		if (typeof intrinsic === 'function' && $indexOf$1(name, '.prototype.') > -1) {
 			return callBindBasic(/** @type {const} */ ([intrinsic]));
 		}
 		return intrinsic;
@@ -879,303 +879,211 @@
 
 	var Call$1 = /*@__PURE__*/getDefaultExportFromCjs(Call);
 
-	var _IntlDurationFormat$p;
-	const Array$1 = globalThis.Array,
-	  BigInt$1 = globalThis.BigInt,
-	  Date$1 = globalThis.Date,
-	  Map$1 = globalThis.Map,
-	  Number$1 = globalThis.Number,
-	  Object$1 = globalThis.Object,
-	  RegExp$1 = globalThis.RegExp,
-	  Set$1 = globalThis.Set,
-	  String$1 = globalThis.String,
-	  Symbol$1 = globalThis.Symbol,
-	  WeakMap$1 = globalThis.WeakMap;
-	const Error$1 = globalThis.Error,
-	  RangeError$1 = globalThis.RangeError,
-	  SyntaxError$1 = globalThis.SyntaxError,
-	  TypeError$1 = globalThis.TypeError;
-	const Intl$1 = globalThis.Intl,
-	  JSON$1 = globalThis.JSON,
-	  Math$1 = globalThis.Math;
-	const ObjectAssign = Object$1.assign,
-	  ObjectCreate = Object$1.create,
-	  ObjectGetOwnPropertyDescriptor = Object$1.getOwnPropertyDescriptor,
-	  ObjectGetOwnPropertyNames = Object$1.getOwnPropertyNames,
-	  ObjectDefineProperty = Object$1.defineProperty,
-	  ObjectDefineProperties = Object$1.defineProperties,
-	  ObjectEntries = Object$1.entries,
-	  ObjectHasOwn = Object$1.hasOwn,
-	  ObjectKeys = Object$1.keys;
-	const ArrayFrom = Array$1.from,
-	  _Array$prototype = Array$1.prototype,
-	  ArrayPrototypeConcat = _Array$prototype.concat,
-	  ArrayPrototypeFilter = _Array$prototype.filter,
-	  ArrayPrototypeEvery = _Array$prototype.every,
-	  ArrayPrototypeFind = _Array$prototype.find,
-	  ArrayPrototypeFindIndex = _Array$prototype.findIndex,
-	  ArrayPrototypeFlatMap = _Array$prototype.flatMap,
-	  ArrayPrototypeForEach = _Array$prototype.forEach,
-	  ArrayPrototypeIncludes = _Array$prototype.includes,
-	  ArrayPrototypeIndexOf = _Array$prototype.indexOf,
-	  ArrayPrototypeJoin = _Array$prototype.join,
-	  ArrayPrototypeMap = _Array$prototype.map,
-	  ArrayPrototypePush = _Array$prototype.push,
-	  ArrayPrototypeReduce = _Array$prototype.reduce,
-	  ArrayPrototypeSlice = _Array$prototype.slice,
-	  ArrayPrototypeSort = _Array$prototype.sort;
-	const DateNow = Date$1.now,
-	  _Date$prototype = Date$1.prototype,
-	  DatePrototypeGetUTCFullYear = _Date$prototype.getUTCFullYear,
-	  DatePrototypeGetUTCMonth = _Date$prototype.getUTCMonth,
-	  DatePrototypeGetUTCDate = _Date$prototype.getUTCDate,
-	  DatePrototypeGetUTCHours = _Date$prototype.getUTCHours,
-	  DatePrototypeGetUTCMinutes = _Date$prototype.getUTCMinutes,
-	  DatePrototypeGetUTCSeconds = _Date$prototype.getUTCSeconds,
-	  DatePrototypeGetUTCMilliseconds = _Date$prototype.getUTCMilliseconds,
-	  DatePrototypeToLocaleDateString = _Date$prototype.toLocaleDateString,
-	  DatePrototypeValueOf = _Date$prototype.valueOf,
-	  DateUTC = Date$1.UTC;
-	const IntlSupportedValuesOf = Intl$1.supportedValuesOf,
-	  IntlDateTimeFormat = Intl$1.DateTimeFormat,
-	  IntlDurationFormat = Intl$1.DurationFormat,
-	  IntlNumberFormat = Intl$1.NumberFormat;
-	const _ref = ObjectGetOwnPropertyDescriptor((IntlDateTimeFormat === null || IntlDateTimeFormat === void 0 ? void 0 : IntlDateTimeFormat.prototype) || ObjectCreate(null), 'format') || ObjectCreate(null),
-	  IntlDateTimeFormatPrototypeGetFormat = _ref.get;
-	const _ref2 = (IntlDateTimeFormat === null || IntlDateTimeFormat === void 0 ? void 0 : IntlDateTimeFormat.prototype) || ObjectCreate(null),
-	  IntlDateTimeFormatPrototypeFormatRange = _ref2.formatRange,
-	  IntlDateTimeFormatPrototypeFormatRangeToParts = _ref2.formatRangeToParts,
-	  IntlDateTimeFormatPrototypeFormatToParts = _ref2.formatToParts,
-	  IntlDateTimeFormatPrototypeResolvedOptions = _ref2.resolvedOptions;
-	const IntlDurationFormatPrototype = (_IntlDurationFormat$p = IntlDurationFormat === null || IntlDurationFormat === void 0 ? void 0 : IntlDurationFormat.prototype) !== null && _IntlDurationFormat$p !== void 0 ? _IntlDurationFormat$p : ObjectCreate(null);
-	const IntlDurationFormatPrototypeFormat = IntlDurationFormatPrototype.format,
-	  IntlDurationFormatPrototypeFormatToParts = IntlDurationFormatPrototype.formatToParts,
-	  IntlDurationFormatPrototypeResolvedOptions = IntlDurationFormatPrototype.resolvedOptions;
-	const _ref3 = ObjectGetOwnPropertyDescriptor((IntlNumberFormat === null || IntlNumberFormat === void 0 ? void 0 : IntlNumberFormat.prototype) || ObjectCreate(null), 'format') || ObjectCreate(null),
-	  IntlNumberFormatPrototypeGetFormat = _ref3.get;
-	const JSONStringify = JSON$1.stringify;
-	const _Map$prototype = Map$1.prototype,
-	  MapPrototypeEntries = _Map$prototype.entries,
-	  MapPrototypeGet = _Map$prototype.get,
-	  MapPrototypeHas = _Map$prototype.has,
-	  MapPrototypeSet = _Map$prototype.set;
-	const MathAbs = Math$1.abs,
-	  MathCeil = Math$1.ceil,
-	  MathFloor = Math$1.floor,
-	  MathLog10 = Math$1.log10,
-	  MathMax = Math$1.max,
-	  MathMin = Math$1.min,
-	  MathRound = Math$1.round,
-	  MathSign = Math$1.sign,
-	  MathTrunc = Math$1.trunc;
-	const NumberMaxSafeInteger = Number$1.MAX_SAFE_INTEGER,
-	  NumberIsFinite = Number$1.isFinite,
-	  NumberIsInteger = Number$1.isInteger,
-	  NumberIsNaN = Number$1.isNaN,
-	  NumberIsSafeInteger = Number$1.isSafeInteger,
-	  NumberParseInt = Number$1.parseInt,
-	  _Number$prototype = Number$1.prototype,
-	  NumberPrototypeToPrecision = _Number$prototype.toPrecision,
-	  NumberPrototypeToString = _Number$prototype.toString;
-	const _RegExp$prototype = RegExp$1.prototype,
-	  RegExpPrototypeExec = _RegExp$prototype.exec,
-	  RegExpPrototypeTest = _RegExp$prototype.test;
-	const _Set$prototype = Set$1.prototype,
-	  SetPrototypeAdd = _Set$prototype.add,
-	  SetPrototypeHas = _Set$prototype.has,
-	  SetPrototypeValues = _Set$prototype.values;
-	const StringFromCharCode = String$1.fromCharCode,
-	  _String$prototype = String$1.prototype,
-	  StringPrototypeCharCodeAt = _String$prototype.charCodeAt,
-	  StringPrototypeEndsWith = _String$prototype.endsWith,
-	  StringPrototypeMatch = _String$prototype.match,
-	  StringPrototypeNormalize = _String$prototype.normalize,
-	  StringPrototypePadStart = _String$prototype.padStart,
-	  StringPrototypeRepeat = _String$prototype.repeat,
-	  StringPrototypeReplace = _String$prototype.replace,
-	  StringPrototypeSlice = _String$prototype.slice,
-	  StringPrototypeSplit = _String$prototype.split,
-	  StringPrototypeStartsWith = _String$prototype.startsWith,
-	  StringPrototypeToLowerCase = _String$prototype.toLowerCase,
-	  StringPrototypeToUpperCase = _String$prototype.toUpperCase;
-	const SymbolIterator = Symbol$1.iterator,
-	  SymbolFor = Symbol$1.for,
-	  SymbolToStringTag = Symbol$1.toStringTag;
-	const _WeakMap$prototype = WeakMap$1.prototype,
-	  WeakMapPrototypeGet = _WeakMap$prototype.get,
-	  WeakMapPrototypeSet = _WeakMap$prototype.set;
+	// Constructor Properties of the Global Object
+	const {
+	  Array: Array$1,
+	  BigInt: BigInt$1,
+	  Date: Date$1,
+	  Function: Function$1,
+	  Map: Map$1,
+	  Number: Number$1,
+	  Object: Object$1,
+	  Promise: Promise$1,
+	  RegExp: RegExp$1,
+	  Set: Set$1,
+	  String: String$1,
+	  Symbol: Symbol$1,
+	  WeakMap: WeakMap$1,
+	  WeakSet: WeakSet$1
+	} = globalThis;
+
+	// Error constructors
+	const {
+	  Error: Error$1,
+	  RangeError: RangeError$1,
+	  SyntaxError: SyntaxError$1,
+	  TypeError: TypeError$1
+	} = globalThis;
+
+	// Other Properties of the Global Object
+	const {
+	  Intl: Intl$1,
+	  JSON: JSON$1,
+	  Math: Math$1,
+	  Reflect: Reflect$1
+	} = globalThis;
+	const {
+	  assign: ObjectAssign,
+	  create: ObjectCreate,
+	  getOwnPropertyDescriptor: ObjectGetOwnPropertyDescriptor,
+	  getOwnPropertyNames: ObjectGetOwnPropertyNames,
+	  defineProperty: ObjectDefineProperty,
+	  defineProperties: ObjectDefineProperties,
+	  entries: ObjectEntries,
+	  hasOwn: ObjectHasOwn,
+	  keys: ObjectKeys
+	} = Object$1;
+	const {
+	  from: ArrayFrom,
+	  prototype: {
+	    filter: ArrayPrototypeFilter,
+	    every: ArrayPrototypeEvery,
+	    find: ArrayPrototypeFind,
+	    findIndex: ArrayPrototypeFindIndex,
+	    flatMap: ArrayPrototypeFlatMap,
+	    forEach: ArrayPrototypeForEach,
+	    includes: ArrayPrototypeIncludes,
+	    indexOf: ArrayPrototypeIndexOf,
+	    join: ArrayPrototypeJoin,
+	    map: ArrayPrototypeMap,
+	    push: ArrayPrototypePush,
+	    reduce: ArrayPrototypeReduce,
+	    slice: ArrayPrototypeSlice,
+	    sort: ArrayPrototypeSort
+	  }
+	} = Array$1;
+	const {
+	  now: DateNow,
+	  prototype: {
+	    getTime: DatePrototypeGetTime,
+	    getUTCFullYear: DatePrototypeGetUTCFullYear,
+	    getUTCMonth: DatePrototypeGetUTCMonth,
+	    getUTCDate: DatePrototypeGetUTCDate,
+	    getUTCHours: DatePrototypeGetUTCHours,
+	    getUTCMinutes: DatePrototypeGetUTCMinutes,
+	    getUTCSeconds: DatePrototypeGetUTCSeconds,
+	    getUTCMilliseconds: DatePrototypeGetUTCMilliseconds,
+	    setUTCFullYear: DatePrototypeSetUTCFullYear,
+	    setUTCMonth: DatePrototypeSetUTCMonth,
+	    setUTCDate: DatePrototypeSetUTCDate,
+	    setUTCHours: DatePrototypeSetUTCHours,
+	    setUTCMinutes: DatePrototypeSetUTCMinutes,
+	    setUTCSeconds: DatePrototypeSetUTCSeconds,
+	    setUTCMilliseconds: DatePrototypeSetUTCMilliseconds,
+	    toLocaleDateString: DatePrototypeToLocaleDateString,
+	    valueOf: DatePrototypeValueOf
+	  }
+	} = Date$1;
+	const {
+	  supportedValuesOf: IntlSupportedValuesOf,
+	  DateTimeFormat: IntlDateTimeFormat,
+	  DurationFormat: IntlDurationFormat,
+	  NumberFormat: IntlNumberFormat
+	} = Intl$1;
+	const {
+	  get: IntlDateTimeFormatPrototypeGetFormat
+	} = ObjectGetOwnPropertyDescriptor(IntlDateTimeFormat?.prototype || ObjectCreate(null), 'format') || ObjectCreate(null);
+	const {
+	  formatRange: IntlDateTimeFormatPrototypeFormatRange,
+	  formatRangeToParts: IntlDateTimeFormatPrototypeFormatRangeToParts,
+	  formatToParts: IntlDateTimeFormatPrototypeFormatToParts,
+	  resolvedOptions: IntlDateTimeFormatPrototypeResolvedOptions
+	} = IntlDateTimeFormat?.prototype || ObjectCreate(null);
+	const IntlDurationFormatPrototype = IntlDurationFormat?.prototype ?? ObjectCreate(null);
+	const {
+	  format: IntlDurationFormatPrototypeFormat,
+	  formatToParts: IntlDurationFormatPrototypeFormatToParts,
+	  resolvedOptions: IntlDurationFormatPrototypeResolvedOptions
+	} = IntlDurationFormatPrototype;
+	const {
+	  get: IntlNumberFormatPrototypeGetFormat
+	} = ObjectGetOwnPropertyDescriptor(IntlNumberFormat?.prototype || ObjectCreate(null), 'format') || ObjectCreate(null);
+	const {
+	  stringify: JSONStringify
+	} = JSON$1;
+	const {
+	  prototype: {
+	    entries: MapPrototypeEntries,
+	    get: MapPrototypeGet,
+	    has: MapPrototypeHas,
+	    set: MapPrototypeSet
+	  }
+	} = Map$1;
+	const {
+	  abs: MathAbs,
+	  ceil: MathCeil,
+	  floor: MathFloor,
+	  log10: MathLog10,
+	  max: MathMax,
+	  min: MathMin,
+	  round: MathRound,
+	  sign: MathSign,
+	  trunc: MathTrunc
+	} = Math$1;
+	const {
+	  MAX_SAFE_INTEGER: NumberMaxSafeInteger,
+	  isFinite: NumberIsFinite,
+	  isInteger: NumberIsInteger,
+	  isNaN: NumberIsNaN,
+	  isSafeInteger: NumberIsSafeInteger,
+	  parseInt: NumberParseInt,
+	  prototype: {
+	    toPrecision: NumberPrototypeToPrecision,
+	    toString: NumberPrototypeToString
+	  }
+	} = Number$1;
+	const {
+	  prototype: {
+	    exec: RegExpPrototypeExec,
+	    test: RegExpPrototypeTest
+	  }
+	} = RegExp$1;
+	const {
+	  prototype: {
+	    add: SetPrototypeAdd,
+	    has: SetPrototypeHas,
+	    values: SetPrototypeValues
+	  }
+	} = Set$1;
+	const {
+	  fromCharCode: StringFromCharCode,
+	  prototype: {
+	    charCodeAt: StringPrototypeCharCodeAt,
+	    endsWith: StringPrototypeEndsWith,
+	    indexOf: StringPrototypeIndexOf,
+	    match: StringPrototypeMatch,
+	    normalize: StringPrototypeNormalize,
+	    padStart: StringPrototypePadStart,
+	    repeat: StringPrototypeRepeat,
+	    replace: StringPrototypeReplace,
+	    slice: StringPrototypeSlice,
+	    split: StringPrototypeSplit,
+	    startsWith: StringPrototypeStartsWith,
+	    toLowerCase: StringPrototypeToLowerCase,
+	    toUpperCase: StringPrototypeToUpperCase
+	  }
+	} = String$1;
+	const {
+	  iterator: SymbolIterator,
+	  for: SymbolFor,
+	  toStringTag: SymbolToStringTag
+	} = Symbol$1;
+	const {
+	  prototype: {
+	    get: WeakMapPrototypeGet,
+	    set: WeakMapPrototypeSet
+	  }
+	} = WeakMap$1;
 	const MapIterator = Call$1(MapPrototypeEntries, new Map$1(), []);
 	const MapIteratorPrototypeNext = MapIterator.next;
 	const SetIterator = Call$1(SetPrototypeValues, new Set$1(), []);
 	const SetIteratorPrototypeNext = SetIterator.next;
-	const console$1 = globalThis.console,
-	  performance$1 = globalThis.performance;
-	const warn = console$1.warn;
+	const {
+	  console: console$1,
+	  performance: performance$1
+	} = globalThis;
+	const {
+	  log: log$1,
+	  warn
+	} = console$1;
 	const now = performance$1 && performance$1.now ? performance$1.now.bind(performance$1) : Date$1.now;
 
-	function _arrayLikeToArray(r, a) {
-	  (null == a || a > r.length) && (a = r.length);
-	  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-	  return n;
-	}
-	function _arrayWithHoles(r) {
-	  if (Array.isArray(r)) return r;
-	}
-	function _defineProperty(e, r, t) {
-	  return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
-	    value: t,
-	    enumerable: !0,
-	    configurable: !0,
-	    writable: !0
-	  }) : e[r] = t, e;
-	}
-	function _inherits(t, e) {
-	  if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function");
-	  t.prototype = Object.create(e && e.prototype, {
-	    constructor: {
-	      value: t,
-	      writable: !0,
-	      configurable: !0
-	    }
-	  }), Object.defineProperty(t, "prototype", {
-	    writable: !1
-	  }), e && _setPrototypeOf(t, e);
-	}
-	function _iterableToArrayLimit(r, l) {
-	  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-	  if (null != t) {
-	    var e,
-	      n,
-	      i,
-	      u,
-	      a = [],
-	      f = !0,
-	      o = !1;
-	    try {
-	      if (i = (t = t.call(r)).next, 0 === l) {
-	        if (Object(t) !== t) return;
-	        f = !1;
-	      } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0);
-	    } catch (r) {
-	      o = !0, n = r;
-	    } finally {
-	      try {
-	        if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return;
-	      } finally {
-	        if (o) throw n;
-	      }
-	    }
-	    return a;
-	  }
-	}
-	function _nonIterableRest() {
-	  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-	}
-	function ownKeys$1(e, r) {
-	  var t = Object.keys(e);
-	  if (Object.getOwnPropertySymbols) {
-	    var o = Object.getOwnPropertySymbols(e);
-	    r && (o = o.filter(function (r) {
-	      return Object.getOwnPropertyDescriptor(e, r).enumerable;
-	    })), t.push.apply(t, o);
-	  }
-	  return t;
-	}
-	function _objectSpread2(e) {
-	  for (var r = 1; r < arguments.length; r++) {
-	    var t = null != arguments[r] ? arguments[r] : {};
-	    r % 2 ? ownKeys$1(Object(t), !0).forEach(function (r) {
-	      _defineProperty(e, r, t[r]);
-	    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$1(Object(t)).forEach(function (r) {
-	      Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
-	    });
-	  }
-	  return e;
-	}
-	function _setPrototypeOf(t, e) {
-	  return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) {
-	    return t.__proto__ = e, t;
-	  }, _setPrototypeOf(t, e);
-	}
-	function _slicedToArray(r, e) {
-	  return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
-	}
-	function _toPrimitive(t, r) {
-	  if ("object" != typeof t || !t) return t;
-	  var e = t[Symbol.toPrimitive];
-	  if (void 0 !== e) {
-	    var i = e.call(t, r || "default");
-	    if ("object" != typeof i) return i;
-	    throw new TypeError("@@toPrimitive must return a primitive value.");
-	  }
-	  return ("string" === r ? String : Number)(t);
-	}
-	function _toPropertyKey(t) {
-	  var i = _toPrimitive(t, "string");
-	  return "symbol" == typeof i ? i : i + "";
-	}
-	function _unsupportedIterableToArray(r, a) {
-	  if (r) {
-	    if ("string" == typeof r) return _arrayLikeToArray(r, a);
-	    var t = {}.toString.call(r).slice(8, -1);
-	    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-	  }
-	}
-	function _wrapRegExp() {
-	  _wrapRegExp = function (e, r) {
-	    return new BabelRegExp(e, void 0, r);
-	  };
-	  var e = RegExp.prototype,
-	    r = new WeakMap();
-	  function BabelRegExp(e, t, p) {
-	    var o = RegExp(e, t);
-	    return r.set(o, p || r.get(e)), _setPrototypeOf(o, BabelRegExp.prototype);
-	  }
-	  function buildGroups(e, t) {
-	    var p = r.get(t);
-	    return Object.keys(p).reduce(function (r, t) {
-	      var o = p[t];
-	      if ("number" == typeof o) r[t] = e[o];else {
-	        for (var i = 0; void 0 === e[o[i]] && i + 1 < o.length;) i++;
-	        r[t] = e[o[i]];
-	      }
-	      return r;
-	    }, Object.create(null));
-	  }
-	  return _inherits(BabelRegExp, RegExp), BabelRegExp.prototype.exec = function (r) {
-	    var t = e.exec.call(this, r);
-	    if (t) {
-	      t.groups = buildGroups(t, this);
-	      var p = t.indices;
-	      p && (p.groups = buildGroups(p, this));
-	    }
-	    return t;
-	  }, BabelRegExp.prototype[Symbol.replace] = function (t, p) {
-	    if ("string" == typeof p) {
-	      var o = r.get(this);
-	      return e[Symbol.replace].call(this, t, p.replace(/\$<([^>]+)(>|$)/g, function (e, r, t) {
-	        if ("" === t) return e;
-	        var p = o[r];
-	        return Array.isArray(p) ? "$" + p.join("$") : "number" == typeof p ? "$" + p : "";
-	      }));
-	    }
-	    if ("function" == typeof p) {
-	      var i = this;
-	      return e[Symbol.replace].call(this, t, function () {
-	        var e = arguments;
-	        return "object" != typeof e[e.length - 1] && (e = [].slice.call(e)).push(buildGroups(e, i)), p.apply(this, e);
-	      });
-	    }
-	    return e[Symbol.replace].call(this, t, p);
-	  }, _wrapRegExp.apply(this, arguments);
-	}
-
 	function assert(condition, message) {
-	  if (!condition) throw new Error$1("assertion failure: ".concat(message));
+	  if (!condition) throw new Error$1(`assertion failure: ${message}`);
 	}
 	function assertNotReached(message) {
-	  const reason = message ? " because ".concat(message) : '';
-	  throw new Error$1("assertion failure: code should not be reached".concat(reason));
+	  const reason = message ? ` because ${message}` : '';
+	  throw new Error$1(`assertion failure: code should not be reached${reason}`);
 	}
 
 	/** @type {import('./isObject')} */
@@ -5171,14 +5079,124 @@
 
 	var util_inspect = require$$0.inspect;
 
+	/*
+	 * generated by `npm run generate:string-width`; do not edit.
+	 * display widths of code points, as computed by node's ICU-based `getStringWidth`, for Unicode 17.0.
+	 * every code point not in a range has width 1. each comma-separated range is: its width, then (in base 36) the gap since the previous range ended, a dot, and its length minus 1.
+	 */
+
+	var $join$1 = Array.prototype.join;
+
+	var stringWidthRanges = $join$1.call([
+	    '00.v,02n.w,0gw.33,07n.6,07b.18,01.0,01.1,01.1,01.0,01k.5,0a.a,01.0,01a.k,0g.0,02t.7,01.5,02.1,01.3,',
+	    '0x.0,01.0,0u.q,02j.a,01m.8,09.0,0o.3,01.8,01.2,01.4,017.2,01g.1,05.8,016.1k,01j.0,01.0,04.7,04.0,',
+	    '03.6,0a.1,0t.0,01m.0,04.3,08.0,0k.1,0q.0,02.1,01l.0,04.1,04.1,02.2,03.0,0u.1,03.0,0b.1,01l.0,04.4,',
+	    '01.1,04.0,0k.1,0m.5,01.0,01m.0,02.0,01.3,08.0,07.1,0b.1,0u.0,01p.0,0c.0,01e.0,03.0,01j.0,01.2,05.2,',
+	    '01.3,07.1,0b.1,0t.0,01m.0,02.0,06.0,05.1,0k.1,0s.1,01l.1,04.3,08.0,0k.1,0t.0,020.0,07.2,01.0,02i.0,',
+	    '02.6,0c.7,02q.0,02.8,0b.6,021.1,0r.0,01.0,01.0,01j.d,01.4,01.1,05.a,01.z,09.0,02u.3,01.5,01.1,02.1,',
+	    '0p.1,04.2,0g.3,0d.0,02.1,06.0,0f.0,22q.2n,0e5.2,0qa.2,0t.1,0u.1,0u.1,01s.1,01.6,08.0,02.a,09.0,',
+	    '019.4,039.1,0y.0,03a.2,04.1,09.0,06.2,063.1,02.0,01m.0,01.6,01.0,01.0,02.7,06.9,02.0,01c.19,02.b,',
+	    '0k.3,01c.0,01.4,01.0,05.0,014.8,0c.1,0w.3,02.1,01.2,01k.0,01.1,03.0,01.2,01m.7,02.1,048.2,01.c,01.6,',
+	    '04.0,06.0,03.1,05i.1r,0ej.4,0q.4,01d.4,01.9,02o.w,2fd.1,2d.1,25a.3,23.0,22.0,2eh.1,2l.1,2q.7,2g.b,',
+	    '217.0,2a.5,23.0,2d.0,28.1,2h.1,25.1,28.0,25.0,2l.0,27.1,21.0,24.0,22.0,27.0,24.1,2s.0,2z.0,21.0,',
+	    '24.2,21.0,21p.2,2o.0,2e.0,2nv.1,21f.0,24.0,0bd.2,03x.0,02o.v,23k.p,21.2g,2c.5x,2q.26,22.2d,22.2u,',
+	    '25.16,21.2l,21.2d,29.1b,21.13,28.mkc,23.1i,0bs.3,01.9,0w.1,028.1,07k.0,03.0,04.0,0p.1,05.0,047.1,',
+	    '0q.h,0d.0,012.7,0p.a,2e.s,03.2,01c.0,02.3,02.1,013.0,01v.5,02.1,02.1,0c.0,08.0,01b.0,01f.0,01.2,',
+	    '02.1,05.1,01.0,016.1,08.0,06m.0,02.0,04.0,2i.8mb,26l8.e7,0u.0,0kh.f,20.9,06.f,20.y,21.i,21.3,043.0,',
+	    '21.2n,23j.6,0i.2,0e9.0,06a.0,045.4,01ae.2,01.1,05.3,014.2,04.0,04l.1,0fx.3,01t.4,08t.1,025.5,01y.a,',
+	    '01d.3,03f.0,01i.e,015.0,02.1,0a.2,01d.3,02.1,02.0,04.0,0a.0,01e.2,010.4,01.7,01q.0,0c.1,01g.8,0a.3,',
+	    '02.0,02n.2,02.0,01.1,06.0,02.0,04d.0,03.7,0l.1,01l.1,03.0,011.6,03.4,01y.5,0d.0,01.0,01.0,0e.1,',
+	    '02d.7,02.2,01.0,0n.0,02c.5,01.0,04.1,01.1,06m.3,06.1,01.1,0r.1,02d.7,02.0,01.1,02y.0,01.0,02.5,01.0,',
+	    '02t.0,01.0,02.3,01.4,077.8,01.1,074.1,01.0,04.0,040.3,02.1,04.0,0w.9,014.5,02.3,08.0,09.5,02.2,',
+	    '01a.c,01.1,05i.0,01.2,01.0,05l.6,01.5,01.0,02a.l,02.6,01.1,01.1,03e.5,03.0,01.1,01.6,01.0,020.1,',
+	    '03.0,01.0,09n.1,0b.1,01g.4,05.0,01.0,0n.0,0445.g,06.e,08ug.b,03.2,01xc.4,01n.6,0t4.0,01r.3,225.4,',
+	    '2b.6,29.5p1,215.v,22p.36,26pp.3,21.6,21.1,21.82,2f.0,2t.2,22.0,2e.3,28.az,01wh.1,01.3,03mk.19,02.m,',
+	    '2ev.1,30.4,02.2,09.f,02.6,0u.3,2d.1,30.3,03l.2,257.2e,29.m,01ah.1i,04.1d,08.0,0e.0,0m.4,01.e,011s.6,',
+	    '01.g,02.6,01.1,01.4,02s.0,04g.6,0af.0,01p.3,0e4.3,072.1,06r.0,02.0,07.1,05.0,0d6.6,031.6,21bt.0,',
+	    '25m.0,25a.0,22.9,223.s,2d.17,24.8,27.1,2e.5,24a.w,2c.8,21.1x,21.l,2c.16,24.4,2c.g,23.0,23.1y,21.0,',
+	    '21.56,22.1q,2d.3,21.n,2i.0,2q.1,2d.0,22e.2c,21c.1x,26.0,23.2,22.3,23.3,2b.1,27.8,26b.b,24.0,27v.1a,',
+	    '21.9,21.54,234.c,23.a,23.1k,21.0,24.f,22.b,24.9,2zr.1ekd,22.1ekd,0e1oj.0,0u.2n,03k.6n'
+	], '');
+
+	var $charCodeAt = String.prototype.charCodeAt;
+	var $indexOf = String.prototype.indexOf;
+	var $normalize = String.prototype.normalize;
+	var $slice$1 = String.prototype.slice;
+	var $split = String.prototype.split;
+	var $floor$3 = Math.floor;
+	var $parseInt = parseInt;
+
+	var ranges = stringWidthRanges;
+
+	var starts = [];
+	var ends = [];
+	var widths = [];
+	var tokens = $split.call(ranges, ',');
+	var previousEnd = -1;
+	for (var t = 0; t < tokens.length; t++) {
+	    var dot = $indexOf.call(tokens[t], '.');
+	    starts[t] = previousEnd + 1 + $parseInt($slice$1.call(tokens[t], 1, dot), 36);
+	    previousEnd = starts[t] + $parseInt($slice$1.call(tokens[t], dot + 1), 36);
+	    ends[t] = previousEnd;
+	    widths[t] = Number($slice$1.call(tokens[t], 0, 1));
+	}
+
+	function codePointWidth(code) {
+	    var low = 0;
+	    var high = starts.length - 1;
+	    while (low <= high) {
+	        var mid = $floor$3((low + high) / 2);
+	        if (code < starts[mid]) {
+	            high = mid - 1;
+	        } else if (code > ends[mid]) {
+	            low = mid + 1;
+	        } else {
+	            return widths[mid];
+	        }
+	    }
+	    return 1;
+	}
+
+	function unicodeWidth(str) {
+	    var width = 0;
+	    for (var i = 0; i < str.length; i++) {
+	        var code = $charCodeAt.call(str, i);
+	        if (code >= 0xD800 && code <= 0xDBFF && i + 1 < str.length) {
+	            var next = $charCodeAt.call(str, i + 1);
+	            if (next >= 0xDC00 && next <= 0xDFFF) {
+	                code = ((code - 0xD800) * 0x400) + (next - 0xDC00) + 0x10000;
+	                i += 1;
+	            }
+	        }
+	        width += codePointWidth(code);
+	    }
+	    return width;
+	}
+
+	// like node, only the part of the string after its first non-ASCII character is NFC-normalized and looked up
+	var stringWidth = function getStringWidth(str) {
+	    var width = 0;
+	    for (var i = 0; i < str.length; i++) {
+	        var code = $charCodeAt.call(str, i);
+	        if (code >= 127) {
+	            var rest = $slice$1.call(str, i);
+	            return width + unicodeWidth($normalize ? $normalize.call(rest, 'NFC') : rest);
+	        }
+	        width += code >= 32 ? 1 : 0;
+	    }
+	    return width;
+	};
+
 	var hasMap = typeof Map === 'function' && Map.prototype;
 	var mapSizeDescriptor = Object.getOwnPropertyDescriptor && hasMap ? Object.getOwnPropertyDescriptor(Map.prototype, 'size') : null;
 	var mapSize = hasMap && mapSizeDescriptor && typeof mapSizeDescriptor.get === 'function' ? mapSizeDescriptor.get : null;
 	var mapForEach = hasMap && Map.prototype.forEach;
+	var mapEntries = hasMap && Map.prototype.entries;
 	var hasSet = typeof Set === 'function' && Set.prototype;
 	var setSizeDescriptor = Object.getOwnPropertyDescriptor && hasSet ? Object.getOwnPropertyDescriptor(Set.prototype, 'size') : null;
 	var setSize = hasSet && setSizeDescriptor && typeof setSizeDescriptor.get === 'function' ? setSizeDescriptor.get : null;
 	var setForEach = hasSet && Set.prototype.forEach;
+	var setValues = hasSet && Set.prototype.values;
 	var hasWeakMap = typeof WeakMap === 'function' && WeakMap.prototype;
 	var weakMapHas = hasWeakMap ? WeakMap.prototype.has : null;
 	var hasWeakSet = typeof WeakSet === 'function' && WeakSet.prototype;
@@ -5197,13 +5215,23 @@
 	var $concat = Array.prototype.concat;
 	var $join = Array.prototype.join;
 	var $arrSlice = Array.prototype.slice;
-	var $floor$1 = Math.floor;
+	var $floor$2 = Math.floor;
+	var $max = Math.max;
+	var $min = Math.min;
+	var $round = Math.round;
+	var $sqrt = Math.sqrt;
 	var bigIntValueOf = typeof BigInt === 'function' ? BigInt.prototype.valueOf : null;
 	var gOPS = Object.getOwnPropertySymbols;
 	var symToString = typeof Symbol === 'function' && typeof Symbol.iterator === 'symbol' ? Symbol.prototype.toString : null;
 	var hasShammedSymbols = typeof Symbol === 'function' && typeof Symbol.iterator === 'object';
 	// ie, `has-tostringtag/shams
-	var toStringTag = typeof Symbol === 'function' && Symbol.toStringTag && (typeof Symbol.toStringTag === hasShammedSymbols ? 'object' : 'symbol')
+	var toStringTag = typeof Symbol === 'function'
+	    && Symbol.toStringTag
+	    && (
+	        hasShammedSymbols
+	            ? typeof Symbol.toStringTag === 'object'
+	            : typeof Symbol.toStringTag === 'symbol'
+	    )
 	    ? Symbol.toStringTag
 	    : null;
 	var isEnumerable = Object.prototype.propertyIsEnumerable;
@@ -5215,6 +5243,37 @@
 	        }
 	        : null
 	);
+
+	var mapIteratorNext = mapEntries && gPO ? gPO(mapEntries.call(new Map())).next : null;
+	var setIteratorNext = setValues && gPO ? gPO(setValues.call(new Set())).next : null;
+
+	// TODO: replace with `which-typed-array`, and `call-bound` for `TypedArray.prototype.length`
+	/* global Int8Array, Uint8Array, Uint8ClampedArray, Int16Array, Uint16Array, Int32Array, Uint32Array, Float32Array, Float64Array */
+	var typedArrayProto = typeof Uint8Array === 'function' && gPO ? gPO(Uint8Array.prototype) : null;
+	var typedArrayTag = typedArrayProto && toStringTag ? getterOf(typedArrayProto, toStringTag) : null;
+	var typedArrayLength = typedArrayProto ? getterOf(typedArrayProto, 'length') : null;
+	var typedArrayToString = /^\[object (?:Int8|Uint8|Uint8Clamped|Int16|Uint16|Int32|Uint32|Float16|Float32|Float64|BigInt64|BigUint64)Array\]$/;
+	var typedArrayLengths = { __proto__: null };
+	if (!typedArrayLength) {
+	    var TypedArrays = [
+	        typeof Int8Array === 'function' && Int8Array,
+	        typeof Uint8Array === 'function' && Uint8Array,
+	        typeof Uint8ClampedArray === 'function' && Uint8ClampedArray,
+	        typeof Int16Array === 'function' && Int16Array,
+	        typeof Uint16Array === 'function' && Uint16Array,
+	        typeof Int32Array === 'function' && Int32Array,
+	        typeof Uint32Array === 'function' && Uint32Array,
+	        typeof Float32Array === 'function' && Float32Array,
+	        typeof Float64Array === 'function' && Float64Array
+	    ];
+	    for (var ta = 0; ta < TypedArrays.length; ta++) {
+	        var TypedArray = TypedArrays[ta];
+	        var lengthGetter = TypedArray && getterOf(TypedArray.prototype, 'length');
+	        if (lengthGetter) {
+	            typedArrayLengths[toStr$1(new TypedArray(0))] = lengthGetter;
+	        }
+	    }
+	}
 
 	function addNumericSeparator(num, str) {
 	    if (
@@ -5228,7 +5287,7 @@
 	    }
 	    var sepRegex = /[0-9](?=(?:[0-9]{3})+(?![0-9]))/g;
 	    if (typeof num === 'number') {
-	        var int = num < 0 ? -$floor$1(-num) : $floor$1(num); // trunc(num)
+	        var int = num < 0 ? -$floor$2(-num) : $floor$2(num); // trunc(num)
 	        if (int !== num) {
 	            var intStr = String(int);
 	            var dec = $slice.call(str, intStr.length + 1);
@@ -5239,6 +5298,7 @@
 	}
 
 	var utilInspect = util_inspect;
+	var getStringWidth = stringWidth;
 	var inspectCustom = utilInspect.custom;
 	var inspectSymbol = isSymbol$2(inspectCustom) ? inspectCustom : null;
 
@@ -5253,7 +5313,7 @@
 	    single: /(['\\])/g
 	};
 
-	var objectInspect = function inspect_(obj, options, depth, seen) {
+	var objectInspect = function inspect_(obj, options, depth, seen, breakState) { // eslint-disable-line max-params
 	    var opts = options || {};
 
 	    if (has(opts, 'quoteStyle') && !has(quotes, opts.quoteStyle)) {
@@ -5265,8 +5325,21 @@
 	            : opts.maxStringLength !== null
 	        )
 	    ) {
-	        throw new TypeError('option "maxStringLength", if provided, must be a positive integer, Infinity, or `null`');
+	        throw new TypeError('option "maxStringLength", if provided, must be a non-negative integer, Infinity, or `null`');
 	    }
+	    if (
+	        has(opts, 'maxCollectionLength')
+	        && opts.maxCollectionLength !== null
+	        && opts.maxCollectionLength !== Infinity
+	        && !(
+	            typeof opts.maxCollectionLength === 'number'
+	            && opts.maxCollectionLength >= 0
+	            && $floor$2(opts.maxCollectionLength) === opts.maxCollectionLength
+	        )
+	    ) {
+	        throw new TypeError('option "maxCollectionLength", if provided, must be a non-negative integer, Infinity, or `null`');
+	    }
+	    var maxCollectionLength = typeof opts.maxCollectionLength === 'number' ? opts.maxCollectionLength : Infinity;
 	    var customInspect = has(opts, 'customInspect') ? opts.customInspect : true;
 	    if (typeof customInspect !== 'boolean' && customInspect !== 'symbol') {
 	        throw new TypeError('option "customInspect", if provided, must be `true`, `false`, or `\'symbol\'`');
@@ -5284,6 +5357,22 @@
 	        throw new TypeError('option "numericSeparator", if provided, must be `true` or `false`');
 	    }
 	    var numericSeparator = opts.numericSeparator;
+	    if (has(opts, 'multilineStrings') && typeof opts.multilineStrings !== 'boolean') {
+	        throw new TypeError('option "multilineStrings", if provided, must be `true` or `false`');
+	    }
+
+	    var hasBreakLength = has(opts, 'breakLength');
+	    if (
+	        hasBreakLength
+	        && opts.breakLength !== Infinity
+	        && (
+	            typeof opts.breakLength !== 'number'
+	            || opts.breakLength < 0
+	            || parseInt(opts.breakLength, 10) !== opts.breakLength
+	        )
+	    ) {
+	        throw new TypeError('option "breakLength", if provided, must be a non-negative integer or `Infinity`');
+	    }
 
 	    if (typeof obj === 'undefined') {
 	        return 'undefined';
@@ -5316,7 +5405,14 @@
 	        return isArray(obj) ? '[Array]' : '[Object]';
 	    }
 
-	    var indent = getIndent(opts, depth);
+	    var indent = getIndent(hasBreakLength && (typeof opts.indent === 'undefined' || opts.indent === null) ? { indent: 2 } : opts, depth);
+	    var layout = hasBreakLength ? {
+	        breakLength: opts.breakLength,
+	        depth: depth,
+	        indent: indent,
+	        maxCollectionLength: maxCollectionLength,
+	        state: breakState || { currentDepth: depth }
+	    } : null;
 
 	    if (typeof seen === 'undefined') {
 	        seen = [];
@@ -5325,25 +5421,49 @@
 	    }
 
 	    function inspect(value, from, noIndent) {
+	        var nextSeen = seen;
 	        if (from) {
-	            seen = $arrSlice.call(seen);
-	            seen.push(from);
+	            nextSeen = $arrSlice.call(seen);
+	            nextSeen.push(from);
 	        }
-	        if (noIndent) {
+	        if (noIndent && !layout) {
 	            var newOpts = {
 	                depth: opts.depth
 	            };
 	            if (has(opts, 'quoteStyle')) {
 	                newOpts.quoteStyle = opts.quoteStyle;
 	            }
-	            return inspect_(value, newOpts, depth + 1, seen);
+	            if (has(opts, 'maxCollectionLength')) {
+	                newOpts.maxCollectionLength = opts.maxCollectionLength;
+	            }
+	            return inspect_(value, newOpts, depth + 1, nextSeen);
 	        }
-	        return inspect_(value, opts, depth + 1, seen);
+	        return inspect_(value, opts, depth + 1, nextSeen, layout ? layout.state : breakState);
+	    }
+
+	    // like `util.inspect`, track the depth of the most recently entered non-empty object, so a container only fits on one line when few levels are nested below it
+	    function enter() {
+	        if (layout) {
+	            var previousDepth = layout.state.currentDepth;
+	            layout.state.currentDepth = depth;
+	            return previousDepth;
+	        }
+	        return null;
+	    }
+	    function leaveIfEmpty(entries, previousDepth) {
+	        if (layout && entries.length === 0) {
+	            layout.state.currentDepth = previousDepth;
+	        }
 	    }
 
 	    if (typeof obj === 'function' && !isRegExp(obj)) { // in older engines, regexes are callable
 	        var name = nameOf(obj);
+	        var fnDepth = enter();
 	        var keys = arrObjKeys(obj, inspect);
+	        leaveIfEmpty(keys, fnDepth);
+	        if (layout && keys.length > 0) {
+	            return breakLines(keys, bracesOf('{', '}', '[Function' + (name ? ': ' + name : ' (anonymous)') + ']', ' '), layout);
+	        }
 	        return '[Function' + (name ? ': ' + name : ' (anonymous)') + ']' + (keys.length > 0 ? ' { ' + $join.call(keys, ', ') + ' }' : '');
 	    }
 	    if (isSymbol$2(obj)) {
@@ -5363,18 +5483,27 @@
 	    }
 	    if (isArray(obj)) {
 	        if (obj.length === 0) { return '[]'; }
-	        var xs = arrObjKeys(obj, inspect);
+	        enter();
+	        var xs = arrObjKeys(obj, inspect, maxCollectionLength);
+	        if (layout) {
+	            return breakLines(xs, bracesOf('[', ']', '', ' '), layout, obj);
+	        }
 	        if (indent && !singleLineValues(xs)) {
 	            return '[' + indentedJoin(xs, indent) + ']';
 	        }
 	        return '[ ' + $join.call(xs, ', ') + ' ]';
 	    }
 	    if (isError(obj)) {
+	        var errorDepth = enter();
 	        var parts = arrObjKeys(obj, inspect);
 	        if (!('cause' in Error.prototype) && 'cause' in obj && !isEnumerable.call(obj, 'cause')) {
-	            return '{ [' + String(obj) + '] ' + $join.call($concat.call('[cause]: ' + inspect(obj.cause), parts), ', ') + ' }';
+	            parts = $concat.call(['[cause]: ' + inspect(obj.cause)], parts);
 	        }
+	        leaveIfEmpty(parts, errorDepth);
 	        if (parts.length === 0) { return '[' + String(obj) + ']'; }
+	        if (layout) {
+	            return breakLines(parts, bracesOf('{ [' + String(obj) + ']', '}', '', ' '), layout);
+	        }
 	        return '{ [' + String(obj) + '] ' + $join.call(parts, ', ') + ' }';
 	    }
 	    if (typeof obj === 'object' && customInspect) {
@@ -5386,21 +5515,55 @@
 	    }
 	    if (isMap(obj)) {
 	        var mapParts = [];
-	        if (mapForEach) {
+	        var mapDepth = enter();
+	        if (mapIteratorNext && maxCollectionLength < mapSize.call(obj)) {
+	            var mapIterator = mapEntries.call(obj);
+	            var mapStep;
+	            while (mapParts.length < maxCollectionLength && !(mapStep = mapIteratorNext.call(mapIterator)).done) {
+	                mapParts.push(inspect(mapStep.value[0], obj, true) + ' => ' + inspect(mapStep.value[1], obj));
+	            }
+	        } else if (mapForEach) {
 	            mapForEach.call(obj, function (value, key) {
-	                mapParts.push(inspect(key, obj, true) + ' => ' + inspect(value, obj));
+	                if (mapParts.length < maxCollectionLength) {
+	                    mapParts.push(inspect(key, obj, true) + ' => ' + inspect(value, obj));
+	                }
 	            });
 	        }
-	        return collectionOf('Map', mapSize.call(obj), mapParts, indent);
+	        var mapLength = mapSize.call(obj);
+	        if (maxCollectionLength !== Infinity && mapLength > mapParts.length) {
+	            mapParts.push(moreItems(mapLength - mapParts.length));
+	        }
+	        leaveIfEmpty(mapParts, mapDepth);
+	        if (layout) {
+	            return breakLines(mapParts, bracesOf('Map (' + mapLength + ') {', '}', '', ''), layout);
+	        }
+	        return collectionOf('Map', mapLength, mapParts, indent);
 	    }
 	    if (isSet(obj)) {
 	        var setParts = [];
-	        if (setForEach) {
+	        var setDepth = enter();
+	        if (setIteratorNext && maxCollectionLength < setSize.call(obj)) {
+	            var setIterator = setValues.call(obj);
+	            var setStep;
+	            while (setParts.length < maxCollectionLength && !(setStep = setIteratorNext.call(setIterator)).done) {
+	                setParts.push(inspect(setStep.value, obj));
+	            }
+	        } else if (setForEach) {
 	            setForEach.call(obj, function (value) {
-	                setParts.push(inspect(value, obj));
+	                if (setParts.length < maxCollectionLength) {
+	                    setParts.push(inspect(value, obj));
+	                }
 	            });
 	        }
-	        return collectionOf('Set', setSize.call(obj), setParts, indent);
+	        var setLength = setSize.call(obj);
+	        if (maxCollectionLength !== Infinity && setLength > setParts.length) {
+	            setParts.push(moreItems(setLength - setParts.length));
+	        }
+	        leaveIfEmpty(setParts, setDepth);
+	        if (layout) {
+	            return breakLines(setParts, bracesOf('Set (' + setLength + ') {', '}', '', ''), layout);
+	        }
+	        return collectionOf('Set', setLength, setParts, indent);
 	    }
 	    if (isWeakMap(obj)) {
 	        return weakCollectionOf('WeakMap');
@@ -5424,7 +5587,7 @@
 	        return markBoxed(inspect(String(obj)));
 	    }
 	    // note: in IE 8, sometimes `global !== window` but both are the prototypes of each other
-	    /* eslint-env browser */
+	    /* global window */
 	    if (typeof window !== 'undefined' && obj === window) {
 	        return '{ [object Window] }';
 	    }
@@ -5435,13 +5598,18 @@
 	        return '{ [object globalThis] }';
 	    }
 	    if (!isDate$1(obj) && !isRegExp(obj)) {
-	        var ys = arrObjKeys(obj, inspect);
+	        var objectDepth = enter();
+	        var ys = arrObjKeys(obj, inspect, maxCollectionLength);
+	        leaveIfEmpty(ys, objectDepth);
 	        var isPlainObject = gPO ? gPO(obj) === Object.prototype : obj instanceof Object || obj.constructor === Object;
-	        var protoTag = obj instanceof Object ? '' : 'null prototype';
+	        var protoTag = (gPO ? gPO(obj) === null : !(obj instanceof Object)) ? 'null prototype' : '';
 	        var stringTag = !isPlainObject && toStringTag && Object(obj) === obj && toStringTag in obj ? $slice.call(toStr$1(obj), 8, -1) : protoTag ? 'Object' : '';
 	        var constructorTag = isPlainObject || typeof obj.constructor !== 'function' ? '' : obj.constructor.name ? obj.constructor.name + ' ' : '';
 	        var tag = constructorTag + (stringTag || protoTag ? '[' + $join.call($concat.call([], stringTag || [], protoTag || []), ': ') + '] ' : '');
 	        if (ys.length === 0) { return tag + '{}'; }
+	        if (layout) {
+	            return breakLines(ys, bracesOf(tag + '{', '}', '', ' '), layout);
+	        }
 	        if (indent) {
 	            return tag + '{' + indentedJoin(ys, indent) + '}';
 	        }
@@ -5507,6 +5675,30 @@
 
 	function toStr$1(obj) {
 	    return objectToString.call(obj);
+	}
+
+	function isTypedArray(obj) {
+	    if (typedArrayTag) {
+	        return !!typedArrayTag.call(obj);
+	    }
+	    return !toStringTag && $test.call(typedArrayToString, toStr$1(obj));
+	}
+
+	function getTypedArrayLength(obj) {
+	    if (typedArrayLength) {
+	        return typedArrayLength.call(obj);
+	    }
+	    var getter = typedArrayLengths[toStr$1(obj)];
+	    return getter ? getter.call(obj) : obj.length;
+	}
+
+	function getterOf(obj, key) {
+	    var descriptor = Object.getOwnPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null;
+	    return descriptor && typeof descriptor.get === 'function' ? descriptor.get : null;
+	}
+
+	function moreItems(count) {
+	    return '... ' + count + ' more item' + (count > 1 ? 's' : '');
 	}
 
 	function nameOf(f) {
@@ -5616,7 +5808,7 @@
 	    var quoteRE = quoteREs[opts.quoteStyle || 'single'];
 	    quoteRE.lastIndex = 0;
 	    // eslint-disable-next-line no-control-regex
-	    var s = $replace.call($replace.call(str, quoteRE, '\\$1'), /[\x00-\x1f]/g, lowbyte);
+	    var s = $replace.call($replace.call(str, quoteRE, '\\$1'), opts.multilineStrings ? /[\x00-\x09\x0b-\x1f]/g : /[\x00-\x1f]/g, lowbyte);
 	    return wrapQuotes(s, 'single', opts);
 	}
 
@@ -5644,6 +5836,118 @@
 	function collectionOf(type, size, entries, indent) {
 	    var joinedEntries = indent ? indentedJoin(entries, indent) : $join.call(entries, ', ');
 	    return type + ' (' + size + ') {' + joinedEntries + '}';
+	}
+
+	// the following three functions port the line-breaking logic of node's `util.inspect` (with its default `compact: 3`), from `lib/internal/util/inspect.js`
+	function isBelowBreakLength(entries, start, breakLength) {
+	    if (breakLength === Infinity) {
+	        return singleLineValues(entries);
+	    }
+	    var totalLength = entries.length + start;
+	    if (totalLength + entries.length > breakLength) {
+	        return false;
+	    }
+	    for (var i = 0; i < entries.length; i++) {
+	        totalLength += entries[i].length;
+	        if (totalLength > breakLength) {
+	            return false;
+	        }
+	    }
+	    return true;
+	}
+
+	function padTo(str, width, atStart) {
+	    var fill = width > str.length ? $join.call(Array(width - str.length + 1), ' ') : '';
+	    return atStart ? fill + str : str + fill;
+	}
+
+	function groupArrayElements(entries, layout, value) {
+	    var separatorSpace = 2; // a comma and a space
+	    var totalLength = 0;
+	    var maxLength = 0;
+	    var outputLength = entries.length;
+	    if (layout.maxCollectionLength < entries.length) {
+	        outputLength -= 1; // leave the `... N more items` entry out of the grouping
+	    }
+	    var dataLen = [];
+	    for (var i = 0; i < outputLength; i++) {
+	        dataLen[i] = getStringWidth(entries[i]);
+	        totalLength += dataLen[i] + separatorSpace;
+	        if (maxLength < dataLen[i]) {
+	            maxLength = dataLen[i];
+	        }
+	    }
+	    var actualMax = maxLength + separatorSpace;
+	    var indentationLvl = layout.indent.prev.length;
+	    if ((actualMax * 3) + indentationLvl >= layout.breakLength || (totalLength / actualMax <= 5 && maxLength > 6)) {
+	        return entries;
+	    }
+	    var averageBias = $sqrt(actualMax - (totalLength / entries.length));
+	    var biasedMax = $max(actualMax - 3 - averageBias, 1);
+	    var columns = $min(
+	        $round($sqrt(2.5 * biasedMax * outputLength) / biasedMax),
+	        $floor$2((layout.breakLength - indentationLvl) / actualMax),
+	        12, // `compact` * 4
+	        15
+	    );
+	    if (columns <= 1) {
+	        return entries;
+	    }
+	    var maxLineLength = [];
+	    for (var c = 0; c < columns; c++) {
+	        var lineMaxLength = 0;
+	        for (var j = c; j < entries.length; j += columns) {
+	            if (dataLen[j] > lineMaxLength) {
+	                lineMaxLength = dataLen[j];
+	            }
+	        }
+	        maxLineLength[c] = lineMaxLength + separatorSpace;
+	    }
+	    var numeric = true;
+	    for (var k = 0; k < entries.length && numeric; k++) {
+	        numeric = typeof value[k] === 'number' || typeof value[k] === 'bigint';
+	    }
+	    var grouped = [];
+	    for (var row = 0; row < outputLength; row += columns) {
+	        var max = $min(row + columns, outputLength);
+	        var str = '';
+	        var col = row;
+	        for (; col < max - 1; col++) {
+	            str += padTo(entries[col] + ', ', maxLineLength[col - row] + (entries[col].length - dataLen[col]), numeric);
+	        }
+	        var lastPadding = maxLineLength[col - row] + (entries[col].length - dataLen[col]) - separatorSpace;
+	        str += numeric ? padTo(entries[col], lastPadding, true) : entries[col];
+	        grouped.push(str);
+	    }
+	    if (outputLength < entries.length) {
+	        grouped.push(entries[outputLength]);
+	    }
+	    return grouped;
+	}
+
+	// `padding` goes inside the braces only when the entries fit on one line
+	function bracesOf(opening, closing, base, padding) {
+	    return [
+	        opening,
+	        closing,
+	        base,
+	        padding
+	    ];
+	}
+
+	function breakLines(entries, braces, layout, arrayValue) {
+	    var output = arrayValue && entries.length > 6 ? groupArrayElements(entries, layout, arrayValue) : entries;
+	    var base = braces[2] ? braces[2] + ' ' : '';
+	    if (layout.state.currentDepth - layout.depth < 3 && output.length === entries.length) {
+	        var start = output.length + layout.indent.prev.length + braces[0].length + braces[2].length + 10;
+	        if (isBelowBreakLength(output, start, layout.breakLength)) {
+	            var joined = $join.call(output, ', ');
+	            if (indexOf(joined, '\n') < 0) {
+	                return base + braces[0] + braces[3] + joined + braces[3] + braces[1];
+	            }
+	        }
+	    }
+	    return base + braces[0] + indentedJoin(output, layout.indent) + braces[1];
 	}
 
 	function singleLineValues(xs) {
@@ -5676,14 +5980,27 @@
 	    return lineJoiner + $join.call(xs, ',' + lineJoiner) + '\n' + indent.prev;
 	}
 
-	function arrObjKeys(obj, inspect) {
+	function arrObjKeys(obj, inspect, maxLength) {
 	    var isArr = isArray(obj);
+	    var limit = typeof maxLength === 'number' ? maxLength : Infinity;
+	    var typedLength = !isArr && limit !== Infinity && isTypedArray(obj) ? getTypedArrayLength(obj) : null;
+	    if (typeof typedLength !== 'number' || typedLength <= limit) {
+	        typedLength = null;
+	    }
 	    var xs = [];
 	    if (isArr) {
-	        xs.length = obj.length;
-	        for (var i = 0; i < obj.length; i++) {
+	        xs.length = obj.length < limit ? obj.length : limit;
+	        for (var i = 0; i < obj.length && i < limit; i++) {
 	            xs[i] = has(obj, i) ? inspect(obj[i], obj) : '';
 	        }
+	        if (obj.length > limit) {
+	            xs.push(moreItems(obj.length - limit));
+	        }
+	    } else if (typedLength !== null) {
+	        for (var t = 0; t < limit; t++) {
+	            xs.push(t + ': ' + inspect(obj[t], obj));
+	        }
+	        xs.push(moreItems(typedLength - limit));
 	    }
 	    var syms = typeof gOPS === 'function' ? gOPS(obj) : [];
 	    var symMap;
@@ -5697,6 +6014,7 @@
 	    for (var key in obj) { // eslint-disable-line no-restricted-syntax
 	        if (!has(obj, key)) { continue; } // eslint-disable-line no-restricted-syntax, no-continue
 	        if (isArr && String(Number(key)) === key && key < obj.length) { continue; } // eslint-disable-line no-restricted-syntax, no-continue
+	        if (typedLength !== null && String(Number(key)) === key && key < typedLength) { continue; } // eslint-disable-line no-restricted-syntax, no-continue
 	        if (hasShammedSymbols && symMap['$' + key] instanceof Symbol) {
 	            // this is to prevent shammed Symbols, which are stored as strings, from being included in the string key section
 	            continue; // eslint-disable-line no-restricted-syntax, no-continue
@@ -6721,7 +7039,7 @@
 	var HasOwnProperty$1 = /*@__PURE__*/getDefaultExportFromCjs(HasOwnProperty);
 
 	// var modulo = require('./modulo');
-	var $floor = floor$3;
+	var $floor$1 = floor$3;
 
 	// http://262.ecma-international.org/11.0/#eqn-floor
 
@@ -6730,7 +7048,7 @@
 		if (typeof x === 'bigint') {
 			return x;
 		}
-		return $floor(x);
+		return $floor$1(x);
 	};
 
 	var floor = floor$1;
@@ -6819,6 +7137,27 @@
 
 	var Type$1 = /*@__PURE__*/getDefaultExportFromCjs(Type);
 
+	var $floor = floor$3;
+
+	/** @type {import('./mod')} */
+	var mod$2 = function mod(number, modulo) {
+		var remain = number % modulo;
+		return $floor(remain >= 0 ? remain : remain + modulo);
+	};
+
+	// TODO, semver-major: delete
+	var mod$1 = mod$2;
+
+	var mod = mod$1;
+
+	// https://262.ecma-international.org/5.1/#sec-5.2
+
+	var modulo = function modulo(x, y) {
+		return mod(x, y);
+	};
+
+	var modulo$1 = /*@__PURE__*/getDefaultExportFromCjs(modulo);
+
 	// Instant
 	const EPOCHNANOSECONDS = 'slot-epochNanoSeconds';
 
@@ -6856,12 +7195,9 @@
 	function GetSlots(container) {
 	  return Call$1(WeakMapPrototypeGet, slots, [container]);
 	}
-	function HasSlot(container) {
+	function HasSlot(container, ...ids) {
 	  if (!container || 'object' !== typeof container) return false;
 	  const myslots = GetSlots(container);
-	  for (var _len = arguments.length, ids = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
-	    ids[_key - 1] = arguments[_key];
-	  }
 	  return !!myslots && Call$1(ArrayPrototypeReduce, ids, [(all, id) => all && id in myslots, true]);
 	}
 	function GetSlot(container, id) {
@@ -6877,12 +7213,15 @@
 
 	var ESGetIntrinsic = /*@__PURE__*/getDefaultExportFromCjs(GetIntrinsic$1);
 
+	/* global true */
+
 	const INTRINSICS = {};
 	const customUtilInspectFormatters = {
 	  ['Intl.DateTimeFormat'](depth, options, inspect) {
-	    return inspect(GetSlot(this, ORIGINAL), _objectSpread2({
-	      depth
-	    }, options));
+	    return inspect(GetSlot(this, ORIGINAL), {
+	      depth,
+	      ...options
+	    });
 	  },
 	  ['Temporal.Duration'](depth, options) {
 	    const descr = options.stylize(this._repr_, 'special');
@@ -6891,7 +7230,7 @@
 	    const props = ['years', 'months', 'weeks', 'days', 'hours', 'minutes', 'seconds', 'milliseconds', 'microseconds', 'nanoseconds'];
 	    for (let i = 0; i < props.length; i++) {
 	      const prop = props[i];
-	      if (this[prop] !== 0) Call$1(ArrayPrototypePush, entries, ["  ".concat(prop, ": ").concat(options.stylize(this[prop], 'number'))]);
+	      if (this[prop] !== 0) Call$1(ArrayPrototypePush, entries, [`  ${prop}: ${options.stylize(this[prop], 'number')}`]);
 	    }
 	    return descr + ' {\n' + Call$1(ArrayPrototypeJoin, entries, [',\n']) + '\n}';
 	  }
@@ -6931,11 +7270,11 @@
 	    ObjectDefineProperty(Class.prototype, prop, desc);
 	  }
 	  DefineIntrinsic(name, Class);
-	  DefineIntrinsic("".concat(name, ".prototype"), Class.prototype);
+	  DefineIntrinsic(`${name}.prototype`, Class.prototype);
 	}
 	function DefineIntrinsic(name, value) {
-	  const key = "%".concat(name, "%");
-	  if (INTRINSICS[key] !== undefined) throw new Error("intrinsic ".concat(name, " already exists"));
+	  const key = `%${name}%`;
+	  if (INTRINSICS[key] !== undefined) throw new Error(`intrinsic ${name} already exists`);
 	  INTRINSICS[key] = value;
 	}
 	function GetIntrinsic(intrinsic) {
@@ -7028,7 +7367,7 @@
 
 	const digitsForMonthNumber = ArrayFrom({
 	  length: 100
-	}, (_, i) => i < 10 ? "0".concat(i) : "".concat(i));
+	}, (_, i) => i < 10 ? `0${i}` : `${i}`);
 	function ParseMonthCode(argument) {
 	  const value = ToPrimitive$2(argument, String$1);
 	  if (typeof value !== 'string') throw new TypeError$1('month code must be a string');
@@ -7036,7 +7375,7 @@
 	  const monthNumber = digits.length === 2 ? +digits | 0 : -1; // -1 ensures failure
 	  const isLeapMonth = value.length === 4;
 	  if (!(monthNumber >= 0) || digits !== digitsForMonthNumber[monthNumber] || value[0] !== 'M' || (isLeapMonth ? value[3] !== 'L' : value.length !== 3 || monthNumber === 0)) {
-	    throw new RangeError$1("bad month code ".concat(value, "; must match M01-M99 or M00L-M99L"));
+	    throw new RangeError$1(`bad month code ${value}; must match M01-M99 or M00L-M99L`);
 	  }
 	  return {
 	    monthNumber,
@@ -7044,8 +7383,8 @@
 	  };
 	}
 	function CreateMonthCode(monthNumber, isLeapMonth) {
-	  const numberPart = Call$1(StringPrototypePadStart, "".concat(monthNumber), [2, '0']);
-	  return isLeapMonth ? "M".concat(numberPart, "L") : "M".concat(numberPart);
+	  const numberPart = Call$1(StringPrototypePadStart, `${monthNumber}`, [2, '0']);
+	  return isLeapMonth ? `M${numberPart}L` : `M${numberPart}`;
 	}
 
 	var BigInteger = {exports: {}};
@@ -8501,38 +8840,46 @@
 	var BigIntegerExports = BigInteger.exports;
 	var bigInt = /*@__PURE__*/getDefaultExportFromCjs(BigIntegerExports);
 
-	var _TimeDuration;
 	class TimeDuration {
+	  static MAX = bigInt('9007199254740991999999999');
+	  static ZERO = new TimeDuration(bigInt.zero);
 	  constructor(totalNs) {
 	    assert(typeof totalNs !== 'number', 'big integer required');
 	    this.totalNs = bigInt(totalNs);
 	    assert(this.totalNs.abs().leq(TimeDuration.MAX), 'integer too big');
-	    const _this$totalNs$divmod = this.totalNs.divmod(1e9),
-	      quotient = _this$totalNs$divmod.quotient,
-	      remainder = _this$totalNs$divmod.remainder;
+	    const {
+	      quotient,
+	      remainder
+	    } = this.totalNs.divmod(1e9);
 	    this.sec = quotient.toJSNumber();
 	    this.subsec = remainder.toJSNumber();
 	    assert(NumberIsSafeInteger(this.sec), 'seconds too big');
-	    assert(MathAbs(this.subsec) <= 999999999, 'subseconds too big');
+	    assert(MathAbs(this.subsec) <= 999_999_999, 'subseconds too big');
 	  }
-	  static fromEpochNsDiff(epochNs1, epochNs2) {
-	    const diff = bigInt(epochNs1).subtract(epochNs2);
+	  static #validateNew(totalNs, operation) {
+	    if (totalNs.abs().greater(TimeDuration.MAX)) {
+	      throw new RangeError$1(`${operation} of duration time units cannot exceed ${TimeDuration.MAX} s`);
+	    }
+	    return new TimeDuration(totalNs);
+	  }
+	  static fromEpochNsDiff(epochNanosecondsFrom, epochNanosecondsTo) {
+	    const diff = bigInt(epochNanosecondsTo).subtract(epochNanosecondsFrom);
 	    // No extra validate step. Should instead fail assertion if too big
 	    return new TimeDuration(diff);
 	  }
 	  static fromComponents(h, min, s, ms, µs, ns) {
 	    const totalNs = bigInt(ns).add(bigInt(µs).multiply(1e3)).add(bigInt(ms).multiply(1e6)).add(bigInt(s).multiply(1e9)).add(bigInt(min).multiply(60e9)).add(bigInt(h).multiply(3600e9));
-	    return _validateNew.call(TimeDuration, totalNs, 'total');
+	    return TimeDuration.#validateNew(totalNs, 'total');
 	  }
 	  abs() {
 	    return new TimeDuration(this.totalNs.abs());
 	  }
 	  add(other) {
-	    return _validateNew.call(TimeDuration, this.totalNs.add(other.totalNs), 'sum');
+	    return TimeDuration.#validateNew(this.totalNs.add(other.totalNs), 'sum');
 	  }
 	  add24HourDays(days) {
 	    assert(NumberIsInteger(days), 'days must be an integer');
-	    return _validateNew.call(TimeDuration, this.totalNs.add(bigInt(days).multiply(86400e9)), 'sum');
+	    return TimeDuration.#validateNew(this.totalNs.add(bigInt(days).multiply(86400e9)), 'sum');
 	  }
 	  addToEpochNs(epochNs) {
 	    return bigInt(epochNs).add(this.totalNs);
@@ -8542,9 +8889,10 @@
 	  }
 	  divmod(n) {
 	    assert(n !== 0, 'division by zero');
-	    const _this$totalNs$divmod2 = this.totalNs.divmod(n),
-	      quotient = _this$totalNs$divmod2.quotient,
-	      remainder = _this$totalNs$divmod2.remainder;
+	    const {
+	      quotient,
+	      remainder
+	    } = this.totalNs.divmod(n);
 	    const q = quotient.toJSNumber();
 	    const r = new TimeDuration(remainder);
 	    return {
@@ -8555,9 +8903,10 @@
 	  fdiv(n) {
 	    n = bigInt(n);
 	    assert(!n.isZero(), 'division by zero');
-	    let _this$totalNs$divmod3 = this.totalNs.divmod(n),
-	      quotient = _this$totalNs$divmod3.quotient,
-	      remainder = _this$totalNs$divmod3.remainder;
+	    let {
+	      quotient,
+	      remainder
+	    } = this.totalNs.divmod(n);
 
 	    // Perform long division to calculate the fractional part of the quotient
 	    // remainder / n with more accuracy than 64-bit floating point division
@@ -8567,9 +8916,10 @@
 	    const sign = (this.totalNs.geq(0) ? 1 : -1) * MathSign(n);
 	    while (!remainder.isZero() && decimalDigits.length < precision) {
 	      remainder = remainder.multiply(10);
-	      var _remainder$divmod = remainder.divmod(n);
-	      digit = _remainder$divmod.quotient;
-	      remainder = _remainder$divmod.remainder;
+	      ({
+	        quotient: digit,
+	        remainder
+	      } = remainder.divmod(n));
 	      Call$1(ArrayPrototypePush, decimalDigits, [MathAbs(digit.toJSNumber())]);
 	    }
 	    return sign * Number$1(quotient.abs().toString() + '.' + Call$1(ArrayPrototypeJoin, decimalDigits, ['']));
@@ -8578,9 +8928,10 @@
 	    return this.totalNs.isZero();
 	  }
 	  round(increment, mode) {
-	    const _this$totalNs$divmod4 = this.totalNs.divmod(increment),
-	      quotient = _this$totalNs$divmod4.quotient,
-	      remainder = _this$totalNs$divmod4.remainder;
+	    const {
+	      quotient,
+	      remainder
+	    } = this.totalNs.divmod(increment);
 	    const sign = this.totalNs.lt(0) ? 'negative' : 'positive';
 	    const r1 = quotient.abs().multiply(increment);
 	    const r2 = r1.add(increment);
@@ -8589,56 +8940,45 @@
 	    const unsignedRoundingMode = GetUnsignedRoundingMode(mode, sign);
 	    const rounded = remainder.isZero() ? r1 : ApplyUnsignedRoundingMode(r1, r2, cmp, even, unsignedRoundingMode);
 	    const result = sign === 'positive' ? rounded : rounded.multiply(-1);
-	    return _validateNew.call(TimeDuration, result, 'rounding');
+	    return TimeDuration.#validateNew(result, 'rounding');
 	  }
 	  sign() {
 	    return this.cmp(new TimeDuration(0n));
 	  }
 	  subtract(other) {
-	    return _validateNew.call(TimeDuration, this.totalNs.subtract(other.totalNs), 'difference');
+	    return TimeDuration.#validateNew(this.totalNs.subtract(other.totalNs), 'difference');
 	  }
 	}
-	_TimeDuration = TimeDuration;
-	function _validateNew(totalNs, operation) {
-	  if (totalNs.abs().greater(_TimeDuration.MAX)) {
-	    throw new RangeError$1("".concat(operation, " of duration time units cannot exceed ").concat(_TimeDuration.MAX, " s"));
-	  }
-	  return new _TimeDuration(totalNs);
-	}
-	_defineProperty(TimeDuration, "MAX", bigInt('9007199254740991999999999'));
-	_defineProperty(TimeDuration, "ZERO", new _TimeDuration(bigInt.zero));
 
 	const offsetIdentifierNoCapture = /(?:[+-](?:[01][0-9]|2[0-3])(?::?[0-5][0-9])?)/;
 	const tzComponent = /[A-Za-z._][A-Za-z._0-9+-]*/;
-	const timeZoneID = new RegExp$1("(?:".concat(offsetIdentifierNoCapture.source, "|(?:").concat(tzComponent.source, ")(?:\\/(?:").concat(tzComponent.source, "))*)"));
+	const timeZoneID = new RegExp$1(`(?:${offsetIdentifierNoCapture.source}|(?:${tzComponent.source})(?:\\/(?:${tzComponent.source}))*)`);
 	const yearpart = /(?:[+-]\d{6}|\d{4})/;
 	const monthpart = /(?:0[1-9]|1[0-2])/;
 	const daypart = /(?:0[1-9]|[12]\d|3[01])/;
-	const datesplit = new RegExp$1(Call$1(ArrayPrototypeJoin, ["(?<yearpart>".concat(yearpart.source, ")"), "(?:-(?<monthpart>".concat(monthpart.source, ")-"), "(?<daypart>".concat(daypart.source, ")|"), "(?<monthpart>".concat(monthpart.source, ")(?<daypart>").concat(daypart.source, "))")], ['']));
+	const datesplit = new RegExp$1(Call$1(ArrayPrototypeJoin, [`(?<yearpart>${yearpart.source})`, `(?:-(?<monthpart>${monthpart.source})-`, `(?<daypart>${daypart.source})|`, `(?<monthpart>${monthpart.source})(?<daypart>${daypart.source}))`], ['']));
 	const sep = /:/;
 	const timesecond = new RegExp$1('(?<second>\\d{2})');
 	const fraction = new RegExp$1('(?:[.,](?<fraction>\\d{1,9}))');
-	const secondspart = new RegExp$1("(?:".concat(timesecond.source, ")(?:").concat(fraction.source, ")?"));
-	const hourminutesecondNoSep = new RegExp$1("(?<hour>\\d{2})(?:(?<minute>\\d{2}))?(?:".concat(secondspart.source, ")?"));
-	const hourminutesecondSep = new RegExp$1("(?<hour>\\d{2})(?:".concat(sep.source, "(?<minute>\\d{2}))?(?:").concat(sep.source).concat(secondspart.source, ")?"));
-	const timesplit = new RegExp$1("(?:(?:".concat(hourminutesecondSep.source, ")|(?:").concat(hourminutesecondNoSep.source, "))"));
+	const secondspart = new RegExp$1(`(?:${timesecond.source})(?:${fraction.source})?`);
+	const hourminutesecondNoSep = new RegExp$1(`(?<hour>\\d{2})(?:(?<minute>\\d{2}))?(?:${secondspart.source})?`);
+	const hourminutesecondSep = new RegExp$1(`(?<hour>\\d{2})(?:${sep.source}(?<minute>\\d{2}))?(?:${sep.source}${secondspart.source})?`);
+	const timesplit = new RegExp$1(`(?:(?:${hourminutesecondSep.source})|(?:${hourminutesecondNoSep.source}))`);
 	const sign = /[+-]/;
 	const hour = /[01][0-9]|2[0-3]/;
 	const minute = /[0-5][0-9]/;
 	const second = minute;
-	const subseconds = /*#__PURE__*/_wrapRegExp(/(?:[.,](\d{1,9})?)/, {
-	  offsetSubseconds: 1
-	});
-	const optionalMinSecWithSep = new RegExp$1(Call$1(ArrayPrototypeJoin, ["(?:".concat(sep.source, ")(?<offsetMinute>").concat(minute.source, ")"), "(?:".concat(sep.source, "(?<offsetSecond>").concat(second.source, ")").concat(subseconds.source, "?)?")], ['']));
-	const optionalMinSecNoSep = new RegExp$1("(?<offsetMinute>".concat(minute.source, ")(?:(?<offsetSecond>").concat(second.source, ")").concat(subseconds.source, "?)?"));
-	const optionalMinSec = new RegExp$1("(?:".concat(optionalMinSecWithSep.source, ")|(?:").concat(optionalMinSecNoSep.source, ")"));
-	const offsetWithParts = new RegExp$1("^(?<offsetSign>".concat(sign.source, ")(?<offsetHour>").concat(hour.source, ")(?:").concat(optionalMinSec.source, ")?$"));
-	const offset = new RegExp$1("(?<offset>(?:".concat(sign.source, ")(?:").concat(hour.source, ")(?:").concat(optionalMinSec.source, ")?)"));
-	const offsetpart = new RegExp$1("(?<z>[zZ])|".concat(offset.source, "?"));
+	const subseconds = /(?:[.,](?<offsetSubseconds>\d{1,9})?)/;
+	const optionalMinSecWithSep = new RegExp$1(Call$1(ArrayPrototypeJoin, [`(?:${sep.source})(?<offsetMinute>${minute.source})`, `(?:${sep.source}(?<offsetSecond>${second.source})${subseconds.source}?)?`], ['']));
+	const optionalMinSecNoSep = new RegExp$1(`(?<offsetMinute>${minute.source})(?:(?<offsetSecond>${second.source})${subseconds.source}?)?`);
+	const optionalMinSec = new RegExp$1(`(?:${optionalMinSecWithSep.source})|(?:${optionalMinSecNoSep.source})`);
+	const offsetWithParts = new RegExp$1(`^(?<offsetSign>${sign.source})(?<offsetHour>${hour.source})(?:${optionalMinSec.source})?$`);
+	const offset = new RegExp$1(`(?<offset>(?:${sign.source})(?:${hour.source})(?:${optionalMinSec.source})?)`);
+	const offsetpart = new RegExp$1(`(?<z>[zZ])|${offset.source}?`);
 	const offsetIdentifier = /([+-])([01][0-9]|2[0-3])(?::?([0-5][0-9])?)?/;
 	const annotation = /\[(!)?([a-z_][a-z0-9_-]*)=([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)\]/g;
-	const zoneddatetime = new RegExp$1(Call$1(ArrayPrototypeJoin, ["^".concat(datesplit.source), "(?:(?:[tT]|\\s+)".concat(timesplit.source, "(?:").concat(offsetpart.source, ")?)?"), "(?:\\[!?(?<timeZoneID>".concat(timeZoneID.source, ")\\])?"), "(?<annotation>(?:".concat(annotation.source, ")*)$")], ['']));
-	const time = new RegExp$1(Call$1(ArrayPrototypeJoin, ["^[tT]?".concat(timesplit.source), "(?:".concat(offsetpart.source, ")?"), "(?:\\[!?((?<timeZoneID>".concat(timeZoneID.source, "))\\])?"), "(?<annotation>(?:".concat(annotation.source, ")*)$")], ['']));
+	const zoneddatetime = new RegExp$1(Call$1(ArrayPrototypeJoin, [`^${datesplit.source}`, `(?:(?:[tT]|\\s+)${timesplit.source}(?:${offsetpart.source})?)?`, `(?:\\[!?(?<timeZoneID>${timeZoneID.source})\\])?`, `(?<annotation>(?:${annotation.source})*)$`], ['']));
+	const time = new RegExp$1(Call$1(ArrayPrototypeJoin, [`^[tT]?${timesplit.source}`, `(?:${offsetpart.source})?`, `(?:\\[!?((?<timeZoneID>${timeZoneID.source}))\\])?`, `(?<annotation>(?:${annotation.source})*)$`], ['']));
 
 	// The short forms of YearMonth and MonthDay are only for the ISO calendar, but
 	// annotations are still allowed, and will throw if the calendar annotation is
@@ -8650,57 +8990,49 @@
 	// Not ambiguous with HHMMSS because that requires a 'T' prefix
 	// UTC offsets are not allowed, because they are not allowed with any date-only
 	// format; also, YYYY-MM-UU is ambiguous with YYYY-MM-DD
-	const yearmonth = new RegExp$1("^(".concat(yearpart.source, ")-?(").concat(monthpart.source, ")(?:\\[!?").concat(timeZoneID.source, "\\])?((?:").concat(annotation.source, ")*)$"));
-	const monthday = new RegExp$1("^(?:--)?(".concat(monthpart.source, ")-?(").concat(daypart.source, ")(?:\\[!?").concat(timeZoneID.source, "\\])?((?:").concat(annotation.source, ")*)$"));
+	const yearmonth = new RegExp$1(`^(${yearpart.source})-?(${monthpart.source})(?:\\[!?${timeZoneID.source}\\])?((?:${annotation.source})*)$`);
+	const monthday = new RegExp$1(`^(?:--)?(${monthpart.source})-?(${daypart.source})(?:\\[!?${timeZoneID.source}\\])?((?:${annotation.source})*)$`);
 	const numberWithOptionalFraction = /(\d+)(?:[.,](\d{1,9}))?/;
 	const durationDate = /(?:(\d+)Y)?(?:(\d+)M)?(?:(\d+)W)?(?:(\d+)D)?/;
-	const durationTime = new RegExp$1(Call$1(ArrayPrototypeJoin, ["(?:".concat(numberWithOptionalFraction.source, "H)?"), "(?:".concat(numberWithOptionalFraction.source, "M)?"), "(?:".concat(numberWithOptionalFraction.source, "S)?")], ['']));
-	const duration = new RegExp$1("^([+-])?P".concat(durationDate.source, "(?:T(?!$)").concat(durationTime.source, ")?$"), 'i');
+	const durationTime = new RegExp$1(Call$1(ArrayPrototypeJoin, [`(?:${numberWithOptionalFraction.source}H)?`, `(?:${numberWithOptionalFraction.source}M)?`, `(?:${numberWithOptionalFraction.source}S)?`], ['']));
+	const duration = new RegExp$1(`^([+-])?P${durationDate.source}(?:T(?!$)${durationTime.source})?$`, 'i');
 
-	const DAY_MS = 86400000;
-	const DAY_NANOS = DAY_MS * 1e6;
+	/* global true */
+
+	const MILLISECONDS_PER_DAY = 86400_000;
+	const NANOSECONDS_PER_DAY = MILLISECONDS_PER_DAY * 1e6;
+	const NANOSECONDS_PER_HOUR = 3600e9;
+	const NANOSECONDS_PER_MINUTE = 60e9;
+	const NANOSECONDS_PER_SECOND = 1e9;
+	const NANOSECONDS_PER_MILLISECOND = 1e6;
+	const NANOSECONDS_PER_MICROSECOND = 1e3;
 	// Instant range is 100 million days (inclusive) before or after epoch.
-	const MS_MAX = DAY_MS * 1e8;
-	const NS_MIN = bigInt(DAY_NANOS).multiply(-1e8);
-	const NS_MAX = bigInt(DAY_NANOS).multiply(1e8);
+	const MS_MAX = MILLISECONDS_PER_DAY * 1e8;
+	const NS_MIN = bigInt(NANOSECONDS_PER_DAY).multiply(-1e8);
+	const NS_MAX = bigInt(NANOSECONDS_PER_DAY).multiply(1e8);
 	// PlainDateTime range is 24 hours wider (exclusive) than the Instant range on
 	// both ends, to allow for valid Instant=>PlainDateTime conversion for all
 	// built-in time zones (whose offsets must have a magnitude less than 24 hours).
-	const DATETIME_NS_MIN = NS_MIN.subtract(DAY_NANOS).add(bigInt.one);
-	const DATETIME_NS_MAX = NS_MAX.add(DAY_NANOS).subtract(bigInt.one);
-	// The pattern of leap years in the ISO 8601 calendar repeats every 400 years.
-	// The constant below is the number of nanoseconds in 400 years. It is used to
-	// avoid overflows when dealing with values at the edge legacy Date's range.
-	const MS_IN_400_YEAR_CYCLE = (400 * 365 + 97) * DAY_MS;
+	const DATETIME_NS_MIN = NS_MIN.subtract(NANOSECONDS_PER_DAY).add(bigInt.one);
+	const DATETIME_NS_MAX = NS_MAX.add(NANOSECONDS_PER_DAY).subtract(bigInt.one);
 	const YEAR_MIN = -271821;
 	const YEAR_MAX = 275760;
-	const BEFORE_FIRST_DST = DateUTC(1847, 0, 1); // 1847-01-01T00:00:00Z
+	const BEFORE_FIRST_DST = ISODateToEpochDays(1847, 1, 1) * MILLISECONDS_PER_DAY; // 1847-01-01T00:00:00Z
 
 	const BUILTIN_CALENDAR_IDS = ['iso8601', 'hebrew', 'islamic-umalqura', 'islamic-tbla', 'islamic-civil', 'islamicc', 'persian', 'ethiopic', 'ethioaa', 'ethiopic-amete-alem', 'coptic', 'chinese', 'dangi', 'roc', 'indian', 'buddhist', 'japanese', 'gregory'];
 	const ICU_LEGACY_TIME_ZONE_IDS = new Set$1(['ACT', 'AET', 'AGT', 'ART', 'AST', 'BET', 'BST', 'CAT', 'CNT', 'CST', 'CTT', 'EAT', 'ECT', 'IET', 'IST', 'JST', 'MIT', 'NET', 'NST', 'PLT', 'PNT', 'PRT', 'PST', 'SST', 'VST']);
-	function ToIntegerWithTruncation(value) {
-	  const number = ToNumber$2(value);
-	  if (number === 0) return 0;
+	function SnapToInteger(arg, nonIntHandling, property = 'value', minimum = -Infinity, maximum = Infinity) {
+	  const number = ToNumber$2(arg);
 	  if (NumberIsNaN(number) || !NumberIsFinite(number)) {
-	    throw new RangeError$1('invalid number value');
+	    throw new RangeError$1(`'${property}' cannot be Infinity or NaN`);
 	  }
-	  const integer = MathTrunc(number);
-	  if (integer === 0) return 0; // ℝ(value) in spec text; converts -0 to 0
-	  return integer;
-	}
-	function ToPositiveIntegerWithTruncation(value, property) {
-	  const integer = ToIntegerWithTruncation(value);
-	  if (integer <= 0) {
-	    throw new RangeError$1("property '".concat(property, "' cannot be a a number less than one"));
-	  }
-	  return integer;
-	}
-	function ToIntegerIfIntegral(value) {
-	  const number = ToNumber$2(value);
-	  if (!NumberIsFinite(number)) throw new RangeError$1('infinity is out of range');
-	  if (!IsIntegralNumber$1(number)) throw new RangeError$1("unsupported fractional value ".concat(value));
-	  if (number === 0) return 0; // ℝ(value) in spec text; converts -0 to 0
-	  return number;
+	  // ℝ(value) in spec text; converts -0 to 0
+	  let mv = number === 0 ? 0 : number;
+	  if (nonIntHandling === 'truncate') mv = MathTrunc(mv);
+	  if (!IsIntegralNumber$1(mv)) throw new RangeError$1(`'${property}' must be an integer, not ${arg}`);
+	  if (mv < minimum) throw new RangeError$1(`'${property}' cannot be less than ${minimum}`);
+	  if (mv > maximum) throw new RangeError$1(`'${property}' cannot be greater than ${maximum}`);
+	  return mv;
 	}
 
 	// This convenience function isn't in the spec, but is useful in the polyfill
@@ -8708,41 +9040,18 @@
 	function RequireString(value) {
 	  if (Type$1(value) !== 'String') {
 	    // Use String() to ensure that Symbols won't throw
-	    throw new TypeError$1("expected a string, not ".concat(String$1(value)));
+	    throw new TypeError$1(`expected a string, not ${String$1(value)}`);
 	  }
 	  return value;
 	}
-	function ToMonthCode(value) {
-	  const _ParseMonthCode = ParseMonthCode(value),
-	    monthNumber = _ParseMonthCode.monthNumber,
-	    isLeapMonth = _ParseMonthCode.isLeapMonth;
-	  return CreateMonthCode(monthNumber, isLeapMonth);
-	}
-	function ToOffsetString(value) {
-	  value = ToPrimitive$2(value, String$1);
-	  RequireString(value);
-	  ParseDateTimeUTCOffset(value);
-	  return value;
-	}
 	const CALENDAR_FIELD_KEYS = ['era', 'eraYear', 'year', 'month', 'monthCode', 'day', 'hour', 'minute', 'second', 'millisecond', 'microsecond', 'nanosecond', 'offset', 'timeZone'];
-	const BUILTIN_CASTS = new Map$1([['era', ToString$1], ['eraYear', ToIntegerWithTruncation], ['year', ToIntegerWithTruncation], ['month', value => ToPositiveIntegerWithTruncation(value, 'month')], ['monthCode', ToMonthCode], ['day', value => ToPositiveIntegerWithTruncation(value, 'day')], ['hour', ToIntegerWithTruncation], ['minute', ToIntegerWithTruncation], ['second', ToIntegerWithTruncation], ['millisecond', ToIntegerWithTruncation], ['microsecond', ToIntegerWithTruncation], ['nanosecond', ToIntegerWithTruncation], ['offset', ToOffsetString], ['timeZone', ToTemporalTimeZoneIdentifier]]);
-	const BUILTIN_DEFAULTS = new Map$1([['hour', 0], ['minute', 0], ['second', 0], ['millisecond', 0], ['microsecond', 0], ['nanosecond', 0]]);
 
-	// each item is [plural, singular, category, (length in ns)]
-	const TEMPORAL_UNITS = [['years', 'year', 'date'], ['months', 'month', 'date'], ['weeks', 'week', 'date'], ['days', 'day', 'date', DAY_NANOS], ['hours', 'hour', 'time', 3600e9], ['minutes', 'minute', 'time', 60e9], ['seconds', 'second', 'time', 1e9], ['milliseconds', 'millisecond', 'time', 1e6], ['microseconds', 'microsecond', 'time', 1e3], ['nanoseconds', 'nanosecond', 'time', 1]];
+	// each item is [plural, singular, (length in ns)]
+	const TEMPORAL_UNITS = [['years', 'year'], ['months', 'month'], ['weeks', 'week'], ['days', 'day', NANOSECONDS_PER_DAY], ['hours', 'hour', NANOSECONDS_PER_HOUR], ['minutes', 'minute', NANOSECONDS_PER_MINUTE], ['seconds', 'second', NANOSECONDS_PER_SECOND], ['milliseconds', 'millisecond', NANOSECONDS_PER_MILLISECOND], ['microseconds', 'microsecond', NANOSECONDS_PER_MICROSECOND], ['nanoseconds', 'nanosecond', 1]];
 	const SINGULAR_FOR = new Map$1(TEMPORAL_UNITS);
 	// Iterable destructuring is acceptable in this first-run code.
-	const UNITS_DESCENDING = Call$1(ArrayPrototypeMap, TEMPORAL_UNITS, [_ref => {
-	  let _ref2 = _slicedToArray(_ref, 2),
-	    s = _ref2[1];
-	  return s;
-	}]);
-	const NS_PER_TIME_UNIT = new Map$1(Call$1(ArrayPrototypeFlatMap, TEMPORAL_UNITS, [_ref3 => {
-	  let _ref4 = _slicedToArray(_ref3, 4),
-	    s = _ref4[1],
-	    l = _ref4[3];
-	  return l ? [[s, l]] : [];
-	}]));
+	const UNITS_DESCENDING = Call$1(ArrayPrototypeMap, TEMPORAL_UNITS, [([, s]) => s]);
+	const NS_PER_TIME_UNIT = new Map$1(Call$1(ArrayPrototypeFlatMap, TEMPORAL_UNITS, [([, s, l]) => l ? [[s, l]] : []]));
 	const DURATION_FIELDS = ['days', 'hours', 'microseconds', 'milliseconds', 'minutes', 'months', 'nanoseconds', 'seconds', 'weeks', 'years'];
 	const IntlDateTimeFormatEnUsCache = new Map$1();
 	function getIntlDateTimeFormatEnUsForTimeZone(timeZoneIdentifier) {
@@ -8806,7 +9115,7 @@
 	  if (showCalendar === 'never') return '';
 	  if (showCalendar === 'auto' && id === 'iso8601') return '';
 	  const flag = showCalendar === 'critical' ? '!' : '';
-	  return "[".concat(flag, "u-ca=").concat(id, "]");
+	  return `[${flag}u-ca=${id}]`;
 	}
 
 	// Not a separate abstract operation in the spec, because it only occurs in one
@@ -8820,47 +9129,47 @@
 	  let match;
 	  annotation.lastIndex = 0;
 	  while (match = Call$1(RegExpPrototypeExec, annotation, [annotations])) {
-	    const _match = match,
-	      critical = _match[1],
-	      key = _match[2],
-	      value = _match[3];
+	    const {
+	      1: critical,
+	      2: key,
+	      3: value
+	    } = match;
 	    if (key === 'u-ca') {
 	      if (calendar === undefined) {
 	        calendar = value;
 	        calendarWasCritical = critical === '!';
 	      } else if (critical === '!' || calendarWasCritical) {
-	        throw new RangeError$1("Invalid annotations in ".concat(annotations, ": more than one u-ca present with critical flag"));
+	        throw new RangeError$1(`Invalid annotations in ${annotations}: more than one u-ca present with critical flag`);
 	      }
 	    } else if (critical === '!') {
-	      throw new RangeError$1("Unrecognized annotation: !".concat(key, "=").concat(value));
+	      throw new RangeError$1(`Unrecognized annotation: !${key}=${value}`);
 	    }
 	  }
 	  return calendar;
 	}
 	function ParseISODateTime(isoString) {
-	  var _match$groups$hour, _match$groups$minute, _match$groups$second, _match$groups$fractio;
 	  // ZDT is the superset of fields for every other Temporal type
 	  const match = Call$1(RegExpPrototypeExec, zoneddatetime, [isoString]);
-	  if (!match) throw new RangeError$1("invalid RFC 9557 string: ".concat(isoString));
+	  if (!match) throw new RangeError$1(`invalid RFC 9557 string: ${isoString}`);
 	  const calendar = processAnnotations(match.groups.annotation);
 	  let yearString = match.groups.yearpart;
-	  if (yearString === '-000000') throw new RangeError$1("invalid RFC 9557 string: ".concat(isoString));
+	  if (yearString === '-000000') throw new RangeError$1(`invalid RFC 9557 string: ${isoString}`);
 	  const year = +yearString;
 	  const month = +match.groups.monthpart;
 	  const day = +match.groups.daypart;
-	  assert(month !== undefined && day !== undefined, "Month and day must be present if string ".concat(isoString, " matched"));
+	  assert(NumberIsFinite(month) && NumberIsFinite(day), `Month and day must be present if string ${isoString} matched`);
 	  const hasTime = match.groups.hour !== undefined;
 	  const hasMinute = match.groups.minute !== undefined;
 	  const hasSecond = match.groups.second !== undefined;
 	  const hasFraction = match.groups.fraction !== undefined;
 	  if (hasFraction && (!hasSecond || !hasMinute && hasTime)) {
-	    throw new RangeError$1("invalid RFC 9557 string: ".concat(isoString, ", only seconds may be fractional"));
+	    throw new RangeError$1(`invalid RFC 9557 string: ${isoString}, only seconds may be fractional`);
 	  }
-	  const hour = +((_match$groups$hour = match.groups.hour) !== null && _match$groups$hour !== void 0 ? _match$groups$hour : 0);
-	  const minute = +((_match$groups$minute = match.groups.minute) !== null && _match$groups$minute !== void 0 ? _match$groups$minute : 0);
-	  let second = +((_match$groups$second = match.groups.second) !== null && _match$groups$second !== void 0 ? _match$groups$second : 0);
+	  const hour = +(match.groups.hour ?? 0);
+	  const minute = +(match.groups.minute ?? 0);
+	  let second = +(match.groups.second ?? 0);
 	  if (second === 60) second = 59;
-	  const fraction = ((_match$groups$fractio = match.groups.fraction) !== null && _match$groups$fractio !== void 0 ? _match$groups$fractio : '') + '000000000';
+	  const fraction = (match.groups.fraction ?? '') + '000000000';
 	  const millisecond = +Call$1(StringPrototypeSlice, fraction, [0, 3]);
 	  const microsecond = +Call$1(StringPrototypeSlice, fraction, [3, 6]);
 	  const nanosecond = +Call$1(StringPrototypeSlice, fraction, [6, 9]);
@@ -8873,19 +9182,15 @@
 	    offset = match.groups.offset;
 	  }
 	  const tzAnnotation = match.groups.timeZoneID;
-	  RejectDateTime(year, month, day, hour, minute, second, millisecond, microsecond, nanosecond);
+	  // Note: Not assertions as in the spec, because our regexes use [0-9] and
+	  // don't support the spec's Early Errors.
+	  if (!IsValidISODate(year, month, day)) throw new RangeError$1(`${isoString} is not a valid date`);
+	  const time = hasTime ? CreateTimeRecord(hour, minute, second, millisecond, microsecond, nanosecond) : 'start-of-day';
 	  return {
 	    year,
 	    month,
 	    day,
-	    time: hasTime ? {
-	      hour,
-	      minute,
-	      second,
-	      millisecond,
-	      microsecond,
-	      nanosecond
-	    } : 'start-of-day',
+	    time,
 	    tzAnnotation,
 	    offset,
 	    z,
@@ -8912,39 +9217,44 @@
 	  const match = Call$1(RegExpPrototypeExec, time, [isoString]);
 	  let hour, minute, second, millisecond, microsecond, nanosecond, calendar;
 	  if (match) {
-	    var _match$groups$minute2, _match$groups$second2, _match$groups$fractio2;
 	    calendar = processAnnotations(match.groups.annotation);
 	    const hasFraction = match.groups.fraction !== undefined;
 	    const hasSecond = match.groups.second !== undefined;
 	    const hasMinute = match.groups.minute !== undefined;
 	    const hasHour = match.groups.hour !== undefined;
 	    if (hasFraction && (!hasSecond || !hasMinute && hasHour)) {
-	      throw new RangeError$1("invalid RFC 9557 string: ".concat(isoString, ", only seconds may be fractional"));
+	      throw new RangeError$1(`invalid RFC 9557 string: ${isoString}, only seconds may be fractional`);
 	    }
 	    hour = +match.groups.hour;
-	    assert(hour !== undefined, "Hour must be present if string ".concat(isoString, " matched"));
-	    minute = +((_match$groups$minute2 = match.groups.minute) !== null && _match$groups$minute2 !== void 0 ? _match$groups$minute2 : 0);
-	    second = +((_match$groups$second2 = match.groups.second) !== null && _match$groups$second2 !== void 0 ? _match$groups$second2 : 0);
+	    assert(hasHour, `Hour must be present if string ${isoString} matched`);
+	    minute = +(match.groups.minute ?? 0);
+	    second = +(match.groups.second ?? 0);
 	    if (second === 60) second = 59;
-	    const fraction = ((_match$groups$fractio2 = match.groups.fraction) !== null && _match$groups$fractio2 !== void 0 ? _match$groups$fractio2 : '') + '000000000';
+	    const fraction = (match.groups.fraction ?? '') + '000000000';
 	    millisecond = +Call$1(StringPrototypeSlice, fraction, [0, 3]);
 	    microsecond = +Call$1(StringPrototypeSlice, fraction, [3, 6]);
 	    nanosecond = +Call$1(StringPrototypeSlice, fraction, [6, 9]);
 	    if (match.groups.z) throw new RangeError$1('Z designator not supported for PlainTime');
+	    // Not an assertion as in the spec, because our regexes use [0-9]
+	    if (!IsValidTime(hour, minute, second, millisecond, microsecond, nanosecond)) {
+	      throw new RangeError$1(`invalid RFC 9557 string: ${isoString}, time components invalid`);
+	    }
 	  } else {
-	    const _ParseISODateTime = ParseISODateTime(isoString),
-	      time = _ParseISODateTime.time,
-	      z = _ParseISODateTime.z;
-	    if (time === 'start-of-day') throw new RangeError$1("time is missing in string: ".concat(isoString));
+	    const {
+	      time,
+	      z
+	    } = ParseISODateTime(isoString);
+	    if (time === 'start-of-day') throw new RangeError$1(`time is missing in string: ${isoString}`);
 	    if (z) throw new RangeError$1('Z designator not supported for PlainTime');
-	    hour = time.hour;
-	    minute = time.minute;
-	    second = time.second;
-	    millisecond = time.millisecond;
-	    microsecond = time.microsecond;
-	    nanosecond = time.nanosecond;
+	    ({
+	      hour,
+	      minute,
+	      second,
+	      millisecond,
+	      microsecond,
+	      nanosecond
+	    } = time);
 	  }
-	  RejectTime(hour, minute, second, millisecond, microsecond, nanosecond);
 	  // if it's a date-time string, OK
 	  if (Call$1(RegExpPrototypeTest, /[tT ][0-9][0-9]/, [isoString])) {
 	    return {
@@ -8959,17 +9269,11 @@
 	  }
 	  // Reject strings that are ambiguous with PlainMonthDay or PlainYearMonth.
 	  try {
-	    const _ParseTemporalMonthDa = ParseTemporalMonthDayString(isoString),
-	      month = _ParseTemporalMonthDa.month,
-	      day = _ParseTemporalMonthDa.day;
-	    RejectISODate(1972, month, day);
-	  } catch (_unused) {
+	    ParseTemporalMonthDayString(isoString);
+	  } catch {
 	    try {
-	      const _ParseTemporalYearMon = ParseTemporalYearMonthString(isoString),
-	        year = _ParseTemporalYearMon.year,
-	        month = _ParseTemporalYearMon.month;
-	      RejectISODate(year, month, 1);
-	    } catch (_unused2) {
+	      ParseTemporalYearMonthString(isoString);
+	    } catch {
 	      return {
 	        hour,
 	        minute,
@@ -8981,7 +9285,7 @@
 	      };
 	    }
 	  }
-	  throw new RangeError$1("invalid RFC 9557 time-only string ".concat(isoString, "; may need a T prefix"));
+	  throw new RangeError$1(`invalid RFC 9557 time-only string ${isoString}; may need a T prefix`);
 	}
 	function ParseTemporalYearMonthString(isoString) {
 	  const match = Call$1(RegExpPrototypeExec, yearmonth, [isoString]);
@@ -8989,7 +9293,7 @@
 	  if (match) {
 	    calendar = processAnnotations(match[3]);
 	    let yearString = match[1];
-	    if (yearString === '-000000') throw new RangeError$1("invalid RFC 9557 string: ".concat(isoString));
+	    if (yearString === '-000000') throw new RangeError$1(`invalid RFC 9557 string: ${isoString}`);
 	    year = +yearString;
 	    month = +match[2];
 	    referenceISODay = 1;
@@ -8999,14 +9303,16 @@
 	        throw new RangeError$1('YYYY-MM format is only valid with iso8601 calendar');
 	      }
 	    }
+	    assert(IsValidISODate(year, month, referenceISODay), 'YYYY-MM is enforced by PlainYearMonth regex');
 	  } else {
 	    let z;
-	    var _ParseISODateTime2 = ParseISODateTime(isoString);
-	    year = _ParseISODateTime2.year;
-	    month = _ParseISODateTime2.month;
-	    calendar = _ParseISODateTime2.calendar;
-	    referenceISODay = _ParseISODateTime2.day;
-	    z = _ParseISODateTime2.z;
+	    ({
+	      year,
+	      month,
+	      calendar,
+	      day: referenceISODay,
+	      z
+	    } = ParseISODateTime(isoString));
 	    if (z) throw new RangeError$1('Z designator not supported for PlainYearMonth');
 	  }
 	  return {
@@ -9023,20 +9329,27 @@
 	    calendar = processAnnotations(match[3]);
 	    month = +match[1];
 	    day = +match[2];
+	    referenceISOYear = 1972;
 	    if (calendar !== undefined) {
 	      calendar = ASCIILowercase(calendar);
 	      if (calendar !== 'iso8601') {
 	        throw new RangeError$1('MM-DD format is only valid with iso8601 calendar');
 	      }
 	    }
+	    // Not an assertion as in the spec, because our regexes don't have the
+	    // spec's Early Errors
+	    if (!IsValidISODate(referenceISOYear, month, day)) {
+	      throw new RangeError$1(`${isoString} invalid for MM-DD format`);
+	    }
 	  } else {
 	    let z;
-	    var _ParseISODateTime3 = ParseISODateTime(isoString);
-	    month = _ParseISODateTime3.month;
-	    day = _ParseISODateTime3.day;
-	    calendar = _ParseISODateTime3.calendar;
-	    referenceISOYear = _ParseISODateTime3.year;
-	    z = _ParseISODateTime3.z;
+	    ({
+	      month,
+	      day,
+	      calendar,
+	      year: referenceISOYear,
+	      z
+	    } = ParseISODateTime(isoString));
 	    if (z) throw new RangeError$1('Z designator not supported for PlainMonthDay');
 	  }
 	  return {
@@ -9046,15 +9359,15 @@
 	    referenceISOYear
 	  };
 	}
-	const TIMEZONE_IDENTIFIER = new RegExp$1("^".concat(timeZoneID.source, "$"), 'i');
-	const OFFSET_IDENTIFIER = new RegExp$1("^".concat(offsetIdentifier.source, "$"));
+	const TIMEZONE_IDENTIFIER = new RegExp$1(`^${timeZoneID.source}$`, 'i');
+	const OFFSET_IDENTIFIER = new RegExp$1(`^${offsetIdentifier.source}$`);
 	function throwBadTimeZoneStringError(timeZoneString) {
 	  // Offset identifiers only support minute precision, but offsets in ISO
 	  // strings support nanosecond precision. If the identifier is invalid but
 	  // it's a valid ISO offset, then it has sub-minute precision. Show a clearer
 	  // error message in that case.
 	  const msg = Call$1(RegExpPrototypeTest, OFFSET, [timeZoneString]) ? 'Seconds not allowed in offset time zone' : 'Invalid time zone';
-	  throw new RangeError$1("".concat(msg, ": ").concat(timeZoneString));
+	  throw new RangeError$1(`${msg}: ${timeZoneString}`);
 	}
 	function ParseTimeZoneIdentifier(identifier) {
 	  if (!Call$1(RegExpPrototypeTest, TIMEZONE_IDENTIFIER, [identifier])) {
@@ -9065,7 +9378,7 @@
 	    // The regex limits the input to minutes precision, so we know that the
 	    // division below will result in an integer.
 	    return {
-	      offsetMinutes: offsetNanoseconds / 60e9
+	      offsetMinutes: offsetNanoseconds / NANOSECONDS_PER_MINUTE
 	    };
 	  }
 	  return {
@@ -9086,10 +9399,11 @@
 	  }
 	  try {
 	    // Try parsing ISO string instead
-	    const _ParseISODateTime4 = ParseISODateTime(timeZoneString),
-	      tzAnnotation = _ParseISODateTime4.tzAnnotation,
-	      offset = _ParseISODateTime4.offset,
-	      z = _ParseISODateTime4.z;
+	    const {
+	      tzAnnotation,
+	      offset,
+	      z
+	    } = ParseISODateTime(timeZoneString);
 	    if (z || tzAnnotation || offset) {
 	      return {
 	        tzAnnotation,
@@ -9097,16 +9411,17 @@
 	        z
 	      };
 	    }
-	  } catch (_unused3) {
+	  } catch {
 	    // fall through
 	  }
 	  throwBadTimeZoneStringError(timeZoneString);
 	}
 	function ParseTemporalTimeZoneString(stringIdent) {
-	  const _ParseTemporalTimeZon = ParseTemporalTimeZoneStringRaw(stringIdent),
-	    tzAnnotation = _ParseTemporalTimeZon.tzAnnotation,
-	    offset = _ParseTemporalTimeZon.offset,
-	    z = _ParseTemporalTimeZon.z;
+	  const {
+	    tzAnnotation,
+	    offset,
+	    z
+	  } = ParseTemporalTimeZoneStringRaw(stringIdent);
 	  if (tzAnnotation) return ParseTimeZoneIdentifier(tzAnnotation);
 	  if (z) return ParseTimeZoneIdentifier('UTC');
 	  if (offset) return ParseTimeZoneIdentifier(offset);
@@ -9115,16 +9430,16 @@
 	}
 	function ParseTemporalDurationStringRaw(isoString) {
 	  const match = Call$1(RegExpPrototypeExec, duration, [isoString]);
-	  if (!match) throw new RangeError$1("invalid duration: ".concat(isoString));
+	  if (!match) throw new RangeError$1(`invalid duration: ${isoString}`);
 	  if (Call$1(ArrayPrototypeEvery, match, [(part, i) => i < 2 || part === undefined])) {
-	    throw new RangeError$1("invalid duration: ".concat(isoString));
+	    throw new RangeError$1(`invalid duration: ${isoString}`);
 	  }
 	  const sign = match[1] === '-' ? -1 : 1;
-	  const years = match[2] === undefined ? 0 : ToIntegerWithTruncation(match[2]) * sign;
-	  const months = match[3] === undefined ? 0 : ToIntegerWithTruncation(match[3]) * sign;
-	  const weeks = match[4] === undefined ? 0 : ToIntegerWithTruncation(match[4]) * sign;
-	  const days = match[5] === undefined ? 0 : ToIntegerWithTruncation(match[5]) * sign;
-	  const hours = match[6] === undefined ? 0 : ToIntegerWithTruncation(match[6]) * sign;
+	  const years = match[2] === undefined ? 0 : SnapToInteger(match[2], 'truncate') * sign;
+	  const months = match[3] === undefined ? 0 : SnapToInteger(match[3], 'truncate') * sign;
+	  const weeks = match[4] === undefined ? 0 : SnapToInteger(match[4], 'truncate') * sign;
+	  const days = match[5] === undefined ? 0 : SnapToInteger(match[5], 'truncate') * sign;
+	  const hours = match[6] === undefined ? 0 : SnapToInteger(match[6], 'truncate') * sign;
 	  let fHours = match[7];
 	  let minutesStr = match[8];
 	  let fMinutes = match[9];
@@ -9135,31 +9450,29 @@
 	  // fractional hours, minutes, or seconds, expressed in whole nanoseconds:
 	  let excessNanoseconds = 0;
 	  if (fHours !== undefined) {
-	    var _ref5, _ref6, _ref7;
-	    if ((_ref5 = (_ref6 = (_ref7 = minutesStr !== null && minutesStr !== void 0 ? minutesStr : fMinutes) !== null && _ref7 !== void 0 ? _ref7 : secondsStr) !== null && _ref6 !== void 0 ? _ref6 : fSeconds) !== null && _ref5 !== void 0 ? _ref5 : false) {
+	    if (minutesStr ?? fMinutes ?? secondsStr ?? fSeconds ?? false) {
 	      throw new RangeError$1('only the smallest unit can be fractional');
 	    }
-	    excessNanoseconds = ToIntegerWithTruncation(Call$1(StringPrototypeSlice, fHours + '000000000', [0, 9])) * 3600 * sign;
+	    excessNanoseconds = SnapToInteger(Call$1(StringPrototypeSlice, fHours + '000000000', [0, 9]), 'truncate') * 3600 * sign;
 	  } else {
-	    minutes = minutesStr === undefined ? 0 : ToIntegerWithTruncation(minutesStr) * sign;
+	    minutes = minutesStr === undefined ? 0 : SnapToInteger(minutesStr, 'truncate') * sign;
 	    if (fMinutes !== undefined) {
-	      var _ref8;
-	      if ((_ref8 = secondsStr !== null && secondsStr !== void 0 ? secondsStr : fSeconds) !== null && _ref8 !== void 0 ? _ref8 : false) {
+	      if (secondsStr ?? fSeconds ?? false) {
 	        throw new RangeError$1('only the smallest unit can be fractional');
 	      }
-	      excessNanoseconds = ToIntegerWithTruncation(Call$1(StringPrototypeSlice, fMinutes + '000000000', [0, 9])) * 60 * sign;
+	      excessNanoseconds = SnapToInteger(Call$1(StringPrototypeSlice, fMinutes + '000000000', [0, 9]), 'truncate') * 60 * sign;
 	    } else {
-	      seconds = secondsStr === undefined ? 0 : ToIntegerWithTruncation(secondsStr) * sign;
+	      seconds = secondsStr === undefined ? 0 : SnapToInteger(secondsStr, 'truncate') * sign;
 	      if (fSeconds !== undefined) {
-	        excessNanoseconds = ToIntegerWithTruncation(Call$1(StringPrototypeSlice, fSeconds + '000000000', [0, 9])) * sign;
+	        excessNanoseconds = SnapToInteger(Call$1(StringPrototypeSlice, fSeconds + '000000000', [0, 9]), 'truncate') * sign;
 	      }
 	    }
 	  }
-	  const nanoseconds = excessNanoseconds % 1000;
-	  const microseconds = MathTrunc(excessNanoseconds / 1000) % 1000;
-	  const milliseconds = MathTrunc(excessNanoseconds / 1e6) % 1000;
-	  seconds += MathTrunc(excessNanoseconds / 1e9) % 60;
-	  minutes += MathTrunc(excessNanoseconds / 60e9);
+	  const nanoseconds = excessNanoseconds % NANOSECONDS_PER_MICROSECOND;
+	  const microseconds = MathTrunc(excessNanoseconds / NANOSECONDS_PER_MICROSECOND) % 1000;
+	  const milliseconds = MathTrunc(excessNanoseconds / NANOSECONDS_PER_MILLISECOND) % 1000;
+	  seconds += MathTrunc(excessNanoseconds / NANOSECONDS_PER_SECOND) % 60;
+	  minutes += MathTrunc(excessNanoseconds / NANOSECONDS_PER_MINUTE);
 	  RejectDuration(years, months, weeks, days, hours, minutes, seconds, milliseconds, microseconds, nanoseconds);
 	  return {
 	    years,
@@ -9175,60 +9488,41 @@
 	  };
 	}
 	function ParseTemporalDurationString(isoString) {
-	  const _ParseTemporalDuratio = ParseTemporalDurationStringRaw(isoString),
-	    years = _ParseTemporalDuratio.years,
-	    months = _ParseTemporalDuratio.months,
-	    weeks = _ParseTemporalDuratio.weeks,
-	    days = _ParseTemporalDuratio.days,
-	    hours = _ParseTemporalDuratio.hours,
-	    minutes = _ParseTemporalDuratio.minutes,
-	    seconds = _ParseTemporalDuratio.seconds,
-	    milliseconds = _ParseTemporalDuratio.milliseconds,
-	    microseconds = _ParseTemporalDuratio.microseconds,
-	    nanoseconds = _ParseTemporalDuratio.nanoseconds;
+	  const {
+	    years,
+	    months,
+	    weeks,
+	    days,
+	    hours,
+	    minutes,
+	    seconds,
+	    milliseconds,
+	    microseconds,
+	    nanoseconds
+	  } = ParseTemporalDurationStringRaw(isoString);
 	  const TemporalDuration = GetIntrinsic('%Temporal.Duration%');
 	  return new TemporalDuration(years, months, weeks, days, hours, minutes, seconds, milliseconds, microseconds, nanoseconds);
 	}
 	function RegulateISODate(year, month, day, overflow) {
-	  switch (overflow) {
-	    case 'reject':
-	      RejectISODate(year, month, day);
-	      break;
-	    case 'constrain':
-	      var _ConstrainISODate = ConstrainISODate(year, month, day);
-	      year = _ConstrainISODate.year;
-	      month = _ConstrainISODate.month;
-	      day = _ConstrainISODate.day;
-	      break;
+	  if (overflow === 'constrain') {
+	    month = ConstrainToRange(month, 1, 12);
+	    const daysInMonth = ISODaysInMonth(year, month);
+	    day = ConstrainToRange(day, 1, daysInMonth);
+	    return CreateISODateRecordInfallible(year, month, day);
 	  }
-	  return {
-	    year,
-	    month,
-	    day
-	  };
+	  return CreateISODateRecord(year, month, day);
 	}
 	function RegulateTime(hour, minute, second, millisecond, microsecond, nanosecond, overflow) {
-	  switch (overflow) {
-	    case 'reject':
-	      RejectTime(hour, minute, second, millisecond, microsecond, nanosecond);
-	      break;
-	    case 'constrain':
-	      hour = ConstrainToRange(hour, 0, 23);
-	      minute = ConstrainToRange(minute, 0, 59);
-	      second = ConstrainToRange(second, 0, 59);
-	      millisecond = ConstrainToRange(millisecond, 0, 999);
-	      microsecond = ConstrainToRange(microsecond, 0, 999);
-	      nanosecond = ConstrainToRange(nanosecond, 0, 999);
-	      break;
+	  if (overflow === 'constrain') {
+	    hour = ConstrainToRange(hour, 0, 23);
+	    minute = ConstrainToRange(minute, 0, 59);
+	    second = ConstrainToRange(second, 0, 59);
+	    millisecond = ConstrainToRange(millisecond, 0, 999);
+	    microsecond = ConstrainToRange(microsecond, 0, 999);
+	    nanosecond = ConstrainToRange(nanosecond, 0, 999);
+	    return CreateTimeRecordInfallible(hour, minute, second, millisecond, microsecond, nanosecond);
 	  }
-	  return {
-	    hour,
-	    minute,
-	    second,
-	    millisecond,
-	    microsecond,
-	    nanosecond
-	  };
+	  return CreateTimeRecord(hour, minute, second, millisecond, microsecond, nanosecond);
 	}
 	function ToTemporalPartialDurationRecord(temporalDurationLike) {
 	  if (Type$1(temporalDurationLike) !== 'Object') {
@@ -9252,7 +9546,7 @@
 	    const value = temporalDurationLike[property];
 	    if (value !== undefined) {
 	      any = true;
-	      result[property] = ToIntegerIfIntegral(value);
+	      result[property] = SnapToInteger(value, 'reject', property);
 	    }
 	  }
 	  if (!any) {
@@ -9262,8 +9556,8 @@
 	}
 	function AdjustDateDurationRecord(dateDuration, newDays, newWeeks, newMonths) {
 	  assert(newDays !== undefined, 'days must be provided to AdjustDateDurationRecord');
-	  const months = newMonths !== null && newMonths !== void 0 ? newMonths : dateDuration.months;
-	  const weeks = newWeeks !== null && newWeeks !== void 0 ? newWeeks : dateDuration.weeks;
+	  const months = newMonths ?? dateDuration.months;
+	  const weeks = newWeeks ?? dateDuration.weeks;
 	  RejectDuration(dateDuration.years, months, weeks, newDays, 0, 0, 0, 0, 0, 0);
 	  return {
 	    years: dateDuration.years,
@@ -9278,12 +9572,6 @@
 	    months: 0,
 	    weeks: 0,
 	    days: 0
-	  };
-	}
-	function CombineISODateAndTimeRecord(isoDate, time) {
-	  return {
-	    isoDate,
-	    time
 	  };
 	}
 	function MidnightTimeRecord() {
@@ -9308,14 +9596,33 @@
 	    nanosecond: 0
 	  };
 	}
+
+	// Helper function for throwing errors with good messages
+	function validateStringValue(property, value, allowedValues) {
+	  if (!Call$1(ArrayPrototypeIncludes, allowedValues, [value])) {
+	    throw new RangeError$1(`${property} must be one of ${Call$1(ArrayPrototypeJoin, allowedValues, [', '])}, not ${value}`);
+	  }
+	}
 	function GetTemporalOverflowOption(options) {
-	  return GetOption(options, 'overflow', ['constrain', 'reject'], 'constrain');
+	  const value = options.overflow;
+	  if (value === undefined) return 'constrain';
+	  const stringValue = ToString$1(value);
+	  validateStringValue('overflow', stringValue, ['constrain', 'reject']);
+	  return stringValue;
 	}
 	function GetTemporalDisambiguationOption(options) {
-	  return GetOption(options, 'disambiguation', ['compatible', 'earlier', 'later', 'reject'], 'compatible');
+	  const value = options.disambiguation;
+	  if (value === undefined) return 'compatible';
+	  const stringValue = ToString$1(value);
+	  validateStringValue('disambiguation', stringValue, ['compatible', 'earlier', 'later', 'reject']);
+	  return stringValue;
 	}
 	function GetRoundingModeOption(options, fallback) {
-	  return GetOption(options, 'roundingMode', ['ceil', 'floor', 'expand', 'trunc', 'halfCeil', 'halfFloor', 'halfExpand', 'halfTrunc', 'halfEven'], fallback);
+	  const value = options.roundingMode;
+	  if (value === undefined) return fallback;
+	  const stringValue = ToString$1(value);
+	  validateStringValue('roundingMode', stringValue, ['ceil', 'floor', 'expand', 'trunc', 'halfCeil', 'halfFloor', 'halfExpand', 'halfTrunc', 'halfEven']);
+	  return stringValue;
 	}
 	function NegateRoundingMode(roundingMode) {
 	  switch (roundingMode) {
@@ -9332,36 +9639,52 @@
 	  }
 	}
 	function GetTemporalOffsetOption(options, fallback) {
-	  return GetOption(options, 'offset', ['prefer', 'use', 'ignore', 'reject'], fallback);
+	  const value = options.offset;
+	  if (value === undefined) return fallback;
+	  const stringValue = ToString$1(value);
+	  validateStringValue('offset', stringValue, ['prefer', 'use', 'ignore', 'reject']);
+	  return stringValue;
 	}
 	function GetTemporalShowCalendarNameOption(options) {
-	  return GetOption(options, 'calendarName', ['auto', 'always', 'never', 'critical'], 'auto');
+	  const value = options.calendarName;
+	  if (value === undefined) return 'auto';
+	  const stringValue = ToString$1(value);
+	  validateStringValue('calendarName', stringValue, ['auto', 'always', 'never', 'critical']);
+	  return stringValue;
 	}
 	function GetTemporalShowTimeZoneNameOption(options) {
-	  return GetOption(options, 'timeZoneName', ['auto', 'never', 'critical'], 'auto');
+	  const value = options.timeZoneName;
+	  if (value === undefined) return 'auto';
+	  const stringValue = ToString$1(value);
+	  validateStringValue('timeZoneName', stringValue, ['auto', 'never', 'critical']);
+	  return stringValue;
 	}
 	function GetTemporalShowOffsetOption(options) {
-	  return GetOption(options, 'offset', ['auto', 'never'], 'auto');
+	  const value = options.offset;
+	  if (value === undefined) return 'auto';
+	  const stringValue = ToString$1(value);
+	  validateStringValue('offset', stringValue, ['auto', 'never']);
+	  return stringValue;
 	}
 	function GetDirectionOption(options) {
-	  return GetOption(options, 'direction', ['next', 'previous'], REQUIRED);
+	  const value = options.direction;
+	  if (value === undefined) throw new RangeError$1("'direction' option is required");
+	  const stringValue = ToString$1(value);
+	  validateStringValue('direction', stringValue, ['next', 'previous']);
+	  return stringValue;
 	}
 	function GetRoundingIncrementOption(options) {
 	  let increment = options.roundingIncrement;
 	  if (increment === undefined) return 1;
-	  const integerIncrement = ToIntegerWithTruncation(increment);
-	  if (integerIncrement < 1 || integerIncrement > 1e9) {
-	    throw new RangeError$1("roundingIncrement must be at least 1 and at most 1e9, not ".concat(increment));
-	  }
-	  return integerIncrement;
+	  return SnapToInteger(increment, 'truncate', 'roundingIncrement', 1, 1e9);
 	}
 	function ValidateTemporalRoundingIncrement(increment, dividend, inclusive) {
 	  const maximum = inclusive ? dividend : dividend - 1;
 	  if (increment > maximum) {
-	    throw new RangeError$1("roundingIncrement must be at least 1 and less than ".concat(maximum, ", not ").concat(increment));
+	    throw new RangeError$1(`roundingIncrement must be at least 1 and less than ${maximum}, not ${increment}`);
 	  }
 	  if (dividend % increment !== 0) {
-	    throw new RangeError$1("Rounding increment must divide evenly into ".concat(dividend));
+	    throw new RangeError$1(`Rounding increment must divide evenly into ${dividend}`);
 	  }
 	}
 	function GetTemporalFractionalSecondDigitsOption(options) {
@@ -9370,13 +9693,13 @@
 	  if (Type$1(digitsValue) !== 'Number') {
 	    const digitsString = ToString$1(digitsValue);
 	    if (digitsString !== 'auto') {
-	      throw new RangeError$1("fractionalSecondDigits must be 'auto' or 0 through 9, not ".concat(digitsString));
+	      throw new RangeError$1(`fractionalSecondDigits must be 'auto' or 0 through 9, not ${digitsString}`);
 	    }
 	    return 'auto';
 	  }
 	  const digitCount = MathFloor(digitsValue);
 	  if (!NumberIsFinite(digitCount) || digitCount < 0 || digitCount > 9) {
-	    throw new RangeError$1("fractionalSecondDigits must be 'auto' or 0 through 9, not ".concat(digitsValue));
+	    throw new RangeError$1(`fractionalSecondDigits must be 'auto' or 0 through 9, not ${digitsValue}`);
 	  }
 	  return digitCount;
 	}
@@ -9453,8 +9776,7 @@
 	  }
 	}
 	const REQUIRED = Symbol$1('~required~');
-	function GetTemporalUnitValuedOption(options, key) {
-	  let requiredOrUndefined = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : undefined;
+	function GetTemporalUnitValuedOption(options, key, requiredOrUndefined = undefined) {
 	  const allowedStrings = [];
 	  for (let index = 0; index < TEMPORAL_UNITS.length; index++) {
 	    const unitInfo = TEMPORAL_UNITS[index];
@@ -9463,23 +9785,28 @@
 	    Call$1(ArrayPrototypePush, allowedStrings, [singular, plural]);
 	  }
 	  Call$1(ArrayPrototypePush, allowedStrings, ['auto']);
-	  let retval = GetOption(options, key, allowedStrings, requiredOrUndefined);
-	  if (retval === undefined) return undefined;
+	  const value = options[key];
+	  if (value === undefined) {
+	    if (requiredOrUndefined === REQUIRED) throw new RangeError$1(`'${key}' option is required`);
+	    return undefined;
+	  }
+	  let retval = ToString$1(value);
+	  if (retval === 'auto') return 'auto';
+	  validateStringValue(key, retval, allowedStrings);
 	  if (Call$1(MapPrototypeHas, SINGULAR_FOR, [retval])) retval = Call$1(MapPrototypeGet, SINGULAR_FOR, [retval]);
 	  return retval;
 	}
-	function ValidateTemporalUnitValue(value, unitGroup) {
-	  let extraValues = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : [];
+	function ValidateTemporalUnitValue(value, unitGroup, extraValues = []) {
 	  if (value === undefined) return;
 	  if (Call$1(ArrayPrototypeIncludes, extraValues, [value])) return;
 	  for (let index = 0; index < TEMPORAL_UNITS.length; index++) {
 	    const unitInfo = TEMPORAL_UNITS[index];
 	    const plural = unitInfo[1];
-	    const category = unitInfo[2];
 	    if (value !== plural) continue;
-	    if (unitGroup === 'datetime' || unitGroup === category) return;
+	    if (IsDateUnit(value) && (unitGroup === 'date' || unitGroup === 'datetime')) return;
+	    if (IsTimeUnit(value) && (unitGroup === 'time' || unitGroup === 'datetime')) return;
 	  }
-	  throw new RangeError$1("".concat(value, " not allowed as a ").concat(unitGroup, " unit"));
+	  throw new RangeError$1(`${value} not allowed as a ${unitGroup} unit`);
 	}
 	function GetTemporalRelativeToOption(options) {
 	  // returns: {
@@ -9507,24 +9834,28 @@
 	      };
 	    }
 	    calendar = GetTemporalCalendarIdentifierWithISODefault(relativeTo);
-	    const fields = PrepareCalendarFields(calendar, relativeTo, ['year', 'month', 'monthCode', 'day'], ['hour', 'minute', 'second', 'millisecond', 'microsecond', 'nanosecond', 'offset', 'timeZone'], []);
-	    var _InterpretTemporalDat = InterpretTemporalDateTimeFields(calendar, fields, 'constrain');
-	    isoDate = _InterpretTemporalDat.isoDate;
-	    time = _InterpretTemporalDat.time;
-	    offset = fields.offset;
-	    timeZone = fields.timeZone;
+	    const fields = PrepareCalendarFields(calendar, relativeTo, 'date-fields', 'time-fields-with-time-zone-and-offset', 'no-required-fields');
+	    ({
+	      isoDate,
+	      time
+	    } = InterpretTemporalDateTimeFields(calendar, fields, 'constrain'));
+	    ({
+	      offset,
+	      timeZone
+	    } = fields);
 	    if (offset === undefined) offsetBehaviour = 'wall';
 	  } else {
 	    let tzAnnotation, z, year, month, day;
-	    var _ParseISODateTime5 = ParseISODateTime(RequireString(relativeTo));
-	    year = _ParseISODateTime5.year;
-	    month = _ParseISODateTime5.month;
-	    day = _ParseISODateTime5.day;
-	    time = _ParseISODateTime5.time;
-	    calendar = _ParseISODateTime5.calendar;
-	    tzAnnotation = _ParseISODateTime5.tzAnnotation;
-	    offset = _ParseISODateTime5.offset;
-	    z = _ParseISODateTime5.z;
+	    ({
+	      year,
+	      month,
+	      day,
+	      time,
+	      calendar,
+	      tzAnnotation,
+	      offset,
+	      z
+	    } = ParseISODateTime(RequireString(relativeTo)));
 	    if (tzAnnotation) {
 	      timeZone = ToTemporalTimeZoneIdentifier(tzAnnotation);
 	      if (z) {
@@ -9545,11 +9876,7 @@
 	    }
 	    if (!calendar) calendar = 'iso8601';
 	    calendar = CanonicalizeCalendar(calendar);
-	    isoDate = {
-	      year,
-	      month,
-	      day
-	    };
+	    isoDate = CreateISODateRecordInfallible(year, month, day);
 	  }
 	  if (timeZone === undefined) {
 	    return {
@@ -9574,20 +9901,26 @@
 	  if (GetSlot(duration, MICROSECONDS) !== 0) return 'microsecond';
 	  return 'nanosecond';
 	}
-	function LargerOfTwoTemporalUnits(unit1, unit2) {
-	  const i1 = Call$1(ArrayPrototypeIndexOf, UNITS_DESCENDING, [unit1]);
-	  const i2 = Call$1(ArrayPrototypeIndexOf, UNITS_DESCENDING, [unit2]);
-	  if (i1 > i2) {
-	    return unit2;
-	  }
-	  return unit1;
+	function LargerOfTwoTemporalUnits(xUnit, yUnit) {
+	  if (xUnit === 'year' || yUnit === 'year') return 'year';
+	  if (xUnit === 'month' || yUnit === 'month') return 'month';
+	  if (xUnit === 'week' || yUnit === 'week') return 'week';
+	  if (xUnit === 'day' || yUnit === 'day') return 'day';
+	  if (xUnit === 'hour' || yUnit === 'hour') return 'hour';
+	  if (xUnit === 'minute' || yUnit === 'minute') return 'minute';
+	  if (xUnit === 'second' || yUnit === 'second') return 'second';
+	  if (xUnit === 'millisecond' || yUnit === 'millisecond') return 'millisecond';
+	  if (xUnit === 'microsecond' || yUnit === 'microsecond') return 'microsecond';
+	  return 'nanosecond';
 	}
 	function IsCalendarUnit(unit) {
 	  return unit === 'year' || unit === 'month' || unit === 'week';
 	}
-	function TemporalUnitCategory(unit) {
-	  if (IsCalendarUnit(unit) || unit === 'day') return 'date';
-	  return 'time';
+	function IsDateUnit(unit) {
+	  return IsCalendarUnit(unit) || unit === 'day';
+	}
+	function IsTimeUnit(unit) {
+	  return !IsDateUnit(unit);
 	}
 	function calendarImplForID(calendar) {
 	  return GetIntrinsic('%calendarImpl%')(calendar);
@@ -9595,8 +9928,7 @@
 	function calendarImplForObj(temporalObj) {
 	  return GetIntrinsic('%calendarImpl%')(GetSlot(temporalObj, CALENDAR));
 	}
-	function ISODateToFields(calendar, isoDate) {
-	  let type = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 'date';
+	function ISODateToFields(calendar, isoDate, type = 'date') {
 	  const fields = ObjectCreate(null);
 	  const calendarImpl = calendarImplForID(calendar);
 	  const calendarDate = calendarImpl.isoToDate(isoDate, {
@@ -9613,32 +9945,110 @@
 	  }
 	  return fields;
 	}
-	function PrepareCalendarFields(calendar, bag, calendarFieldNames, nonCalendarFieldNames, requiredFields) {
-	  const extraFieldNames = calendarImplForID(calendar).extraFields(calendarFieldNames);
-	  const fields = Call$1(ArrayPrototypeConcat, calendarFieldNames, [nonCalendarFieldNames, extraFieldNames]);
+	function PrepareCalendarFields(calendar, bag, calendarFields, nonCalendarFields, requiredFields) {
+	  let propertyNames;
+	  switch (calendarFields) {
+	    case 'date-fields':
+	      propertyNames = ['day', 'month', 'monthCode', 'year'];
+	      break;
+	    case 'year-month-fields':
+	      propertyNames = ['month', 'monthCode', 'year'];
+	      break;
+	    case 'only-day':
+	      propertyNames = ['day'];
+	      break;
+	    case 'only-year':
+	      propertyNames = ['year'];
+	      break;
+	    /* c8 ignore next 2 */
+	    default:
+	      assertNotReached(`invalid calendarFields ${calendarFields}`);
+	  }
+	  const extraFieldNames = calendarImplForID(calendar).extraFields(propertyNames);
+	  switch (nonCalendarFields) {
+	    case 'time-fields-with-time-zone-and-offset':
+	      Call$1(ArrayPrototypePush, propertyNames, ['timeZone']);
+	    // fallthrough
+	    case 'time-fields-with-offset':
+	      Call$1(ArrayPrototypePush, propertyNames, ['offset']);
+	    //fallthrough
+	    case 'time-fields':
+	      Call$1(ArrayPrototypePush, propertyNames, ['hour', 'microsecond', 'millisecond', 'minute', 'nanosecond', 'second']);
+	      break;
+	    case 'no-non-calendar-fields':
+	      break;
+	    /* c8 ignore next 2 */
+	    default:
+	      assertNotReached(`invalid nonCalendarFields ${nonCalendarFields}`);
+	  }
+	  Call$1(ArrayPrototypePush, propertyNames, extraFieldNames);
 	  const result = ObjectCreate(null);
-	  let any = false;
-	  Call$1(ArrayPrototypeSort, fields, []);
-	  for (let index = 0; index < fields.length; index++) {
-	    const property = fields[index];
+	  if (requiredFields !== 'partial') {
+	    result.hour = 0;
+	    result.minute = 0;
+	    result.second = 0;
+	    result.millisecond = 0;
+	    result.microsecond = 0;
+	    result.nanosecond = 0;
+	  }
+	  let anyPresent = false;
+	  Call$1(ArrayPrototypeSort, propertyNames, []);
+	  for (let index = 0; index < propertyNames.length; index++) {
+	    const property = propertyNames[index];
 	    const value = bag[property];
-	    if (value !== undefined) {
-	      any = true;
-	      result[property] = Call$1(MapPrototypeGet, BUILTIN_CASTS, [property])(value);
-	    } else if (requiredFields !== 'partial') {
-	      if (Call$1(ArrayPrototypeIncludes, requiredFields, [property])) {
-	        throw new TypeError$1("required property '".concat(property, "' missing or undefined"));
+	    if (value === undefined) {
+	      if (requiredFields === 'time-zone' && property === 'timeZone') {
+	        throw new TypeError$1("required property 'timeZone' missing or undefined");
 	      }
-	      result[property] = Call$1(MapPrototypeGet, BUILTIN_DEFAULTS, [property]);
+	    } else {
+	      anyPresent = true;
+	      switch (property) {
+	        case 'eraYear':
+	        case 'year':
+	        case 'hour':
+	        case 'minute':
+	        case 'second':
+	        case 'millisecond':
+	        case 'microsecond':
+	        case 'nanosecond':
+	          result[property] = SnapToInteger(value, 'truncate', property);
+	          break;
+	        case 'month':
+	        case 'day':
+	          result[property] = SnapToInteger(value, 'truncate', property, 1);
+	          break;
+	        case 'era':
+	          result.era = ToString$1(value);
+	          break;
+	        case 'timeZone':
+	          result.timeZone = ToTemporalTimeZoneIdentifier(value);
+	          break;
+	        case 'monthCode':
+	          {
+	            const parsed = ParseMonthCode(value);
+	            result.monthCode = CreateMonthCode(parsed.monthNumber, parsed.isLeapMonth);
+	          }
+	          break;
+	        case 'offset':
+	          {
+	            const offset = ToPrimitive$2(value, String$1);
+	            RequireString(offset);
+	            ParseDateTimeUTCOffset(offset);
+	            result.offset = offset;
+	          }
+	          break;
+	        /* c8 ignore next 2 */
+	        default:
+	          assertNotReached(`wrong property ${property}`);
+	      }
 	    }
 	  }
-	  if (requiredFields === 'partial' && !any) {
+	  if (requiredFields === 'partial' && !anyPresent) {
 	    throw new TypeError$1('no supported properties found');
 	  }
 	  return result;
 	}
-	function ToTemporalTimeRecord(bag) {
-	  let completeness = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'complete';
+	function ToTemporalTimeRecord(bag, completeness = 'complete') {
 	  const fields = ['hour', 'microsecond', 'millisecond', 'minute', 'nanosecond', 'second'];
 	  let any = false;
 	  const result = ObjectCreate(null);
@@ -9646,7 +10056,7 @@
 	    const field = fields[index];
 	    const value = bag[field];
 	    if (value !== undefined) {
-	      result[field] = ToIntegerWithTruncation(value);
+	      result[field] = SnapToInteger(value, 'truncate', field);
 	      any = true;
 	    } else if (completeness === 'complete') {
 	      result[field] = 0;
@@ -9655,8 +10065,7 @@
 	  if (!any) throw new TypeError$1('invalid time-like');
 	  return result;
 	}
-	function ToTemporalDate(item) {
-	  let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	function ToTemporalDate(item, options = undefined) {
 	  if (Type$1(item) === 'Object') {
 	    if (IsTemporalDate(item)) {
 	      GetTemporalOverflowOption(GetOptionsObject(options));
@@ -9673,34 +10082,34 @@
 	      return CreateTemporalDate(GetSlot(item, ISO_DATE_TIME).isoDate, GetSlot(item, CALENDAR));
 	    }
 	    const calendar = GetTemporalCalendarIdentifierWithISODefault(item);
-	    const fields = PrepareCalendarFields(calendar, item, ['year', 'month', 'monthCode', 'day'], [], []);
+	    const fields = PrepareCalendarFields(calendar, item, 'date-fields', 'no-non-calendar-fields', 'no-required-fields');
 	    const overflow = GetTemporalOverflowOption(GetOptionsObject(options));
 	    const isoDate = CalendarDateFromFields(calendar, fields, overflow);
 	    return CreateTemporalDate(isoDate, calendar);
 	  }
-	  let _ParseTemporalDateStr = ParseTemporalDateString(RequireString(item)),
-	    year = _ParseTemporalDateStr.year,
-	    month = _ParseTemporalDateStr.month,
-	    day = _ParseTemporalDateStr.day,
-	    calendar = _ParseTemporalDateStr.calendar,
-	    z = _ParseTemporalDateStr.z;
+	  let {
+	    year,
+	    month,
+	    day,
+	    calendar,
+	    z
+	  } = ParseTemporalDateString(RequireString(item));
 	  if (z) throw new RangeError$1('Z designator not supported for PlainDate');
 	  if (!calendar) calendar = 'iso8601';
 	  calendar = CanonicalizeCalendar(calendar);
 	  GetTemporalOverflowOption(GetOptionsObject(options)); // validate and ignore
-	  return CreateTemporalDate({
-	    year,
-	    month,
-	    day
-	  }, calendar);
+	  const isoDate = CreateISODateRecordInfallible(year, month, day);
+	  return CreateTemporalDate(isoDate, calendar);
 	}
 	function InterpretTemporalDateTimeFields(calendar, fields, overflow) {
 	  const isoDate = CalendarDateFromFields(calendar, fields, overflow);
 	  const time = RegulateTime(fields.hour, fields.minute, fields.second, fields.millisecond, fields.microsecond, fields.nanosecond, overflow);
-	  return CombineISODateAndTimeRecord(isoDate, time);
+	  return {
+	    isoDate,
+	    time
+	  };
 	}
-	function ToTemporalDateTime(item) {
-	  let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	function ToTemporalDateTime(item, options = undefined) {
 	  let isoDate, time, calendar;
 	  if (Type$1(item) === 'Object') {
 	    if (IsTemporalDateTime(item)) {
@@ -9714,37 +10123,39 @@
 	    }
 	    if (IsTemporalDate(item)) {
 	      GetTemporalOverflowOption(GetOptionsObject(options));
-	      return CreateTemporalDateTime(CombineISODateAndTimeRecord(GetSlot(item, ISO_DATE), MidnightTimeRecord()), GetSlot(item, CALENDAR));
+	      return CreateTemporalDateTime({
+	        isoDate: GetSlot(item, ISO_DATE),
+	        time: MidnightTimeRecord()
+	      }, GetSlot(item, CALENDAR));
 	    }
 	    calendar = GetTemporalCalendarIdentifierWithISODefault(item);
-	    const fields = PrepareCalendarFields(calendar, item, ['year', 'month', 'monthCode', 'day'], ['hour', 'minute', 'second', 'millisecond', 'microsecond', 'nanosecond'], []);
+	    const fields = PrepareCalendarFields(calendar, item, 'date-fields', 'time-fields', 'no-required-fields');
 	    const overflow = GetTemporalOverflowOption(GetOptionsObject(options));
-	    var _InterpretTemporalDat2 = InterpretTemporalDateTimeFields(calendar, fields, overflow);
-	    isoDate = _InterpretTemporalDat2.isoDate;
-	    time = _InterpretTemporalDat2.time;
+	    ({
+	      isoDate,
+	      time
+	    } = InterpretTemporalDateTimeFields(calendar, fields, overflow));
 	  } else {
 	    let z, year, month, day;
-	    var _ParseTemporalDateTim = ParseTemporalDateTimeString(RequireString(item));
-	    year = _ParseTemporalDateTim.year;
-	    month = _ParseTemporalDateTim.month;
-	    day = _ParseTemporalDateTim.day;
-	    time = _ParseTemporalDateTim.time;
-	    calendar = _ParseTemporalDateTim.calendar;
-	    z = _ParseTemporalDateTim.z;
+	    ({
+	      year,
+	      month,
+	      day,
+	      time,
+	      calendar,
+	      z
+	    } = ParseTemporalDateTimeString(RequireString(item)));
 	    if (z) throw new RangeError$1('Z designator not supported for PlainDateTime');
 	    if (time === 'start-of-day') time = MidnightTimeRecord();
-	    RejectDateTime(year, month, day, time.hour, time.minute, time.second, time.millisecond, time.microsecond, time.nanosecond);
 	    if (!calendar) calendar = 'iso8601';
 	    calendar = CanonicalizeCalendar(calendar);
 	    GetTemporalOverflowOption(GetOptionsObject(options));
-	    isoDate = {
-	      year,
-	      month,
-	      day
-	    };
+	    isoDate = CreateISODateRecordInfallible(year, month, day);
 	  }
-	  const isoDateTime = CombineISODateAndTimeRecord(isoDate, time);
-	  return CreateTemporalDateTime(isoDateTime, calendar);
+	  return CreateTemporalDateTime({
+	    isoDate,
+	    time
+	  }, calendar);
 	}
 	function ToTemporalDuration(item) {
 	  const TemporalDuration = GetIntrinsic('%Temporal.Duration%');
@@ -9784,31 +10195,33 @@
 	    }
 	    item = ToPrimitive$2(item, String$1);
 	  }
-	  const _ParseTemporalInstant = ParseTemporalInstantString(RequireString(item)),
-	    year = _ParseTemporalInstant.year,
-	    month = _ParseTemporalInstant.month,
-	    day = _ParseTemporalInstant.day,
-	    time = _ParseTemporalInstant.time,
-	    offset = _ParseTemporalInstant.offset,
-	    z = _ParseTemporalInstant.z;
+	  const {
+	    year,
+	    month,
+	    day,
+	    time,
+	    offset,
+	    z
+	  } = ParseTemporalInstantString(RequireString(item));
 	  assert(time !== 'start-of-day', 'Instant string must include a time');
-	  const hour = time.hour,
-	    minute = time.minute,
-	    second = time.second,
-	    millisecond = time.millisecond,
-	    microsecond = time.microsecond,
-	    nanosecond = time.nanosecond;
+	  const {
+	    hour,
+	    minute,
+	    second,
+	    millisecond,
+	    microsecond,
+	    nanosecond
+	  } = time;
 
 	  // ParseTemporalInstantString ensures that either `z` is true or or `offset` is non-undefined
 	  const offsetNanoseconds = z ? 0 : ParseDateTimeUTCOffset(offset);
 	  const balanced = BalanceISODateTime(year, month, day, hour, minute, second, millisecond, microsecond, nanosecond - offsetNanoseconds);
-	  CheckISODaysRange(balanced.isoDate);
+	  ValidateISODaysRange(balanced.isoDate);
 	  const epochNanoseconds = GetUTCEpochNanoseconds(balanced);
 	  ValidateEpochNanoseconds(epochNanoseconds);
 	  return new TemporalInstant(epochNanoseconds);
 	}
-	function ToTemporalMonthDay(item) {
-	  let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	function ToTemporalMonthDay(item, options = undefined) {
 	  if (Type$1(item) === 'Object') {
 	    if (IsTemporalMonthDay(item)) {
 	      GetTemporalOverflowOption(GetOptionsObject(options));
@@ -9822,39 +10235,32 @@
 	      if (calendar === undefined) calendar = 'iso8601';
 	      calendar = ToTemporalCalendarIdentifier(calendar);
 	    }
-	    const fields = PrepareCalendarFields(calendar, item, ['year', 'month', 'monthCode', 'day'], [], []);
+	    const fields = PrepareCalendarFields(calendar, item, 'date-fields', 'no-non-calendar-fields', 'no-required-fields');
 	    const overflow = GetTemporalOverflowOption(GetOptionsObject(options));
 	    const isoDate = CalendarMonthDayFromFields(calendar, fields, overflow);
 	    return CreateTemporalMonthDay(isoDate, calendar);
 	  }
-	  let _ParseTemporalMonthDa2 = ParseTemporalMonthDayString(RequireString(item)),
-	    month = _ParseTemporalMonthDa2.month,
-	    day = _ParseTemporalMonthDa2.day,
-	    referenceISOYear = _ParseTemporalMonthDa2.referenceISOYear,
-	    calendar = _ParseTemporalMonthDa2.calendar;
+	  let {
+	    month,
+	    day,
+	    referenceISOYear,
+	    calendar
+	  } = ParseTemporalMonthDayString(RequireString(item));
 	  if (calendar === undefined) calendar = 'iso8601';
 	  calendar = CanonicalizeCalendar(calendar);
 	  GetTemporalOverflowOption(GetOptionsObject(options));
 	  if (calendar === 'iso8601') {
 	    const isoCalendarReferenceYear = 1972; // First leap year after Unix epoch
-	    return CreateTemporalMonthDay({
-	      year: isoCalendarReferenceYear,
-	      month,
-	      day
-	    }, calendar);
+	    const isoDate = CreateISODateRecordInfallible(isoCalendarReferenceYear, month, day);
+	    return CreateTemporalMonthDay(isoDate, calendar);
 	  }
-	  let isoDate = {
-	    year: referenceISOYear,
-	    month,
-	    day
-	  };
+	  let isoDate = CreateISODateRecordInfallible(referenceISOYear, month, day);
 	  RejectDateRange(isoDate);
 	  const result = ISODateToFields(calendar, isoDate, 'month-day');
 	  isoDate = CalendarMonthDayFromFields(calendar, result, 'constrain');
 	  return CreateTemporalMonthDay(isoDate, calendar);
 	}
-	function ToTemporalTime(item) {
-	  let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	function ToTemporalTime(item, options = undefined) {
 	  let time;
 	  if (Type$1(item) === 'Object') {
 	    if (IsTemporalTime(item)) {
@@ -9870,13 +10276,14 @@
 	      GetTemporalOverflowOption(GetOptionsObject(options));
 	      return CreateTemporalTime(isoDateTime.time);
 	    }
-	    const _ToTemporalTimeRecord = ToTemporalTimeRecord(item),
-	      hour = _ToTemporalTimeRecord.hour,
-	      minute = _ToTemporalTimeRecord.minute,
-	      second = _ToTemporalTimeRecord.second,
-	      millisecond = _ToTemporalTimeRecord.millisecond,
-	      microsecond = _ToTemporalTimeRecord.microsecond,
-	      nanosecond = _ToTemporalTimeRecord.nanosecond;
+	    const {
+	      hour,
+	      minute,
+	      second,
+	      millisecond,
+	      microsecond,
+	      nanosecond
+	    } = ToTemporalTimeRecord(item);
 	    const overflow = GetTemporalOverflowOption(GetOptionsObject(options));
 	    time = RegulateTime(hour, minute, second, millisecond, microsecond, nanosecond, overflow);
 	  } else {
@@ -9889,33 +10296,28 @@
 	  if (item === undefined) return MidnightTimeRecord();
 	  return GetSlot(ToTemporalTime(item), TIME);
 	}
-	function ToTemporalYearMonth(item) {
-	  let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	function ToTemporalYearMonth(item, options = undefined) {
 	  if (Type$1(item) === 'Object') {
 	    if (IsTemporalYearMonth(item)) {
 	      GetTemporalOverflowOption(GetOptionsObject(options));
 	      return CreateTemporalYearMonth(GetSlot(item, ISO_DATE), GetSlot(item, CALENDAR));
 	    }
 	    const calendar = GetTemporalCalendarIdentifierWithISODefault(item);
-	    const fields = PrepareCalendarFields(calendar, item, ['year', 'month', 'monthCode'], [], []);
+	    const fields = PrepareCalendarFields(calendar, item, 'year-month-fields', 'no-non-calendar-fields', 'no-required-fields');
 	    const overflow = GetTemporalOverflowOption(GetOptionsObject(options));
 	    const isoDate = CalendarYearMonthFromFields(calendar, fields, overflow);
 	    return CreateTemporalYearMonth(isoDate, calendar);
 	  }
-	  let _ParseTemporalYearMon2 = ParseTemporalYearMonthString(RequireString(item)),
-	    year = _ParseTemporalYearMon2.year,
-	    month = _ParseTemporalYearMon2.month,
-	    referenceISODay = _ParseTemporalYearMon2.referenceISODay,
-	    calendar = _ParseTemporalYearMon2.calendar;
+	  let {
+	    year,
+	    month,
+	    referenceISODay,
+	    calendar
+	  } = ParseTemporalYearMonthString(RequireString(item));
 	  if (calendar === undefined) calendar = 'iso8601';
 	  calendar = CanonicalizeCalendar(calendar);
 	  GetTemporalOverflowOption(GetOptionsObject(options));
-	  let isoDate = {
-	    year,
-	    month,
-	    day: referenceISODay
-	  };
-	  RejectYearMonthRange(isoDate);
+	  let isoDate = CreateISODateRecordInfallible(year, month, referenceISODay);
 	  const result = ISODateToFields(calendar, isoDate, 'year-month');
 	  isoDate = CalendarYearMonthFromFields(calendar, result, 'constrain');
 	  return CreateTemporalYearMonth(isoDate, calendar);
@@ -9929,7 +10331,10 @@
 	    assert(offsetNs === 0, 'offset cannot be provided in YYYY-MM-DD[Zone] string');
 	    return GetStartOfDay(timeZone, isoDate);
 	  }
-	  const dt = CombineISODateAndTimeRecord(isoDate, time);
+	  const dt = {
+	    isoDate,
+	    time
+	  };
 	  if (offsetBehaviour === 'wall' || offsetOpt === 'ignore') {
 	    // Simple case: ISO string without a TZ offset (or caller wants to ignore
 	    // the offset), so just convert DateTime to Instant in the given time zone
@@ -9942,12 +10347,12 @@
 	  if (offsetBehaviour === 'exact' || offsetOpt === 'use') {
 	    // Calculate the instant for the input's date/time and offset
 	    const balanced = BalanceISODateTime(isoDate.year, isoDate.month, isoDate.day, time.hour, time.minute, time.second, time.millisecond, time.microsecond, time.nanosecond - offsetNs);
-	    CheckISODaysRange(balanced.isoDate);
+	    ValidateISODaysRange(balanced.isoDate);
 	    const epochNs = GetUTCEpochNanoseconds(balanced);
 	    ValidateEpochNanoseconds(epochNs);
 	    return epochNs;
 	  }
-	  CheckISODaysRange(isoDate);
+	  ValidateISODaysRange(isoDate);
 	  const utcEpochNs = GetUTCEpochNanoseconds(dt);
 
 	  // "prefer" or "reject"
@@ -9955,7 +10360,7 @@
 	  for (let index = 0; index < possibleEpochNs.length; index++) {
 	    const candidate = possibleEpochNs[index];
 	    const candidateOffset = utcEpochNs.subtract(candidate).toJSNumber();
-	    const roundedCandidateOffset = RoundNumberToIncrement(candidateOffset, 60e9, 'halfExpand');
+	    const roundedCandidateOffset = RoundNumberToIncrement(candidateOffset, NANOSECONDS_PER_MINUTE, 'halfExpand');
 	    if (candidateOffset === offsetNs || matchMinute && roundedCandidateOffset === offsetNs) {
 	      return candidate;
 	    }
@@ -9966,14 +10371,13 @@
 	  if (offsetOpt === 'reject') {
 	    const offsetStr = FormatUTCOffsetNanoseconds(offsetNs);
 	    const dtStr = ISODateTimeToString(dt, 'iso8601', 'auto');
-	    throw new RangeError$1("Offset ".concat(offsetStr, " is invalid for ").concat(dtStr, " in ").concat(timeZone));
+	    throw new RangeError$1(`Offset ${offsetStr} is invalid for ${dtStr} in ${timeZone}`);
 	  }
 	  // fall through: offsetOpt === 'prefer', but the offset doesn't match
 	  // so fall back to use the time zone instead.
 	  return DisambiguatePossibleEpochNanoseconds(possibleEpochNs, timeZone, dt, disambiguation);
 	}
-	function ToTemporalZonedDateTime(item) {
-	  let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	function ToTemporalZonedDateTime(item, options = undefined) {
 	  let isoDate, time, timeZone, offset, calendar;
 	  let matchMinute = false;
 	  let hasUTCDesignator = false;
@@ -9987,27 +10391,31 @@
 	      return CreateTemporalZonedDateTime(GetSlot(item, EPOCHNANOSECONDS), GetSlot(item, TIME_ZONE), GetSlot(item, CALENDAR));
 	    }
 	    calendar = GetTemporalCalendarIdentifierWithISODefault(item);
-	    const fields = PrepareCalendarFields(calendar, item, ['year', 'month', 'monthCode', 'day'], ['hour', 'minute', 'second', 'millisecond', 'microsecond', 'nanosecond', 'offset', 'timeZone'], ['timeZone']);
-	    offset = fields.offset;
-	    timeZone = fields.timeZone;
+	    const fields = PrepareCalendarFields(calendar, item, 'date-fields', 'time-fields-with-time-zone-and-offset', 'time-zone');
+	    ({
+	      offset,
+	      timeZone
+	    } = fields);
 	    const resolvedOptions = GetOptionsObject(options);
 	    disambiguation = GetTemporalDisambiguationOption(resolvedOptions);
 	    offsetOpt = GetTemporalOffsetOption(resolvedOptions, 'reject');
 	    const overflow = GetTemporalOverflowOption(resolvedOptions);
-	    var _InterpretTemporalDat3 = InterpretTemporalDateTimeFields(calendar, fields, overflow);
-	    isoDate = _InterpretTemporalDat3.isoDate;
-	    time = _InterpretTemporalDat3.time;
+	    ({
+	      isoDate,
+	      time
+	    } = InterpretTemporalDateTimeFields(calendar, fields, overflow));
 	  } else {
 	    let tzAnnotation, z, year, month, day;
-	    var _ParseTemporalZonedDa = ParseTemporalZonedDateTimeString(RequireString(item));
-	    year = _ParseTemporalZonedDa.year;
-	    month = _ParseTemporalZonedDa.month;
-	    day = _ParseTemporalZonedDa.day;
-	    time = _ParseTemporalZonedDa.time;
-	    tzAnnotation = _ParseTemporalZonedDa.tzAnnotation;
-	    offset = _ParseTemporalZonedDa.offset;
-	    z = _ParseTemporalZonedDa.z;
-	    calendar = _ParseTemporalZonedDa.calendar;
+	    ({
+	      year,
+	      month,
+	      day,
+	      time,
+	      tzAnnotation,
+	      offset,
+	      z,
+	      calendar
+	    } = ParseTemporalZonedDateTimeString(RequireString(item)));
 	    timeZone = ToTemporalTimeZoneIdentifier(tzAnnotation);
 	    if (z) hasUTCDesignator = true;
 	    if (!calendar) calendar = 'iso8601';
@@ -10024,11 +10432,7 @@
 	    disambiguation = GetTemporalDisambiguationOption(resolvedOptions);
 	    offsetOpt = GetTemporalOffsetOption(resolvedOptions, 'reject');
 	    GetTemporalOverflowOption(resolvedOptions); // validate and ignore
-	    isoDate = {
-	      year,
-	      month,
-	      day
-	    };
+	    isoDate = CreateISODateRecordInfallible(year, month, day);
 	  }
 	  let offsetBehaviour = 'option';
 	  if (hasUTCDesignator) {
@@ -10050,15 +10454,14 @@
 	  {
 	    const repr = TemporalDateToString(result, 'auto');
 	    ObjectDefineProperty(result, '_repr_', {
-	      value: "Temporal.PlainDate <".concat(repr, ">"),
+	      value: `Temporal.PlainDate <${repr}>`,
 	      writable: false,
 	      enumerable: false,
 	      configurable: false
 	    });
 	  }
 	}
-	function CreateTemporalDate(isoDate) {
-	  let calendar = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'iso8601';
+	function CreateTemporalDate(isoDate, calendar = 'iso8601') {
 	  const TemporalPlainDate = GetIntrinsic('%Temporal.PlainDate%');
 	  const result = ObjectCreate(TemporalPlainDate.prototype);
 	  CreateTemporalDateSlots(result, isoDate, calendar);
@@ -10072,15 +10475,14 @@
 	  {
 	    let repr = ISODateTimeToString(isoDateTime, calendar, 'auto');
 	    ObjectDefineProperty(result, '_repr_', {
-	      value: "Temporal.PlainDateTime <".concat(repr, ">"),
+	      value: `Temporal.PlainDateTime <${repr}>`,
 	      writable: false,
 	      enumerable: false,
 	      configurable: false
 	    });
 	  }
 	}
-	function CreateTemporalDateTime(isoDateTime) {
-	  let calendar = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'iso8601';
+	function CreateTemporalDateTime(isoDateTime, calendar = 'iso8601') {
 	  const TemporalPlainDateTime = GetIntrinsic('%Temporal.PlainDateTime%');
 	  const result = ObjectCreate(TemporalPlainDateTime.prototype);
 	  CreateTemporalDateTimeSlots(result, isoDateTime, calendar);
@@ -10095,7 +10497,7 @@
 	  {
 	    const repr = TemporalMonthDayToString(result, 'auto');
 	    ObjectDefineProperty(result, '_repr_', {
-	      value: "Temporal.PlainMonthDay <".concat(repr, ">"),
+	      value: `Temporal.PlainMonthDay <${repr}>`,
 	      writable: false,
 	      enumerable: false,
 	      configurable: false
@@ -10113,7 +10515,7 @@
 	  SetSlot(result, TIME, time);
 	  {
 	    ObjectDefineProperty(result, '_repr_', {
-	      value: "Temporal.PlainTime <".concat(TimeRecordToString(time, 'auto'), ">"),
+	      value: `Temporal.PlainTime <${TimeRecordToString(time, 'auto')}>`,
 	      writable: false,
 	      enumerable: false,
 	      configurable: false
@@ -10135,7 +10537,7 @@
 	  {
 	    const repr = TemporalYearMonthToString(result, 'auto');
 	    ObjectDefineProperty(result, '_repr_', {
-	      value: "Temporal.PlainYearMonth <".concat(repr, ">"),
+	      value: `Temporal.PlainYearMonth <${repr}>`,
 	      writable: false,
 	      enumerable: false,
 	      configurable: false
@@ -10157,15 +10559,14 @@
 	  {
 	    const repr = TemporalZonedDateTimeToString(result, 'auto');
 	    ObjectDefineProperty(result, '_repr_', {
-	      value: "Temporal.ZonedDateTime <".concat(repr, ">"),
+	      value: `Temporal.ZonedDateTime <${repr}>`,
 	      writable: false,
 	      enumerable: false,
 	      configurable: false
 	    });
 	  }
 	}
-	function CreateTemporalZonedDateTime(epochNanoseconds, timeZone) {
-	  let calendar = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 'iso8601';
+	function CreateTemporalZonedDateTime(epochNanoseconds, timeZone, calendar = 'iso8601') {
 	  const TemporalZonedDateTime = GetIntrinsic('%Temporal.ZonedDateTime%');
 	  const result = ObjectCreate(TemporalZonedDateTime.prototype);
 	  CreateTemporalZonedDateTimeSlots(result, epochNanoseconds, timeZone, calendar);
@@ -10216,24 +10617,28 @@
 	  try {
 	    // Fast path: identifier is a calendar type, no ISO string parsing needed
 	    return CanonicalizeCalendar(identifier);
-	  } catch (_unused4) {
+	  } catch {
 	    // fall through
 	  }
 	  let calendar;
 	  try {
-	    var _ParseISODateTime6 = ParseISODateTime(identifier);
-	    calendar = _ParseISODateTime6.calendar;
-	  } catch (_unused5) {
+	    ({
+	      calendar
+	    } = ParseISODateTime(identifier));
+	  } catch {
 	    try {
-	      var _ParseTemporalTimeStr = ParseTemporalTimeString(identifier);
-	      calendar = _ParseTemporalTimeStr.calendar;
-	    } catch (_unused6) {
+	      ({
+	        calendar
+	      } = ParseTemporalTimeString(identifier));
+	    } catch {
 	      try {
-	        var _ParseTemporalYearMon3 = ParseTemporalYearMonthString(identifier);
-	        calendar = _ParseTemporalYearMon3.calendar;
-	      } catch (_unused7) {
-	        var _ParseTemporalMonthDa3 = ParseTemporalMonthDayString(identifier);
-	        calendar = _ParseTemporalMonthDa3.calendar;
+	        ({
+	          calendar
+	        } = ParseTemporalYearMonthString(identifier));
+	      } catch {
+	        ({
+	          calendar
+	        } = ParseTemporalMonthDayString(identifier));
 	      }
 	    }
 	  }
@@ -10242,7 +10647,9 @@
 	}
 	function GetTemporalCalendarIdentifierWithISODefault(item) {
 	  if (HasSlot(item, CALENDAR)) return GetSlot(item, CALENDAR);
-	  const calendar = item.calendar;
+	  const {
+	    calendar
+	  } = item;
 	  if (calendar === undefined) return 'iso8601';
 	  return ToTemporalCalendarIdentifier(calendar);
 	}
@@ -10278,15 +10685,16 @@
 	  const timeZoneString = RequireString(temporalTimeZoneLike);
 	  if (timeZoneString === 'UTC') return 'UTC'; // UTC fast path
 
-	  const _ParseTemporalTimeZon2 = ParseTemporalTimeZoneString(timeZoneString),
-	    tzName = _ParseTemporalTimeZon2.tzName,
-	    offsetMinutes = _ParseTemporalTimeZon2.offsetMinutes;
+	  const {
+	    tzName,
+	    offsetMinutes
+	  } = ParseTemporalTimeZoneString(timeZoneString);
 	  if (offsetMinutes !== undefined) {
 	    return FormatOffsetTimeZoneIdentifier(offsetMinutes);
 	  }
 	  // if offsetMinutes is undefined, then tzName must be present
 	  const record = GetAvailableNamedTimeZoneIdentifier(tzName);
-	  if (!record) throw new RangeError$1("Unrecognized time zone ".concat(tzName));
+	  if (!record) throw new RangeError$1(`Unrecognized time zone ${tzName}`);
 	  return record.identifier;
 	}
 	function TimeZoneEquals(one, two) {
@@ -10294,8 +10702,8 @@
 	  if (!IsOffsetTimeZoneIdentifier(one) && !IsOffsetTimeZoneIdentifier(two)) {
 	    const idRecord1 = GetAvailableNamedTimeZoneIdentifier(one);
 	    const idRecord2 = GetAvailableNamedTimeZoneIdentifier(two);
-	    assert(idRecord1, "".concat(JSONStringify(one), " has an invalid time zone"));
-	    assert(idRecord2, "".concat(JSONStringify(two), " has an invalid time zone"));
+	    assert(idRecord1, `${JSONStringify(one)} has an invalid time zone`);
+	    assert(idRecord2, `${JSONStringify(two)} has an invalid time zone`);
 	    return idRecord1.primaryIdentifier === idRecord2.primaryIdentifier;
 	  }
 	  assert(ParseTimeZoneIdentifier(one).offsetMinutes !== ParseTimeZoneIdentifier(two).offsetMinutes);
@@ -10303,34 +10711,37 @@
 	}
 	function GetOffsetNanosecondsFor(timeZone, epochNs) {
 	  const offsetMinutes = ParseTimeZoneIdentifier(timeZone).offsetMinutes;
-	  if (offsetMinutes !== undefined) return offsetMinutes * 60e9;
+	  if (offsetMinutes !== undefined) return offsetMinutes * NANOSECONDS_PER_MINUTE;
 	  return GetNamedTimeZoneOffsetNanoseconds(timeZone, epochNs);
 	}
 	function FormatUTCOffsetNanoseconds(offsetNs) {
 	  const sign = offsetNs < 0 ? '-' : '+';
 	  const absoluteNs = MathAbs(offsetNs);
-	  const hour = MathFloor(absoluteNs / 3600e9);
-	  const minute = MathFloor(absoluteNs / 60e9) % 60;
-	  const second = MathFloor(absoluteNs / 1e9) % 60;
-	  const subSecondNs = absoluteNs % 1e9;
+	  const hour = MathFloor(absoluteNs / NANOSECONDS_PER_HOUR);
+	  const minute = MathFloor(absoluteNs / NANOSECONDS_PER_MINUTE) % 60;
+	  const second = MathFloor(absoluteNs / NANOSECONDS_PER_SECOND) % 60;
+	  const subSecondNs = absoluteNs % NANOSECONDS_PER_SECOND;
 	  const precision = second === 0 && subSecondNs === 0 ? 'minute' : 'auto';
 	  const timeString = FormatTimeString(hour, minute, second, subSecondNs, precision);
-	  return "".concat(sign).concat(timeString);
+	  return `${sign}${timeString}`;
 	}
 	function GetISODateTimeFor(timeZone, epochNs) {
 	  const offsetNs = GetOffsetNanosecondsFor(timeZone, epochNs);
-	  let _GetISOPartsFromEpoch = GetISOPartsFromEpoch(epochNs),
-	    _GetISOPartsFromEpoch2 = _GetISOPartsFromEpoch.isoDate,
-	    year = _GetISOPartsFromEpoch2.year,
-	    month = _GetISOPartsFromEpoch2.month,
-	    day = _GetISOPartsFromEpoch2.day,
-	    _GetISOPartsFromEpoch3 = _GetISOPartsFromEpoch.time,
-	    hour = _GetISOPartsFromEpoch3.hour,
-	    minute = _GetISOPartsFromEpoch3.minute,
-	    second = _GetISOPartsFromEpoch3.second,
-	    millisecond = _GetISOPartsFromEpoch3.millisecond,
-	    microsecond = _GetISOPartsFromEpoch3.microsecond,
-	    nanosecond = _GetISOPartsFromEpoch3.nanosecond;
+	  let {
+	    isoDate: {
+	      year,
+	      month,
+	      day
+	    },
+	    time: {
+	      hour,
+	      minute,
+	      second,
+	      millisecond,
+	      microsecond,
+	      nanosecond
+	    }
+	  } = GetISOPartsFromEpoch(epochNs);
 	  return BalanceISODateTime(year, month, day, hour, minute, second, millisecond, microsecond, nanosecond + offsetNs);
 	}
 	function GetEpochNanosecondsFor(timeZone, isoDateTime, disambiguation) {
@@ -10358,21 +10769,24 @@
 	  }
 	  if (disambiguation === 'reject') throw new RangeError$1('multiple instants found');
 	  const utcns = GetUTCEpochNanoseconds(isoDateTime);
-	  const dayBefore = utcns.minus(DAY_NANOS);
+	  const dayBefore = utcns.minus(NANOSECONDS_PER_DAY);
 	  ValidateEpochNanoseconds(dayBefore);
 	  const offsetBefore = GetOffsetNanosecondsFor(timeZone, dayBefore);
-	  const dayAfter = utcns.plus(DAY_NANOS);
+	  const dayAfter = utcns.plus(NANOSECONDS_PER_DAY);
 	  ValidateEpochNanoseconds(dayAfter);
 	  const offsetAfter = GetOffsetNanosecondsFor(timeZone, dayAfter);
 	  const nanoseconds = offsetAfter - offsetBefore;
-	  assert(MathAbs(nanoseconds) <= DAY_NANOS, 'UTC offset shift longer than 24 hours');
+	  assert(MathAbs(nanoseconds) <= NANOSECONDS_PER_DAY, 'UTC offset shift longer than 24 hours');
 	  switch (disambiguation) {
 	    case 'earlier':
 	      {
 	        const timeDuration = TimeDuration.fromComponents(0, 0, 0, 0, 0, -nanoseconds);
 	        const earlierTime = AddTime(isoDateTime.time, timeDuration);
 	        const earlierDate = AddDaysToISODate(isoDateTime.isoDate, earlierTime.deltaDays);
-	        const earlier = CombineISODateAndTimeRecord(earlierDate, earlierTime);
+	        const earlier = {
+	          isoDate: earlierDate,
+	          time: earlierTime
+	        };
 	        return GetPossibleEpochNanoseconds(timeZone, earlier)[0];
 	      }
 	    case 'compatible':
@@ -10382,7 +10796,10 @@
 	        const timeDuration = TimeDuration.fromComponents(0, 0, 0, 0, 0, nanoseconds);
 	        const laterTime = AddTime(isoDateTime.time, timeDuration);
 	        const laterDate = AddDaysToISODate(isoDateTime.isoDate, laterTime.deltaDays);
-	        const later = CombineISODateAndTimeRecord(laterDate, laterTime);
+	        const later = {
+	          isoDate: laterDate,
+	          time: laterTime
+	        };
 	        const possible = GetPossibleEpochNanoseconds(timeZone, later);
 	        return possible[possible.length - 1];
 	      }
@@ -10390,12 +10807,12 @@
 	      /* c8 ignore next */assertNotReached('reject handled earlier');
 	  }
 	  /* c8 ignore next */
-	  assertNotReached("invalid disambiguation value ".concat(disambiguation));
+	  assertNotReached(`invalid disambiguation value ${disambiguation}`);
 	}
 	function GetPossibleEpochNanoseconds(timeZone, isoDateTime) {
 	  // UTC fast path
 	  if (timeZone === 'UTC') {
-	    CheckISODaysRange(isoDateTime.isoDate);
+	    ValidateISODaysRange(isoDateTime.isoDate);
 	    const epochNs = GetUTCEpochNanoseconds(isoDateTime);
 	    ValidateEpochNanoseconds(epochNs);
 	    return [epochNs];
@@ -10403,7 +10820,7 @@
 	  const offsetMinutes = ParseTimeZoneIdentifier(timeZone).offsetMinutes;
 	  if (offsetMinutes !== undefined) {
 	    const balanced = BalanceISODateTime(isoDateTime.isoDate.year, isoDateTime.isoDate.month, isoDateTime.isoDate.day, isoDateTime.time.hour, isoDateTime.time.minute - offsetMinutes, isoDateTime.time.second, isoDateTime.time.millisecond, isoDateTime.time.microsecond, isoDateTime.time.nanosecond);
-	    CheckISODaysRange(balanced.isoDate);
+	    ValidateISODaysRange(balanced.isoDate);
 	    const epochNs = GetUTCEpochNanoseconds(balanced);
 	    ValidateEpochNanoseconds(epochNs);
 	    return [epochNs];
@@ -10411,7 +10828,10 @@
 	  return GetNamedTimeZoneEpochNanoseconds(timeZone, isoDateTime);
 	}
 	function GetStartOfDay(timeZone, isoDate) {
-	  const isoDateTime = CombineISODateAndTimeRecord(isoDate, MidnightTimeRecord());
+	  const isoDateTime = {
+	    isoDate,
+	    time: MidnightTimeRecord()
+	  };
 	  const possibleEpochNs = GetPossibleEpochNanoseconds(timeZone, isoDateTime);
 	  // If not a DST gap, return the single or earlier epochNs
 	  if (possibleEpochNs.length) return possibleEpochNs[0];
@@ -10420,7 +10840,7 @@
 	  // guaranteed to be before the transition
 	  assert(!IsOffsetTimeZoneIdentifier(timeZone), 'should only be reached with named time zone');
 	  const utcns = GetUTCEpochNanoseconds(isoDateTime);
-	  const dayBefore = utcns.minus(DAY_NANOS);
+	  const dayBefore = utcns.minus(NANOSECONDS_PER_DAY);
 	  ValidateEpochNanoseconds(dayBefore);
 	  return GetNamedTimeZoneNextTransition(timeZone, dayBefore);
 	}
@@ -10456,12 +10876,12 @@
 	    const fractionFullPrecision = ToZeroPaddedDecimalString(subSecondNanoseconds, 9);
 	    fraction = Call$1(StringPrototypeSlice, fractionFullPrecision, [0, precision]);
 	  }
-	  return ".".concat(fraction);
+	  return `.${fraction}`;
 	}
 	function FormatTimeString(hour, minute, second, subSecondNanoseconds, precision) {
-	  let result = "".concat(ISODateTimePartString(hour), ":").concat(ISODateTimePartString(minute));
+	  let result = `${ISODateTimePartString(hour)}:${ISODateTimePartString(minute)}`;
 	  if (precision === 'minute') return result;
-	  result += ":".concat(ISODateTimePartString(second));
+	  result += `:${ISODateTimePartString(second)}`;
 	  result += FormatFractionalSeconds(subSecondNanoseconds, precision);
 	  return result;
 	}
@@ -10476,7 +10896,7 @@
 	    const offsetNs = GetOffsetNanosecondsFor(outputTimeZone, epochNs);
 	    timeZoneString = FormatDateTimeUTCOffsetRounded(offsetNs);
 	  }
-	  return "".concat(dateTimeString).concat(timeZoneString);
+	  return `${dateTimeString}${timeZoneString}`;
 	}
 	function formatAsDecimalNumber(num) {
 	  if (num <= NumberMaxSafeInteger) return Call$1(NumberPrototypeToString, num, [10]);
@@ -10491,13 +10911,13 @@
 	  const minutes = GetSlot(duration, MINUTES);
 	  const sign = DurationSign(duration);
 	  let datePart = '';
-	  if (years !== 0) datePart += "".concat(formatAsDecimalNumber(MathAbs(years)), "Y");
-	  if (months !== 0) datePart += "".concat(formatAsDecimalNumber(MathAbs(months)), "M");
-	  if (weeks !== 0) datePart += "".concat(formatAsDecimalNumber(MathAbs(weeks)), "W");
-	  if (days !== 0) datePart += "".concat(formatAsDecimalNumber(MathAbs(days)), "D");
+	  if (years !== 0) datePart += `${formatAsDecimalNumber(MathAbs(years))}Y`;
+	  if (months !== 0) datePart += `${formatAsDecimalNumber(MathAbs(months))}M`;
+	  if (weeks !== 0) datePart += `${formatAsDecimalNumber(MathAbs(weeks))}W`;
+	  if (days !== 0) datePart += `${formatAsDecimalNumber(MathAbs(days))}D`;
 	  let timePart = '';
-	  if (hours !== 0) timePart += "".concat(formatAsDecimalNumber(MathAbs(hours)), "H");
-	  if (minutes !== 0) timePart += "".concat(formatAsDecimalNumber(MathAbs(minutes)), "M");
+	  if (hours !== 0) timePart += `${formatAsDecimalNumber(MathAbs(hours))}H`;
+	  if (minutes !== 0) timePart += `${formatAsDecimalNumber(MathAbs(minutes))}M`;
 
 	  // Keeping sub-second units separate avoids losing precision after resolving
 	  // any overflows from rounding
@@ -10505,104 +10925,106 @@
 	  if (!secondsDuration.isZero() || Call$1(ArrayPrototypeIncludes, ['second', 'millisecond', 'microsecond', 'nanosecond'], [DefaultTemporalLargestUnit(duration)]) || precision !== 'auto') {
 	    const secondsPart = formatAsDecimalNumber(MathAbs(secondsDuration.sec));
 	    const subSecondsPart = FormatFractionalSeconds(MathAbs(secondsDuration.subsec), precision);
-	    timePart += "".concat(secondsPart).concat(subSecondsPart, "S");
+	    timePart += `${secondsPart}${subSecondsPart}S`;
 	  }
-	  let result = "".concat(sign < 0 ? '-' : '', "P").concat(datePart);
-	  if (timePart) result = "".concat(result, "T").concat(timePart);
+	  let result = `${sign < 0 ? '-' : ''}P${datePart}`;
+	  if (timePart) result = `${result}T${timePart}`;
 	  return result;
 	}
-	function ISODateToString(_ref9) {
-	  let year = _ref9.year,
-	    month = _ref9.month,
-	    day = _ref9.day;
+	function ISODateToString({
+	  year,
+	  month,
+	  day
+	}) {
 	  const yearString = ISOYearString(year);
 	  const monthString = ISODateTimePartString(month);
 	  const dayString = ISODateTimePartString(day);
-	  return "".concat(yearString, "-").concat(monthString, "-").concat(dayString);
+	  return `${yearString}-${monthString}-${dayString}`;
 	}
-	function TemporalDateToString(date) {
-	  let showCalendar = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'auto';
+	function TemporalDateToString(date, showCalendar = 'auto') {
 	  const dateString = ISODateToString(GetSlot(date, ISO_DATE));
 	  const calendar = FormatCalendarAnnotation(GetSlot(date, CALENDAR), showCalendar);
 	  return dateString + calendar;
 	}
-	function TimeRecordToString(_ref0, precision) {
-	  let hour = _ref0.hour,
-	    minute = _ref0.minute,
-	    second = _ref0.second,
-	    millisecond = _ref0.millisecond,
-	    microsecond = _ref0.microsecond,
-	    nanosecond = _ref0.nanosecond;
+	function TimeRecordToString({
+	  hour,
+	  minute,
+	  second,
+	  millisecond,
+	  microsecond,
+	  nanosecond
+	}, precision) {
 	  const subSecondNanoseconds = millisecond * 1e6 + microsecond * 1e3 + nanosecond;
 	  return FormatTimeString(hour, minute, second, subSecondNanoseconds, precision);
 	}
-	function ISODateTimeToString(isoDateTime, calendar, precision) {
-	  let showCalendar = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 'auto';
-	  const _isoDateTime$isoDate = isoDateTime.isoDate,
-	    year = _isoDateTime$isoDate.year,
-	    month = _isoDateTime$isoDate.month,
-	    day = _isoDateTime$isoDate.day,
-	    _isoDateTime$time = isoDateTime.time,
-	    hour = _isoDateTime$time.hour,
-	    minute = _isoDateTime$time.minute,
-	    second = _isoDateTime$time.second,
-	    millisecond = _isoDateTime$time.millisecond,
-	    microsecond = _isoDateTime$time.microsecond,
-	    nanosecond = _isoDateTime$time.nanosecond;
+	function ISODateTimeToString(isoDateTime, calendar, precision, showCalendar = 'auto') {
+	  const {
+	    isoDate: {
+	      year,
+	      month,
+	      day
+	    },
+	    time: {
+	      hour,
+	      minute,
+	      second,
+	      millisecond,
+	      microsecond,
+	      nanosecond
+	    }
+	  } = isoDateTime;
 	  const yearString = ISOYearString(year);
 	  const monthString = ISODateTimePartString(month);
 	  const dayString = ISODateTimePartString(day);
 	  const subSecondNanoseconds = millisecond * 1e6 + microsecond * 1e3 + nanosecond;
 	  const timeString = FormatTimeString(hour, minute, second, subSecondNanoseconds, precision);
 	  const calendarString = FormatCalendarAnnotation(calendar, showCalendar);
-	  return "".concat(yearString, "-").concat(monthString, "-").concat(dayString, "T").concat(timeString).concat(calendarString);
+	  return `${yearString}-${monthString}-${dayString}T${timeString}${calendarString}`;
 	}
-	function TemporalMonthDayToString(monthDay) {
-	  let showCalendar = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'auto';
-	  const _GetSlot = GetSlot(monthDay, ISO_DATE),
-	    year = _GetSlot.year,
-	    month = _GetSlot.month,
-	    day = _GetSlot.day;
+	function TemporalMonthDayToString(monthDay, showCalendar = 'auto') {
+	  const {
+	    year,
+	    month,
+	    day
+	  } = GetSlot(monthDay, ISO_DATE);
 	  const monthString = ISODateTimePartString(month);
 	  const dayString = ISODateTimePartString(day);
-	  let resultString = "".concat(monthString, "-").concat(dayString);
+	  let resultString = `${monthString}-${dayString}`;
 	  const calendar = GetSlot(monthDay, CALENDAR);
 	  if (showCalendar === 'always' || showCalendar === 'critical' || calendar !== 'iso8601') {
 	    const yearString = ISOYearString(year);
-	    resultString = "".concat(yearString, "-").concat(resultString);
+	    resultString = `${yearString}-${resultString}`;
 	  }
 	  const calendarString = FormatCalendarAnnotation(calendar, showCalendar);
 	  if (calendarString) resultString += calendarString;
 	  return resultString;
 	}
-	function TemporalYearMonthToString(yearMonth) {
-	  let showCalendar = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'auto';
-	  const _GetSlot2 = GetSlot(yearMonth, ISO_DATE),
-	    year = _GetSlot2.year,
-	    month = _GetSlot2.month,
-	    day = _GetSlot2.day;
+	function TemporalYearMonthToString(yearMonth, showCalendar = 'auto') {
+	  const {
+	    year,
+	    month,
+	    day
+	  } = GetSlot(yearMonth, ISO_DATE);
 	  const yearString = ISOYearString(year);
 	  const monthString = ISODateTimePartString(month);
-	  let resultString = "".concat(yearString, "-").concat(monthString);
+	  let resultString = `${yearString}-${monthString}`;
 	  const calendar = GetSlot(yearMonth, CALENDAR);
 	  if (showCalendar === 'always' || showCalendar === 'critical' || calendar !== 'iso8601') {
 	    const dayString = ISODateTimePartString(day);
-	    resultString += "-".concat(dayString);
+	    resultString += `-${dayString}`;
 	  }
 	  const calendarString = FormatCalendarAnnotation(calendar, showCalendar);
 	  if (calendarString) resultString += calendarString;
 	  return resultString;
 	}
-	function TemporalZonedDateTimeToString(zdt, precision) {
-	  let showCalendar = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 'auto';
-	  let showTimeZone = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 'auto';
-	  let showOffset = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : 'auto';
-	  let options = arguments.length > 5 && arguments[5] !== undefined ? arguments[5] : undefined;
+	function TemporalZonedDateTimeToString(zdt, precision, showCalendar = 'auto', showTimeZone = 'auto', showOffset = 'auto', options = undefined) {
 	  let epochNs = GetSlot(zdt, EPOCHNANOSECONDS);
 	  if (options) {
-	    const unit = options.unit,
-	      increment = options.increment,
-	      roundingMode = options.roundingMode;
+	    const {
+	      unit,
+	      increment,
+	      roundingMode
+	    } = options;
 	    epochNs = RoundTemporalInstant(epochNs, increment, unit, roundingMode);
 	  }
 	  const tz = GetSlot(zdt, TIME_ZONE);
@@ -10614,7 +11036,7 @@
 	  }
 	  if (showTimeZone !== 'never') {
 	    const flag = showTimeZone === 'critical' ? '!' : '';
-	    dateTimeString += "[".concat(flag).concat(tz, "]");
+	    dateTimeString += `[${flag}${tz}]`;
 	  }
 	  dateTimeString += FormatCalendarAnnotation(GetSlot(zdt, CALENDAR), showCalendar);
 	  return dateTimeString;
@@ -10625,14 +11047,14 @@
 	function ParseDateTimeUTCOffset(string) {
 	  const match = Call$1(RegExpPrototypeExec, OFFSET_WITH_PARTS, [string]);
 	  if (!match) {
-	    throw new RangeError$1("invalid time zone offset: ".concat(string, "; must match \xB1HH:MM[:SS.SSSSSSSSS]"));
+	    throw new RangeError$1(`invalid time zone offset: ${string}; must match ±HH:MM[:SS.SSSSSSSSS]`);
 	  }
 	  const sign = match.groups.offsetSign === '-' ? -1 : +1;
 	  const hours = +match.groups.offsetHour;
 	  const minutes = +(match.groups.offsetMinute || 0);
 	  const seconds = +(match.groups.offsetSecond || 0);
 	  const nanoseconds = +Call$1(StringPrototypeSlice, (match.groups.offsetSubseconds || 0) + '000000000', [0, 9]);
-	  const offsetNanoseconds = sign * (((hours * 60 + minutes) * 60 + seconds) * 1e9 + nanoseconds);
+	  const offsetNanoseconds = sign * (((hours * 60 + minutes) * 60 + seconds) * NANOSECONDS_PER_SECOND + nanoseconds);
 	  return offsetNanoseconds;
 	}
 	let canonicalTimeZoneIdsCache = undefined;
@@ -10642,12 +11064,11 @@
 	  _: true
 	});
 	function GetAvailableNamedTimeZoneIdentifier(identifier) {
-	  var _specialCases$segment, _specialCases$segment2;
 	  // The most common case is when the identifier is a canonical time zone ID.
 	  // Fast-path that case by caching all canonical IDs. For old ECMAScript
 	  // implementations lacking this API, set the cache to `null` to avoid retries.
 	  if (canonicalTimeZoneIdsCache === undefined) {
-	    const canonicalTimeZoneIds = IntlSupportedValuesOf === null || IntlSupportedValuesOf === void 0 ? void 0 : IntlSupportedValuesOf('timeZone');
+	    const canonicalTimeZoneIds = IntlSupportedValuesOf?.('timeZone');
 	    if (canonicalTimeZoneIds) {
 	      canonicalTimeZoneIdsCache = new Map$1();
 	      for (let ix = 0; ix < canonicalTimeZoneIds.length; ix++) {
@@ -10670,7 +11091,7 @@
 	  try {
 	    const formatter = getIntlDateTimeFormatEnUsForTimeZone(identifier);
 	    primaryIdentifier = Call$1(IntlDateTimeFormatPrototypeResolvedOptions, formatter, []).timeZone;
-	  } catch (_unused8) {
+	  } catch {
 	    return undefined;
 	  }
 
@@ -10683,7 +11104,7 @@
 	  // Reject them even if the implementation's Intl supports them, as they are
 	  // not present in the IANA time zone database.
 	  if (Call$1(SetPrototypeHas, ICU_LEGACY_TIME_ZONE_IDS, [identifier])) {
-	    throw new RangeError$1("".concat(identifier, " is a legacy time zone identifier from ICU. Use ").concat(primaryIdentifier, " instead"));
+	    throw new RangeError$1(`${identifier} is a legacy time zone identifier from ICU. Use ${primaryIdentifier} instead`);
 	  }
 
 	  // The identifier is an alias (a deprecated identifier that's a synonym for a
@@ -10717,14 +11138,14 @@
 	  if (segments[0] === 'Etc') {
 	    const etcName = Call$1(ArrayPrototypeIncludes, ['Zulu', 'Greenwich', 'Universal'], [segments[1]]) ? segments[1] : Call$1(StringPrototypeToUpperCase, segments[1], []);
 	    return {
-	      identifier: "Etc/".concat(etcName),
+	      identifier: `Etc/${etcName}`,
 	      primaryIdentifier
 	    };
 	  }
 
 	  // Legacy US identifiers like US/Alaska or US/Indiana-Starke are 2 segments and use standard form.
 	  if (segments[0] === 'Us') return {
-	    identifier: "US/".concat(segments[1]),
+	    identifier: `US/${segments[1]}`,
 	    primaryIdentifier
 	  };
 
@@ -10745,21 +11166,22 @@
 	    Bajanorte: 'BajaNorte',
 	    Bajasur: 'BajaSur'
 	  };
-	  segments[1] = (_specialCases$segment = specialCases[segments[1]]) !== null && _specialCases$segment !== void 0 ? _specialCases$segment : segments[1];
-	  if (segments.length > 2) segments[2] = (_specialCases$segment2 = specialCases[segments[2]]) !== null && _specialCases$segment2 !== void 0 ? _specialCases$segment2 : segments[2];
+	  segments[1] = specialCases[segments[1]] ?? segments[1];
+	  if (segments.length > 2) segments[2] = specialCases[segments[2]] ?? segments[2];
 	  return {
 	    identifier: Call$1(ArrayPrototypeJoin, segments, ['/']),
 	    primaryIdentifier
 	  };
 	}
 	function GetNamedTimeZoneOffsetNanosecondsImpl(id, epochMilliseconds) {
-	  const _GetFormatterParts = GetFormatterParts(id, epochMilliseconds),
-	    year = _GetFormatterParts.year,
-	    month = _GetFormatterParts.month,
-	    day = _GetFormatterParts.day,
-	    hour = _GetFormatterParts.hour,
-	    minute = _GetFormatterParts.minute,
-	    second = _GetFormatterParts.second;
+	  const {
+	    year,
+	    month,
+	    day,
+	    hour,
+	    minute,
+	    second
+	  } = GetFormatterParts(id, epochMilliseconds);
 	  let millisecond = epochMilliseconds % 1000;
 	  if (millisecond < 0) millisecond += 1000;
 	  const utc = GetUTCEpochMilliseconds({
@@ -10786,45 +11208,53 @@
 	  const hour = MathFloor(absoluteMinutes / 60);
 	  const minute = absoluteMinutes % 60;
 	  const timeString = FormatTimeString(hour, minute, 0, 0, 'minute');
-	  return "".concat(sign).concat(timeString);
+	  return `${sign}${timeString}`;
 	}
 	function FormatDateTimeUTCOffsetRounded(offsetNanoseconds) {
-	  offsetNanoseconds = RoundNumberToIncrement(offsetNanoseconds, 60e9, 'halfExpand');
-	  return FormatOffsetTimeZoneIdentifier(offsetNanoseconds / 60e9);
+	  offsetNanoseconds = RoundNumberToIncrement(offsetNanoseconds, NANOSECONDS_PER_MINUTE, 'halfExpand');
+	  return FormatOffsetTimeZoneIdentifier(offsetNanoseconds / NANOSECONDS_PER_MINUTE);
 	}
 	function GetUTCEpochMilliseconds(isoDate, time) {
-	  const year = isoDate.year,
-	    month = isoDate.month,
-	    day = isoDate.day;
-	  const hour = time.hour,
-	    minute = time.minute,
-	    second = time.second,
-	    millisecond = time.millisecond;
-
-	  // The pattern of leap years in the ISO 8601 calendar repeats every 400
-	  // years. To avoid overflowing at the edges of the range, we reduce the year
-	  // to the remainder after dividing by 400, and then add back all the
-	  // nanoseconds from the multiples of 400 years at the end.
-	  const reducedYear = year % 400;
-	  const yearCycles = (year - reducedYear) / 400;
-
-	  // `Date.UTC(year, monthIndex, days)` maps year [0, 99] to [1900, 1999], so
-	  // avoid that range.
-	  const extraCycles = reducedYear >= 0 ? 5 : 0;
-	  const ms = DateUTC(reducedYear + 400 * extraCycles, month - 1, day, hour, minute, second, millisecond);
-	  return ms + MS_IN_400_YEAR_CYCLE * (yearCycles - extraCycles);
+	  const {
+	    year,
+	    month,
+	    day
+	  } = isoDate;
+	  const {
+	    hour,
+	    minute,
+	    second,
+	    millisecond /* ignored: microsecond, nanosecond */
+	  } = time;
+	  const epochDays = ISODateToEpochDays(year, month, day);
+	  const millisecondOfDay = hour * 3600e3 + minute * 60e3 + second * 1e3 + millisecond;
+	  return epochDays * MILLISECONDS_PER_DAY + millisecondOfDay;
 	}
 	function GetUTCEpochNanoseconds(isoDateTime) {
-	  const isoDate = isoDateTime.isoDate,
-	    time = isoDateTime.time;
-	  const ms = GetUTCEpochMilliseconds(isoDate, time);
-	  const subMs = time.microsecond * 1e3 + time.nanosecond;
-	  return bigInt(ms).multiply(1e6).plus(subMs);
+	  const {
+	    isoDate: {
+	      year,
+	      month,
+	      day
+	    },
+	    time: {
+	      hour,
+	      minute,
+	      second,
+	      millisecond,
+	      microsecond,
+	      nanosecond
+	    }
+	  } = isoDateTime;
+	  const epochDays = ISODateToEpochDays(year, month, day);
+	  const nanosecondOfDay = hour * 3600e9 + minute * 60e9 + second * 1e9 + millisecond * 1e6 + microsecond * 1e3 + nanosecond;
+	  return bigInt(epochDays).multiply(NANOSECONDS_PER_DAY).plus(nanosecondOfDay);
 	}
 	function GetISOPartsFromEpoch(epochNanoseconds) {
-	  const _bigInt$divmod = bigInt(epochNanoseconds).divmod(1e6),
-	    quotient = _bigInt$divmod.quotient,
-	    remainder = _bigInt$divmod.remainder;
+	  const {
+	    quotient,
+	    remainder
+	  } = bigInt(epochNanoseconds).divmod(1e6);
 	  let epochMilliseconds = +quotient;
 	  let nanos = +remainder;
 	  if (nanos < 0) {
@@ -10859,19 +11289,22 @@
 	  };
 	}
 	function GetNamedTimeZoneDateTimeParts(id, epochNanoseconds) {
-	  const _GetISOPartsFromEpoch4 = GetISOPartsFromEpoch(epochNanoseconds),
-	    epochMilliseconds = _GetISOPartsFromEpoch4.epochMilliseconds,
-	    _GetISOPartsFromEpoch5 = _GetISOPartsFromEpoch4.time,
-	    millisecond = _GetISOPartsFromEpoch5.millisecond,
-	    microsecond = _GetISOPartsFromEpoch5.microsecond,
-	    nanosecond = _GetISOPartsFromEpoch5.nanosecond;
-	  const _GetFormatterParts2 = GetFormatterParts(id, epochMilliseconds),
-	    year = _GetFormatterParts2.year,
-	    month = _GetFormatterParts2.month,
-	    day = _GetFormatterParts2.day,
-	    hour = _GetFormatterParts2.hour,
-	    minute = _GetFormatterParts2.minute,
-	    second = _GetFormatterParts2.second;
+	  const {
+	    epochMilliseconds,
+	    time: {
+	      millisecond,
+	      microsecond,
+	      nanosecond
+	    }
+	  } = GetISOPartsFromEpoch(epochNanoseconds);
+	  const {
+	    year,
+	    month,
+	    day,
+	    hour,
+	    minute,
+	    second
+	  } = GetFormatterParts(id, epochMilliseconds);
 	  return BalanceISODateTime(year, month, day, hour, minute, second, millisecond, microsecond, nanosecond);
 	}
 
@@ -10879,20 +11312,20 @@
 	// accommodate twitchy zones, albeit at a performance penalty. 19 days is the
 	// default window, past which we'd need to start adding many more special cases.
 	function searchWindowForTransitions(id) {
-	  if (id === 'Africa/El_Aaiun') return DAY_MS * 17;
-	  if (id === 'America/Argentina/Tucuman') return DAY_MS * 12;
-	  if (id === 'Europe/Tirane') return DAY_MS * 11;
-	  if (id === 'Europe/Riga') return DAY_MS * 10;
-	  if (id === 'Europe/Simferopol' || id === 'Europe/Vienna') return DAY_MS * 9;
-	  if (id === 'Africa/Tunis') return DAY_MS * 8;
+	  if (id === 'Africa/El_Aaiun') return MILLISECONDS_PER_DAY * 17;
+	  if (id === 'America/Argentina/Tucuman') return MILLISECONDS_PER_DAY * 12;
+	  if (id === 'Europe/Tirane') return MILLISECONDS_PER_DAY * 11;
+	  if (id === 'Europe/Riga') return MILLISECONDS_PER_DAY * 10;
+	  if (id === 'Europe/Simferopol' || id === 'Europe/Vienna') return MILLISECONDS_PER_DAY * 9;
+	  if (id === 'Africa/Tunis') return MILLISECONDS_PER_DAY * 8;
 	  if (id === 'America/Boa_Vista' || id === 'America/Fortaleza' || id === 'America/Maceio' || id === 'America/Noronha' || id === 'America/Recife' || id === 'Asia/Gaza' ||
 	  // dubious, only in future calculations
 	  id === 'Asia/Hebron' ||
 	  // ditto
 	  id === 'Brazil/DeNoronha') {
-	    return DAY_MS * 6;
+	    return MILLISECONDS_PER_DAY * 6;
 	  }
-	  return DAY_MS * 19;
+	  return MILLISECONDS_PER_DAY * 19;
 	}
 	function GetNamedTimeZoneNextTransition(id, epochNanoseconds) {
 	  if (id === 'UTC') return null; // UTC fast path
@@ -10911,7 +11344,7 @@
 	  // transitions after that.
 	  const now = DateNow();
 	  const base = MathMax(epochMilliseconds, now);
-	  const uppercap = base + DAY_MS * 366 * 3;
+	  const uppercap = base + MILLISECONDS_PER_DAY * 366 * 3;
 	  let leftMs = epochMilliseconds;
 	  let leftOffsetNs = GetNamedTimeZoneOffsetNanosecondsImpl(id, leftMs);
 	  let rightMs = leftMs;
@@ -10941,7 +11374,7 @@
 	  // are no transitions between the present day and 3 years from now, assume
 	  // there are none after.
 	  const now = DateNow();
-	  const lookahead = now + DAY_MS * 366 * 3;
+	  const lookahead = now + MILLISECONDS_PER_DAY * 366 * 3;
 	  if (epochMilliseconds > lookahead) {
 	    const prevBeforeLookahead = GetNamedTimeZonePreviousTransition(id, bigInt(lookahead).multiply(1e6));
 	    if (prevBeforeLookahead === null || prevBeforeLookahead.lt(bigInt(now).multiply(1e6))) {
@@ -10957,7 +11390,7 @@
 	  // the previous transition for an instant far in the future may take an
 	  // extremely long time as it loops backward 2 weeks at a time.
 	  if (id === 'Africa/Casablanca' || id === 'Africa/El_Aaiun') {
-	    const lastPrecomputed = DateUTC(2088, 0, 1); // 2088-01-01T00Z
+	    const lastPrecomputed = ISODateToEpochDays(2088, 1, 1) * MILLISECONDS_PER_DAY; // 2088-01-01T00Z
 	    if (lastPrecomputed < epochMilliseconds) {
 	      return GetNamedTimeZonePreviousTransition(id, bigInt(lastPrecomputed).multiply(1e6));
 	    }
@@ -11018,9 +11451,9 @@
 	  // even if isoDateTime represents a valid wall time in a non-UTC time zone.
 	  // The TZDB does not describe any transitions that would occur in that extra
 	  // day, so we just clip in order not to throw in GetFormatterParts.
-	  let nsEarlier = ns.minus(DAY_NANOS);
+	  let nsEarlier = ns.minus(NANOSECONDS_PER_DAY);
 	  if (nsEarlier.lesser(NS_MIN)) nsEarlier = NS_MIN;
-	  let nsLater = ns.plus(DAY_NANOS);
+	  let nsLater = ns.plus(NANOSECONDS_PER_DAY);
 	  if (nsLater.greater(NS_MAX)) nsLater = NS_MAX;
 	  const earlierOffsetNs = GetNamedTimeZoneOffsetNanoseconds(id, nsEarlier);
 	  const laterOffsetNs = GetNamedTimeZoneOffsetNanoseconds(id, nsLater);
@@ -11063,11 +11496,14 @@
 	  return 0;
 	}
 	function DateDurationSign(dateDuration) {
-	  const fieldNames = ['years', 'months', 'weeks', 'days'];
-	  for (let index = 0; index < fieldNames.length; index++) {
-	    const prop = dateDuration[fieldNames[index]];
-	    if (prop !== 0) return prop < 0 ? -1 : 1;
-	  }
+	  if (dateDuration.years < 0) return -1;
+	  if (dateDuration.years > 0) return 1;
+	  if (dateDuration.months < 0) return -1;
+	  if (dateDuration.months > 0) return 1;
+	  if (dateDuration.weeks < 0) return -1;
+	  if (dateDuration.weeks > 0) return 1;
+	  if (dateDuration.days < 0) return -1;
+	  if (dateDuration.days > 0) return 1;
 	  return 0;
 	}
 	function InternalDurationSign(duration) {
@@ -11089,9 +11525,10 @@
 	}
 	function AddDaysToISODate(isoDate, days) {
 	  let day = isoDate.day + days;
-	  let _BalanceISOYearMonth = BalanceISOYearMonth(isoDate.year, isoDate.month),
-	    year = _BalanceISOYearMonth.year,
-	    month = _BalanceISOYearMonth.month;
+	  let {
+	    year,
+	    month
+	  } = BalanceISOYearMonth(isoDate.year, isoDate.month);
 
 	  // The pattern of leap years in the ISO 8601 calendar repeats every 400
 	  // years. So if we have more than 400 years in days, there's no need to
@@ -11117,22 +11554,20 @@
 	    day -= daysInYear;
 	  }
 	  while (day < 1) {
-	    var _BalanceISOYearMonth2 = BalanceISOYearMonth(year, month - 1);
-	    year = _BalanceISOYearMonth2.year;
-	    month = _BalanceISOYearMonth2.month;
+	    ({
+	      year,
+	      month
+	    } = BalanceISOYearMonth(year, month - 1));
 	    day += ISODaysInMonth(year, month);
 	  }
 	  while (day > ISODaysInMonth(year, month)) {
 	    day -= ISODaysInMonth(year, month);
-	    var _BalanceISOYearMonth3 = BalanceISOYearMonth(year, month + 1);
-	    year = _BalanceISOYearMonth3.year;
-	    month = _BalanceISOYearMonth3.month;
+	    ({
+	      year,
+	      month
+	    } = BalanceISOYearMonth(year, month + 1));
 	  }
-	  return {
-	    year,
-	    month,
-	    day
-	  };
+	  return CreateISODateRecordInfallible(year, month, day);
 	}
 	function BalanceISODateTime(year, month, day, hour, minute, second, millisecond, microsecond, nanosecond) {
 	  const time = BalanceTime(hour, minute, second, millisecond, microsecond, nanosecond);
@@ -11141,21 +11576,26 @@
 	    month,
 	    day
 	  }, time.deltaDays);
-	  return CombineISODateAndTimeRecord(isoDate, time);
+	  return {
+	    isoDate,
+	    time
+	  };
 	}
 	function BalanceTime(hour, minute, second, millisecond, microsecond, nanosecond) {
 	  let div;
-	  var _TruncatingDivModByPo = TruncatingDivModByPowerOf10(nanosecond, 3);
-	  div = _TruncatingDivModByPo.div;
-	  nanosecond = _TruncatingDivModByPo.mod;
+	  ({
+	    div,
+	    mod: nanosecond
+	  } = TruncatingDivModByPowerOf10(nanosecond, 3));
 	  microsecond += div;
 	  if (nanosecond < 0) {
 	    microsecond -= 1;
 	    nanosecond += 1000;
 	  }
-	  var _TruncatingDivModByPo2 = TruncatingDivModByPowerOf10(microsecond, 3);
-	  div = _TruncatingDivModByPo2.div;
-	  microsecond = _TruncatingDivModByPo2.mod;
+	  ({
+	    div,
+	    mod: microsecond
+	  } = TruncatingDivModByPowerOf10(microsecond, 3));
 	  millisecond += div;
 	  if (microsecond < 0) {
 	    millisecond -= 1;
@@ -11195,15 +11635,7 @@
 	  millisecond += 0;
 	  microsecond += 0;
 	  nanosecond += 0;
-	  return {
-	    deltaDays,
-	    hour,
-	    minute,
-	    second,
-	    millisecond,
-	    microsecond,
-	    nanosecond
-	  };
+	  return CreateTimeRecordInfallible(hour, minute, second, millisecond, microsecond, nanosecond, deltaDays);
 	}
 	function DateDurationDays(dateDuration, plainRelativeTo) {
 	  const yearsMonthsWeeksDuration = AdjustDateDurationRecord(dateDuration, 0);
@@ -11212,8 +11644,8 @@
 	  // balance years, months, and weeks down to days
 	  const isoDate = GetSlot(plainRelativeTo, ISO_DATE);
 	  const later = CalendarDateAdd(GetSlot(plainRelativeTo, CALENDAR), isoDate, yearsMonthsWeeksDuration, 'constrain');
-	  const epochDaysEarlier = ISODateToEpochDays(isoDate.year, isoDate.month - 1, isoDate.day);
-	  const epochDaysLater = ISODateToEpochDays(later.year, later.month - 1, later.day);
+	  const epochDaysEarlier = ISODateToEpochDays(isoDate.year, isoDate.month, isoDate.day);
+	  const epochDaysLater = ISODateToEpochDays(later.year, later.month, later.day);
 	  const yearsMonthsWeeksInDays = epochDaysLater - epochDaysEarlier;
 	  return dateDuration.days + yearsMonthsWeeksInDays;
 	}
@@ -11234,58 +11666,106 @@
 	  };
 	}
 	function RejectToRange(value, min, max) {
-	  if (value < min || value > max) throw new RangeError$1("value out of range: ".concat(min, " <= ").concat(value, " <= ").concat(max));
+	  if (value < min || value > max) throw new RangeError$1(`value out of range: ${min} <= ${value} <= ${max}`);
 	}
-	function RejectISODate(year, month, day) {
-	  RejectToRange(month, 1, 12);
-	  RejectToRange(day, 1, ISODaysInMonth(year, month));
+	function IsValidISODate(year, month, day) {
+	  if (month < 1 || month > 12) return false;
+	  const daysInMonth = ISODaysInMonth(year, month);
+	  return day >= 1 && day <= daysInMonth;
+	}
+	function CreateISODateRecord(year, month, day) {
+	  if (!IsValidISODate(year, month, day)) throw new RangeError$1(`${year}-${month}-${day} is not a valid ISO date`);
+	  return {
+	    year,
+	    month,
+	    day
+	  };
+	}
+
+	// Separate function to validate spec's "! CreateISODateRecord(_year_, ...)"
+	function CreateISODateRecordInfallible(year, month, day) {
+	  assert(IsValidISODate(year, month, day), `${year}-${month}-${day} must be a valid ISO date`);
+	  return {
+	    year,
+	    month,
+	    day
+	  };
+	}
+	function IsValidTime(hour, minute, second, millisecond, microsecond, nanosecond) {
+	  if (hour < 0 || hour > 23) return false;
+	  if (minute < 0 || minute > 59) return false;
+	  if (second < 0 || second > 59) return false;
+	  if (millisecond < 0 || millisecond > 999) return false;
+	  if (microsecond < 0 || microsecond > 999) return false;
+	  if (nanosecond < 0 || nanosecond > 999) return false;
+	  return true;
+	}
+	function CreateTimeRecord(hour, minute, second, millisecond, microsecond, nanosecond, deltaDays = 0) {
+	  if (!IsValidTime(hour, minute, second, millisecond, microsecond, nanosecond)) {
+	    throw new RangeError$1(`${hour}, ${minute}, ${second}, ${millisecond}, ${microsecond}, ${nanosecond} is not a valid time`);
+	  }
+	  return {
+	    hour,
+	    minute,
+	    second,
+	    millisecond,
+	    microsecond,
+	    nanosecond,
+	    deltaDays
+	  };
+	}
+	function CreateTimeRecordInfallible(hour, minute, second, millisecond, microsecond, nanosecond, deltaDays = 0) {
+	  assert(IsValidTime(hour, minute, second, millisecond, microsecond, nanosecond), `${hour}, ${minute}, ${second}, ${millisecond}, ${microsecond}, ${nanosecond} must be a valid time`);
+	  return {
+	    hour,
+	    minute,
+	    second,
+	    millisecond,
+	    microsecond,
+	    nanosecond,
+	    deltaDays
+	  };
 	}
 	function RejectDateRange(isoDate) {
 	  // Noon avoids trouble at edges of DateTime range (excludes midnight)
-	  const isoDateTime = CombineISODateAndTimeRecord(isoDate, NoonTimeRecord());
+	  const isoDateTime = {
+	    isoDate,
+	    time: NoonTimeRecord()
+	  };
 	  const ns = GetUTCEpochNanoseconds(isoDateTime);
 	  if (ns.lesser(DATETIME_NS_MIN) || ns.greater(DATETIME_NS_MAX)) {
 	    const dateString = ISODateToString(isoDateTime.isoDate);
-	    throw new RangeError$1("".concat(dateString, " is outside of supported range"));
+	    throw new RangeError$1(`${dateString} is outside of supported range`);
 	  }
-	}
-	function RejectTime(hour, minute, second, millisecond, microsecond, nanosecond) {
-	  RejectToRange(hour, 0, 23);
-	  RejectToRange(minute, 0, 59);
-	  RejectToRange(second, 0, 59);
-	  RejectToRange(millisecond, 0, 999);
-	  RejectToRange(microsecond, 0, 999);
-	  RejectToRange(nanosecond, 0, 999);
-	}
-	function RejectDateTime(year, month, day, hour, minute, second, millisecond, microsecond, nanosecond) {
-	  RejectISODate(year, month, day);
-	  RejectTime(hour, minute, second, millisecond, microsecond, nanosecond);
 	}
 	function RejectDateTimeRange(isoDateTime) {
 	  const ns = GetUTCEpochNanoseconds(isoDateTime);
 	  if (ns.lesser(DATETIME_NS_MIN) || ns.greater(DATETIME_NS_MAX)) {
 	    const dateTimeString = ISODateTimeToString(isoDateTime, 'iso8601', 'auto', 'never');
-	    throw new RangeError$1("".concat(dateTimeString, " is outside of supported range"));
+	    throw new RangeError$1(`${dateTimeString} is outside of supported range`);
 	  }
 	}
 
 	// Same as above, but throws a different, non-user-facing error
 	function AssertISODateTimeWithinLimits(isoDateTime) {
 	  const ns = GetUTCEpochNanoseconds(isoDateTime);
-	  assert(ns.geq(DATETIME_NS_MIN) && ns.leq(DATETIME_NS_MAX), "".concat(ISODateTimeToString(isoDateTime, 'iso8601', 'auto', 'never'), " is outside the representable range"));
+	  assert(ns.geq(DATETIME_NS_MIN) && ns.leq(DATETIME_NS_MAX), `${ISODateTimeToString(isoDateTime, 'iso8601', 'auto', 'never')} is outside the representable range`);
+	}
+	function IsWithinEpochNanosecondsInterval(epochNanoseconds) {
+	  return !(epochNanoseconds.lesser(NS_MIN) || epochNanoseconds.greater(NS_MAX));
 	}
 
-	// In the spec, IsValidEpochNanoseconds returns a boolean and call sites are
-	// responsible for throwing. In the polyfill, ValidateEpochNanoseconds takes its
-	// place so that we can DRY the throwing code.
+	// Polyfill-only convenience function replacing some call sites of
+	// IsWithinEpochNanosecondsInterval so that we can DRY the throwing code.
 	function ValidateEpochNanoseconds(epochNanoseconds) {
-	  if (epochNanoseconds.lesser(NS_MIN) || epochNanoseconds.greater(NS_MAX)) {
+	  if (!IsWithinEpochNanosecondsInterval(epochNanoseconds)) {
 	    throw new RangeError$1('date/time value is outside of supported range');
 	  }
 	}
-	function RejectYearMonthRange(_ref1) {
-	  let year = _ref1.year,
-	    month = _ref1.month;
+	function RejectYearMonthRange({
+	  year,
+	  month
+	}) {
 	  RejectToRange(year, YEAR_MIN, YEAR_MAX);
 	  if (year === YEAR_MIN) {
 	    RejectToRange(month, 4, 12);
@@ -11347,9 +11827,10 @@
 	  const internalDuration = ToInternalDurationRecordWith24HourDays(duration);
 	  const days = MathTrunc(internalDuration.time.sec / 86400);
 	  RejectDuration(internalDuration.date.years, internalDuration.date.months, internalDuration.date.weeks, days, 0, 0, 0, 0, 0, 0);
-	  return _objectSpread2(_objectSpread2({}, internalDuration.date), {}, {
+	  return {
+	    ...internalDuration.date,
 	    days
-	  });
+	  };
 	}
 	function TemporalDurationFromInternal(internalDuration, largestUnit) {
 	  const sign = internalDuration.time.sign();
@@ -11439,31 +11920,40 @@
 	    time: timeDuration
 	  };
 	}
-
-	// Caution: month is 0-based
 	function ISODateToEpochDays(year, month, day) {
-	  return GetUTCEpochMilliseconds({
-	    year,
-	    month: month + 1,
-	    day
-	  }, {
-	    hour: 0,
-	    minute: 0,
-	    second: 0,
-	    millisecond: 0
-	  }) / DAY_MS;
+	  const resolvedYear = year + MathFloor((month - 1) / 12);
+	  const resolvedMonth = modulo$1(month - 1, 12) + 1;
+	  let shiftedYear = resolvedYear;
+	  let shiftedMonth = resolvedMonth - 3;
+	  const dayIsInRange = day >= 1 && day <= ISODaysInMonth(resolvedYear, resolvedMonth);
+	  if (shiftedMonth < 0) {
+	    shiftedYear--;
+	    shiftedMonth += 12;
+	  }
+	  assert(shiftedMonth >= 0 && shiftedMonth <= 11, 'shiftedMonth in range 0..11');
+	  const cycle = MathFloor(shiftedYear / 400);
+	  const yearOfCycle = modulo$1(shiftedYear, 400);
+	  assert(yearOfCycle >= 0 && yearOfCycle <= 399, 'yearOfCycle in range 0..399');
+	  const dayOfYear = MathTrunc((153 * shiftedMonth + 2) / 5) + day - 1;
+	  assert(dayOfYear >= 0, 'dayOfYear positive');
+	  if (dayIsInRange) assert(dayOfYear <= 365, 'dayOfYear in range 0..365');
+	  const dayOfCycle = yearOfCycle * 365 + MathTrunc(yearOfCycle / 4) - MathTrunc(yearOfCycle / 100) + dayOfYear;
+	  assert(dayOfCycle >= 0, 'dayOfCycle positive');
+	  if (dayIsInRange) assert(dayOfCycle <= 146096, 'dayOfCycle in range 0..146096');
+	  return cycle * 146097 + dayOfCycle - 719468;
 	}
 
 	// This is needed before calling GetUTCEpochNanoseconds, because it uses MakeDay
 	// which is ill-defined in how it handles large year numbers. If the issue
 	// https://github.com/tc39/ecma262/issues/1087 is fixed, this can be removed
 	// with no observable changes.
-	function CheckISODaysRange(_ref10) {
-	  let year = _ref10.year,
-	    month = _ref10.month,
-	    day = _ref10.day;
-	  if (MathAbs(ISODateToEpochDays(year, month - 1, day)) > 1e8) {
-	    throw new RangeError$1("date/time value ".concat(year, "-").concat(month, "-").concat(day, " is outside the supported range"));
+	function ValidateISODaysRange({
+	  year,
+	  month,
+	  day
+	}) {
+	  if (MathAbs(ISODateToEpochDays(year, month, day)) > 1e8) {
+	    throw new RangeError$1(`date/time value ${year}-${month}-${day} is outside the supported range`);
 	  }
 	}
 	function DifferenceTime(time1, time2) {
@@ -11477,8 +11967,8 @@
 	  assert(timeDuration.abs().sec < 86400, '_bt_.[[Days]] should be 0');
 	  return timeDuration;
 	}
-	function DifferenceInstant(ns1, ns2, increment, smallestUnit, roundingMode) {
-	  let timeDuration = TimeDuration.fromEpochNsDiff(ns2, ns1);
+	function DifferenceEpochNanoseconds(epochNanosecondsFrom, epochNanosecondsTo, increment, smallestUnit, roundingMode) {
+	  let timeDuration = TimeDuration.fromEpochNsDiff(epochNanosecondsFrom, epochNanosecondsTo);
 	  timeDuration = RoundTimeDuration(timeDuration, increment, smallestUnit, roundingMode);
 	  return CombineDateAndTimeDuration(ZeroDateDuration(), timeDuration);
 	}
@@ -11504,8 +11994,8 @@
 	  }
 	  return CombineDateAndTimeDuration(dateDifference, timeDuration);
 	}
-	function DifferenceZonedDateTime(ns1, ns2, timeZone, calendar, largestUnit) {
-	  const nsDiff = ns2.subtract(ns1);
+	function DifferenceZonedDateTime(epochNanosecondsFrom, epochNanosecondsTo, timeZone, calendar, largestUnit) {
+	  const nsDiff = epochNanosecondsTo.subtract(epochNanosecondsFrom);
 	  if (nsDiff.isZero()) return {
 	    date: ZeroDateDuration(),
 	    time: TimeDuration.ZERO
@@ -11513,8 +12003,8 @@
 	  const sign = nsDiff.lt(0) ? 1 : -1;
 
 	  // Convert start/end instants to datetimes
-	  const isoDtStart = GetISODateTimeFor(timeZone, ns1);
-	  const isoDtEnd = GetISODateTimeFor(timeZone, ns2);
+	  const isoDtStart = GetISODateTimeFor(timeZone, epochNanosecondsFrom);
+	  const isoDtEnd = GetISODateTimeFor(timeZone, epochNanosecondsTo);
 
 	  // If year-month-day values are same-day,
 	  // there's no point involving the calendar/timezone for zdt->pdt conversions.
@@ -11529,13 +12019,14 @@
 	    };
 	  }
 
-	  // Simulate moving ns1 as many years/months/weeks/days as possible without
-	  // surpassing ns2. This value is stored in intermediateDateTime/intermediateInstant/intermediateNs.
-	  // We do not literally move years/months/weeks/days with calendar arithmetic,
-	  // but rather assume intermediateDateTime will have the same time-parts as
-	  // dtStart and the date-parts from dtEnd, and move backward from there.
-	  // The number of days we move backward is stored in dayCorrection.
-	  // Credit to Adam Shaw for devising this algorithm.
+	  // Simulate moving epochNanosecondsFrom as many years/months/weeks/days as
+	  // possible without surpassing epochNanosecondsTo. This value is stored in
+	  // intermediateDateTime/intermediateInstant/intermediateNs. We do not
+	  // literally move years/months/weeks/days with calendar arithmetic, but rather
+	  // assume intermediateDateTime will have the same time-parts as dtStart and
+	  // the date-parts from dtEnd, and move backward from there. The number of days
+	  // we move backward is stored in dayCorrection. Credit to Adam Shaw for
+	  // devising this algorithm.
 	  let dayCorrection = 0;
 	  let intermediateDateTime;
 
@@ -11557,21 +12048,24 @@
 	    const intermediateDate = AddDaysToISODate(isoDtEnd.isoDate, dayCorrection * sign);
 
 	    // Incorporate time parts from dtStart
-	    intermediateDateTime = CombineISODateAndTimeRecord(intermediateDate, isoDtStart.time);
+	    intermediateDateTime = {
+	      isoDate: intermediateDate,
+	      time: isoDtStart.time
+	    };
 
 	    // Convert intermediate datetime to epoch-nanoseconds (may disambiguate)
 	    const intermediateNs = GetEpochNanosecondsFor(timeZone, intermediateDateTime, 'compatible');
 
 	    // Compute the nanosecond diff between the intermediate instant and the final destination
-	    timeDuration = TimeDuration.fromEpochNsDiff(ns2, intermediateNs);
+	    timeDuration = TimeDuration.fromEpochNsDiff(intermediateNs, epochNanosecondsTo);
 
-	    // Did intermediateNs NOT surpass ns2?
+	    // Did intermediateNs NOT surpass epochNanosecondsTo?
 	    // If so, exit the loop with success (without incrementing dayCorrection past maxDayCorrection)
 	    if (timeDuration.sign() !== sign) {
 	      break;
 	    }
 	  }
-	  assert(dayCorrection <= maxDayCorrection, "more than ".concat(maxDayCorrection, " day correction needed"));
+	  assert(dayCorrection <= maxDayCorrection, `more than ${maxDayCorrection} day correction needed`);
 
 	  // Similar to what happens in DifferenceISODateTime with date parts only:
 	  const dateLargestUnit = LargerOfTwoTemporalUnits('day', largestUnit);
@@ -11596,9 +12090,10 @@
 	          weeks: 0,
 	          days: 0
 	        };
-	        endDuration = _objectSpread2(_objectSpread2({}, startDuration), {}, {
+	        endDuration = {
+	          ...startDuration,
 	          years: r2
-	        });
+	        };
 	        break;
 	      }
 	    case 'month':
@@ -11635,8 +12130,8 @@
 	    default:
 	      /* c8 ignore next */assertNotReached();
 	  }
-	  if (sign === 1) assert(r1 >= 0 && r1 < r2, "positive ordering of r1, r2: 0 \u2264 ".concat(r1, " < ").concat(r2));
-	  if (sign === -1) assert(r1 <= 0 && r1 > r2, "negative ordering of r1, r2: 0 \u2265 ".concat(r1, " > ").concat(r2));
+	  if (sign === 1) assert(r1 >= 0 && r1 < r2, `positive ordering of r1, r2: 0 ≤ ${r1} < ${r2}`);
+	  if (sign === -1) assert(r1 <= 0 && r1 > r2, `negative ordering of r1, r2: 0 ≥ ${r1} > ${r2}`);
 
 	  // Convert to bound-START to epoch-nanoseconds
 	  let startEpochNs;
@@ -11648,13 +12143,19 @@
 	    startEpochNs = originEpochNs;
 	  } else {
 	    const start = CalendarDateAdd(calendar, isoDateTime.isoDate, startDuration, 'constrain');
-	    const startDateTime = CombineISODateAndTimeRecord(start, isoDateTime.time);
+	    const startDateTime = {
+	      isoDate: start,
+	      time: isoDateTime.time
+	    };
 	    startEpochNs = timeZone ? GetEpochNanosecondsFor(timeZone, startDateTime, 'compatible') : GetUTCEpochNanoseconds(startDateTime);
 	  }
 
 	  // Convert to bound-END to epoch-nanoseconds
 	  const end = CalendarDateAdd(calendar, isoDateTime.isoDate, endDuration, 'constrain');
-	  const endDateTime = CombineISODateAndTimeRecord(end, isoDateTime.time);
+	  const endDateTime = {
+	    isoDate: end,
+	    time: isoDateTime.time
+	  };
 	  const endEpochNs = timeZone ? GetEpochNanosecondsFor(timeZone, endDateTime, 'compatible') : GetUTCEpochNanoseconds(endDateTime);
 	  return {
 	    r1,
@@ -11675,40 +12176,42 @@
 
 	  var didExpandCalendarUnit = false;
 	  let nudgeWindow = ComputeNudgeWindow(sign, duration, originEpochNs, isoDateTime, timeZone, calendar, increment, unit, false);
-	  var _nudgeWindow = nudgeWindow,
-	    r1 = _nudgeWindow.r1,
-	    r2 = _nudgeWindow.r2,
-	    startEpochNs = _nudgeWindow.startEpochNs,
-	    endEpochNs = _nudgeWindow.endEpochNs,
-	    startDuration = _nudgeWindow.startDuration,
-	    endDuration = _nudgeWindow.endDuration;
+	  var {
+	    r1,
+	    r2,
+	    startEpochNs,
+	    endEpochNs,
+	    startDuration,
+	    endDuration
+	  } = nudgeWindow;
 
 	  // Round the smallestUnit within the epoch-nanosecond span
 	  if (sign === 1) {
 	    if (!(nudgeWindow.startEpochNs.leq(destEpochNs) && destEpochNs.leq(nudgeWindow.endEpochNs))) {
 	      // Retry nudge window if it's out of bounds
 	      nudgeWindow = ComputeNudgeWindow(sign, duration, originEpochNs, isoDateTime, timeZone, calendar, increment, unit, true);
-	      assert(nudgeWindow.startEpochNs.leq(destEpochNs) && destEpochNs.leq(nudgeWindow.endEpochNs), "".concat(unit, " was 0 days long"));
+	      assert(nudgeWindow.startEpochNs.leq(destEpochNs) && destEpochNs.leq(nudgeWindow.endEpochNs), `${unit} was 0 days long`);
 	      didExpandCalendarUnit = true;
 	    }
 	  } else if (sign == -1) {
 	    if (!(nudgeWindow.endEpochNs.leq(destEpochNs) && destEpochNs.leq(nudgeWindow.startEpochNs))) {
 	      // Retry nudge window if it's out of bounds
 	      nudgeWindow = ComputeNudgeWindow(sign, duration, originEpochNs, isoDateTime, timeZone, calendar, increment, unit, true);
-	      assert(nudgeWindow.endEpochNs.leq(destEpochNs) && destEpochNs.leq(nudgeWindow.startEpochNs), "".concat(unit, " was 0 days long"));
+	      assert(nudgeWindow.endEpochNs.leq(destEpochNs) && destEpochNs.leq(nudgeWindow.startEpochNs), `${unit} was 0 days long`);
 	      didExpandCalendarUnit = true;
 	    }
 	  }
-	  var _nudgeWindow2 = nudgeWindow;
-	  r1 = _nudgeWindow2.r1;
-	  r2 = _nudgeWindow2.r2;
-	  startEpochNs = _nudgeWindow2.startEpochNs;
-	  endEpochNs = _nudgeWindow2.endEpochNs;
-	  startDuration = _nudgeWindow2.startDuration;
-	  endDuration = _nudgeWindow2.endDuration;
+	  ({
+	    r1,
+	    r2,
+	    startEpochNs,
+	    endEpochNs,
+	    startDuration,
+	    endDuration
+	  } = nudgeWindow);
 	  assert(!endEpochNs.equals(startEpochNs), 'startEpochNs must ≠ endEpochNs');
-	  const numerator = TimeDuration.fromEpochNsDiff(destEpochNs, startEpochNs);
-	  const denominator = TimeDuration.fromEpochNsDiff(endEpochNs, startEpochNs);
+	  const numerator = TimeDuration.fromEpochNsDiff(startEpochNs, destEpochNs);
+	  const denominator = TimeDuration.fromEpochNsDiff(startEpochNs, endEpochNs);
 	  const unsignedRoundingMode = GetUnsignedRoundingMode(roundingMode, sign < 0 ? 'negative' : 'positive');
 	  const cmp = numerator.add(numerator).abs().subtract(denominator.abs()).sign();
 	  const even = MathAbs(r1) / increment % 2 === 0;
@@ -11725,7 +12228,7 @@
 	  }
 
 	  // Determine whether expanded or contracted
-	  didExpandCalendarUnit || (didExpandCalendarUnit = roundedUnit === MathAbs(r2));
+	  didExpandCalendarUnit ||= roundedUnit === MathAbs(r2);
 	  duration = {
 	    date: roundedUnit == MathAbs(r2) ? endDuration : startDuration,
 	    time: TimeDuration.ZERO
@@ -11749,9 +12252,15 @@
 
 	  // Apply to origin, output start/end of the day as PlainDateTimes
 	  const start = CalendarDateAdd(calendar, isoDateTime.isoDate, duration.date, 'constrain');
-	  const startDateTime = CombineISODateAndTimeRecord(start, isoDateTime.time);
+	  const startDateTime = {
+	    isoDate: start,
+	    time: isoDateTime.time
+	  };
 	  const endDate = AddDaysToISODate(start, sign);
-	  const endDateTime = CombineISODateAndTimeRecord(endDate, isoDateTime.time);
+	  const endDateTime = {
+	    isoDate: endDate,
+	    time: isoDateTime.time
+	  };
 
 	  // Compute the epoch-nanosecond start/end of the final whole-day interval
 	  // If duration has negative sign, startEpochNs will be after endEpochNs
@@ -11759,7 +12268,7 @@
 	  const endEpochNs = GetEpochNanosecondsFor(timeZone, endDateTime, 'compatible');
 
 	  // The signed amount of time from the start of the whole-day interval to the end
-	  const daySpan = TimeDuration.fromEpochNsDiff(endEpochNs, startEpochNs);
+	  const daySpan = TimeDuration.fromEpochNsDiff(startEpochNs, endEpochNs);
 	  if (daySpan.sign() !== sign) throw new RangeError$1('time zone returned inconsistent Instants');
 
 	  // Compute time parts of the duration to nanoseconds and round
@@ -11803,15 +12312,17 @@
 	  const diffTime = roundedTime.subtract(timeDuration);
 
 	  // Determine if whole days expanded
-	  const _timeDuration$divmod = timeDuration.divmod(DAY_NANOS),
-	    wholeDays = _timeDuration$divmod.quotient;
-	  const _roundedTime$divmod = roundedTime.divmod(DAY_NANOS),
-	    roundedWholeDays = _roundedTime$divmod.quotient;
+	  const {
+	    quotient: wholeDays
+	  } = timeDuration.divmod(NANOSECONDS_PER_DAY);
+	  const {
+	    quotient: roundedWholeDays
+	  } = roundedTime.divmod(NANOSECONDS_PER_DAY);
 	  const didExpandDays = MathSign(roundedWholeDays - wholeDays) === timeDuration.sign();
 	  const nudgedEpochNs = diffTime.addToEpochNs(destEpochNs);
 	  let days = 0;
 	  let remainder = roundedTime;
-	  if (TemporalUnitCategory(largestUnit) === 'date') {
+	  if (IsDateUnit(largestUnit)) {
 	    days = roundedWholeDays;
 	    remainder = roundedTime.add(TimeDuration.fromComponents(-roundedWholeDays * 24, 0, 0, 0, 0, 0));
 	  }
@@ -11881,7 +12392,10 @@
 
 	    // Compute end-of-unit in epoch-nanoseconds
 	    const end = CalendarDateAdd(calendar, isoDateTime.isoDate, endDuration, 'constrain');
-	    const endDateTime = CombineISODateAndTimeRecord(end, isoDateTime.time);
+	    const endDateTime = {
+	      isoDate: end,
+	      time: isoDateTime.time
+	    };
 	    let endEpochNs;
 	    if (timeZone) {
 	      endEpochNs = GetEpochNanosecondsFor(timeZone, endDateTime, 'compatible');
@@ -11916,8 +12430,9 @@
 	  let nudgeResult;
 	  if (irregularLengthUnit) {
 	    // Rounding an irregular-length unit? Use epoch-nanosecond-bounding technique
-	    var _NudgeToCalendarUnit = NudgeToCalendarUnit(sign, duration, originEpochNs, destEpochNs, isoDateTime, timeZone, calendar, increment, smallestUnit, roundingMode);
-	    nudgeResult = _NudgeToCalendarUnit.nudgeResult;
+	    ({
+	      nudgeResult
+	    } = NudgeToCalendarUnit(sign, duration, originEpochNs, destEpochNs, isoDateTime, timeZone, calendar, increment, smallestUnit, roundingMode));
 	  } else if (timeZone) {
 	    // Special-case for rounding time units within a zoned day
 	    nudgeResult = NudgeToZonedTime(sign, duration, isoDateTime, timeZone, calendar, increment, smallestUnit, roundingMode);
@@ -11983,34 +12498,26 @@
 	  return TotalRelativeDuration(duration, originEpochNs, destEpochNs, isoDateTime1, null, calendar, unit);
 	}
 	function DifferenceZonedDateTimeWithRounding(ns1, ns2, timeZone, calendar, largestUnit, roundingIncrement, smallestUnit, roundingMode) {
-	  if (TemporalUnitCategory(largestUnit) === 'time') {
+	  if (IsTimeUnit(largestUnit)) {
 	    // The user is only asking for a time difference, so return difference of instants.
-	    return DifferenceInstant(ns1, ns2, roundingIncrement, smallestUnit, roundingMode);
+	    return DifferenceEpochNanoseconds(ns1, ns2, roundingIncrement, smallestUnit, roundingMode);
 	  }
 	  const duration = DifferenceZonedDateTime(ns1, ns2, timeZone, calendar, largestUnit);
 	  if (smallestUnit === 'nanosecond' && roundingIncrement === 1) return duration;
 	  const dateTime = GetISODateTimeFor(timeZone, ns1);
 	  return RoundRelativeDuration(duration, ns1, ns2, dateTime, timeZone, calendar, largestUnit, roundingIncrement, smallestUnit, roundingMode);
 	}
-	function DifferenceZonedDateTimeWithTotal(ns1, ns2, timeZone, calendar, unit) {
-	  if (TemporalUnitCategory(unit) === 'time') {
+	function DifferenceZonedDateTimeWithTotal(epochNanosecondsFrom, epochNanosecondsTo, timeZone, calendar, unit) {
+	  if (IsTimeUnit(unit)) {
 	    // The user is only asking for a time difference, so return difference of instants.
-	    return TotalTimeDuration(TimeDuration.fromEpochNsDiff(ns2, ns1), unit);
+	    return TotalTimeDuration(TimeDuration.fromEpochNsDiff(epochNanosecondsFrom, epochNanosecondsTo), unit);
 	  }
-	  const duration = DifferenceZonedDateTime(ns1, ns2, timeZone, calendar, unit);
-	  const dateTime = GetISODateTimeFor(timeZone, ns1);
-	  return TotalRelativeDuration(duration, ns1, ns2, dateTime, timeZone, calendar, unit);
+	  const duration = DifferenceZonedDateTime(epochNanosecondsFrom, epochNanosecondsTo, timeZone, calendar, unit);
+	  const dateTime = GetISODateTimeFor(timeZone, epochNanosecondsFrom);
+	  return TotalRelativeDuration(duration, epochNanosecondsFrom, epochNanosecondsTo, dateTime, timeZone, calendar, unit);
 	}
 	function GetDifferenceSettings(op, options, group, disallowed, fallbackSmallest, smallestLargestDefaultUnit) {
-	  const ALLOWED_UNITS = Call$1(ArrayPrototypeReduce, TEMPORAL_UNITS, [(allowed, unitInfo) => {
-	    const p = unitInfo[0];
-	    const s = unitInfo[1];
-	    const c = unitInfo[2];
-	    if ((group === 'datetime' || c === group) && !Call$1(ArrayPrototypeIncludes, disallowed, [s])) {
-	      Call$1(ArrayPrototypePush, allowed, [s, p]);
-	    }
-	    return allowed;
-	  }, []]);
+	  const allowedUnits = Call$1(ArrayPrototypeFilter, ['years', 'months', 'weeks', 'days', 'hours', 'minutes', 'seconds', 'milliseconds', 'microseconds', 'nanoseconds'], [unit => (group === 'datetime' || group === 'date' && IsDateUnit(unit) || group === 'time' && IsTimeUnit(unit)) && !Call$1(ArrayPrototypeIncludes, disallowed, [unit])]);
 	  let largestUnit = GetTemporalUnitValuedOption(options, 'largestUnit');
 	  const roundingIncrement = GetRoundingIncrementOption(options);
 	  let roundingMode = GetRoundingModeOption(options, 'trunc');
@@ -12018,18 +12525,18 @@
 	  ValidateTemporalUnitValue(largestUnit, group, ['auto']);
 	  if (!largestUnit) largestUnit = 'auto';
 	  if (Call$1(ArrayPrototypeIncludes, disallowed, [largestUnit])) {
-	    throw new RangeError$1("largestUnit must be one of ".concat(Call$1(ArrayPrototypeJoin, ALLOWED_UNITS, [', ']), ", not ").concat(largestUnit));
+	    throw new RangeError$1(`largestUnit must be one of ${Call$1(ArrayPrototypeJoin, allowedUnits, [', '])}, not ${largestUnit}`);
 	  }
 	  if (op === 'since') roundingMode = NegateRoundingMode(roundingMode);
 	  ValidateTemporalUnitValue(smallestUnit, group);
 	  if (!smallestUnit) smallestUnit = fallbackSmallest;
 	  if (Call$1(ArrayPrototypeIncludes, disallowed, [smallestUnit])) {
-	    throw new RangeError$1("smallestUnit must be one of ".concat(Call$1(ArrayPrototypeJoin, ALLOWED_UNITS, [', ']), ", not ").concat(smallestUnit));
+	    throw new RangeError$1(`smallestUnit must be one of ${Call$1(ArrayPrototypeJoin, allowedUnits, [', '])}, not ${smallestUnit}`);
 	  }
 	  const defaultLargestUnit = LargerOfTwoTemporalUnits(smallestLargestDefaultUnit, smallestUnit);
 	  if (largestUnit === 'auto') largestUnit = defaultLargestUnit;
 	  if (LargerOfTwoTemporalUnits(largestUnit, smallestUnit) !== largestUnit) {
-	    throw new RangeError$1("largestUnit ".concat(largestUnit, " cannot be smaller than smallestUnit ").concat(smallestUnit));
+	    throw new RangeError$1(`largestUnit ${largestUnit} cannot be smaller than smallestUnit ${smallestUnit}`);
 	  }
 	  const MAX_DIFFERENCE_INCREMENTS = {
 	    hour: 24,
@@ -12054,7 +12561,7 @@
 	  const settings = GetDifferenceSettings(operation, resolvedOptions, 'time', [], 'nanosecond', 'second');
 	  const onens = GetSlot(instant, EPOCHNANOSECONDS);
 	  const twons = GetSlot(other, EPOCHNANOSECONDS);
-	  const duration = DifferenceInstant(onens, twons, settings.roundingIncrement, settings.smallestUnit, settings.roundingMode);
+	  const duration = DifferenceEpochNanoseconds(onens, twons, settings.roundingIncrement, settings.smallestUnit, settings.roundingMode);
 	  let result = TemporalDurationFromInternal(duration, settings.largestUnit);
 	  if (operation === 'since') result = CreateNegatedTemporalDuration(result);
 	  return result;
@@ -12064,7 +12571,7 @@
 	  const calendar = GetSlot(plainDate, CALENDAR);
 	  const otherCalendar = GetSlot(other, CALENDAR);
 	  if (!CalendarEquals(calendar, otherCalendar)) {
-	    throw new RangeError$1("cannot compute difference between dates of ".concat(calendar, " and ").concat(otherCalendar, " calendars"));
+	    throw new RangeError$1(`cannot compute difference between dates of ${calendar} and ${otherCalendar} calendars`);
 	  }
 	  const resolvedOptions = GetOptionsObject(options);
 	  const settings = GetDifferenceSettings(operation, resolvedOptions, 'date', [], 'day', 'day');
@@ -12079,8 +12586,14 @@
 	  };
 	  const roundingIsNoop = settings.smallestUnit === 'day' && settings.roundingIncrement === 1;
 	  if (!roundingIsNoop) {
-	    const isoDateTime = CombineISODateAndTimeRecord(isoDate, MidnightTimeRecord());
-	    const isoDateTimeOther = CombineISODateAndTimeRecord(isoOther, MidnightTimeRecord());
+	    const isoDateTime = {
+	      isoDate,
+	      time: MidnightTimeRecord()
+	    };
+	    const isoDateTimeOther = {
+	      isoDate: isoOther,
+	      time: MidnightTimeRecord()
+	    };
 	    const originEpochNs = GetUTCEpochNanoseconds(isoDateTime);
 	    const destEpochNs = GetUTCEpochNanoseconds(isoDateTimeOther);
 	    duration = RoundRelativeDuration(duration, originEpochNs, destEpochNs, isoDateTime, null, calendar, settings.largestUnit, settings.roundingIncrement, settings.smallestUnit, settings.roundingMode);
@@ -12094,7 +12607,7 @@
 	  const calendar = GetSlot(plainDateTime, CALENDAR);
 	  const otherCalendar = GetSlot(other, CALENDAR);
 	  if (!CalendarEquals(calendar, otherCalendar)) {
-	    throw new RangeError$1("cannot compute difference between dates of ".concat(calendar, " and ").concat(otherCalendar, " calendars"));
+	    throw new RangeError$1(`cannot compute difference between dates of ${calendar} and ${otherCalendar} calendars`);
 	  }
 	  const resolvedOptions = GetOptionsObject(options);
 	  const settings = GetDifferenceSettings(operation, resolvedOptions, 'datetime', [], 'nanosecond', 'day');
@@ -12123,7 +12636,7 @@
 	  const calendar = GetSlot(yearMonth, CALENDAR);
 	  const otherCalendar = GetSlot(other, CALENDAR);
 	  if (!CalendarEquals(calendar, otherCalendar)) {
-	    throw new RangeError$1("cannot compute difference between months of ".concat(calendar, " and ").concat(otherCalendar, " calendars"));
+	    throw new RangeError$1(`cannot compute difference between months of ${calendar} and ${otherCalendar} calendars`);
 	  }
 	  const resolvedOptions = GetOptionsObject(options);
 	  const settings = GetDifferenceSettings(operation, resolvedOptions, 'date', ['week', 'day'], 'month', 'year');
@@ -12143,8 +12656,14 @@
 	    time: TimeDuration.ZERO
 	  };
 	  if (settings.smallestUnit !== 'month' || settings.roundingIncrement !== 1) {
-	    const isoDateTime = CombineISODateAndTimeRecord(thisDate, MidnightTimeRecord());
-	    const isoDateTimeOther = CombineISODateAndTimeRecord(otherDate, MidnightTimeRecord());
+	    const isoDateTime = {
+	      isoDate: thisDate,
+	      time: MidnightTimeRecord()
+	    };
+	    const isoDateTimeOther = {
+	      isoDate: otherDate,
+	      time: MidnightTimeRecord()
+	    };
 	    const originEpochNs = GetUTCEpochNanoseconds(isoDateTime);
 	    const destEpochNs = GetUTCEpochNanoseconds(isoDateTimeOther);
 	    duration = RoundRelativeDuration(duration, originEpochNs, destEpochNs, isoDateTime, null, calendar, settings.largestUnit, settings.roundingIncrement, settings.smallestUnit, settings.roundingMode);
@@ -12158,7 +12677,7 @@
 	  const calendar = GetSlot(zonedDateTime, CALENDAR);
 	  const otherCalendar = GetSlot(other, CALENDAR);
 	  if (!CalendarEquals(calendar, otherCalendar)) {
-	    throw new RangeError$1("cannot compute difference between dates of ".concat(calendar, " and ").concat(otherCalendar, " calendars"));
+	    throw new RangeError$1(`cannot compute difference between dates of ${calendar} and ${otherCalendar} calendars`);
 	  }
 	  const resolvedOptions = GetOptionsObject(options);
 	  const settings = GetDifferenceSettings(operation, resolvedOptions, 'datetime', [], 'nanosecond', 'hour');
@@ -12166,9 +12685,9 @@
 	  const ns2 = GetSlot(other, EPOCHNANOSECONDS);
 	  const Duration = GetIntrinsic('%Temporal.Duration%');
 	  let result;
-	  if (TemporalUnitCategory(settings.largestUnit) !== 'date') {
+	  if (IsTimeUnit(settings.largestUnit)) {
 	    // The user is only asking for a time difference, so return difference of instants.
-	    const duration = DifferenceInstant(ns1, ns2, settings.roundingIncrement, settings.smallestUnit, settings.roundingMode);
+	    const duration = DifferenceEpochNanoseconds(ns1, ns2, settings.roundingIncrement, settings.smallestUnit, settings.roundingMode);
 	    result = TemporalDurationFromInternal(duration, settings.largestUnit);
 	  } else {
 	    const timeZone = GetSlot(zonedDateTime, TIME_ZONE);
@@ -12182,13 +12701,14 @@
 	  if (operation === 'since') result = CreateNegatedTemporalDuration(result);
 	  return result;
 	}
-	function AddTime(_ref11, timeDuration) {
-	  let hour = _ref11.hour,
-	    minute = _ref11.minute,
-	    second = _ref11.second,
-	    millisecond = _ref11.millisecond,
-	    microsecond = _ref11.microsecond,
-	    nanosecond = _ref11.nanosecond;
+	function AddTime({
+	  hour,
+	  minute,
+	  second,
+	  millisecond,
+	  microsecond,
+	  nanosecond
+	}, timeDuration) {
 	  // timeDuration.sec is a safe integer, but second+timeDuration.sec may not be.
 	  // minute+trunc(timeDuration.sec/60) is safe. nanosecond+timeDuration.subsec
 	  // is also safe.
@@ -12201,8 +12721,7 @@
 	  ValidateEpochNanoseconds(result);
 	  return result;
 	}
-	function AddZonedDateTime(epochNs, timeZone, calendar, duration) {
-	  let overflow = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : 'constrain';
+	function AddZonedDateTime(epochNs, timeZone, calendar, duration, overflow = 'constrain') {
 	  // If only time is to be added, then use Instant math. It's not OK to fall
 	  // through to the date/time code below because compatible disambiguation in
 	  // the PlainDateTime=>Instant conversion will change the offset of any
@@ -12217,7 +12736,10 @@
 	  // time portion to be added in exact time.
 	  const dt = GetISODateTimeFor(timeZone, epochNs);
 	  const addedDate = CalendarDateAdd(calendar, dt.isoDate, duration.date, overflow);
-	  const dtIntermediate = CombineISODateAndTimeRecord(addedDate, dt.time);
+	  const dtIntermediate = {
+	    isoDate: addedDate,
+	    time: dt.time
+	  };
 
 	  // Note that 'compatible' is used below because this disambiguation behavior
 	  // is required by RFC 5545.
@@ -12242,8 +12764,8 @@
 	  let duration = ToTemporalDuration(durationLike);
 	  if (operation === 'subtract') duration = CreateNegatedTemporalDuration(duration);
 	  const largestUnit = DefaultTemporalLargestUnit(duration);
-	  if (TemporalUnitCategory(largestUnit) === 'date') {
-	    throw new RangeError$1("Duration field ".concat(largestUnit, " not supported by Temporal.Instant. Try Temporal.ZonedDateTime instead."));
+	  if (IsDateUnit(largestUnit)) {
+	    throw new RangeError$1(`Duration field ${largestUnit} not supported by Temporal.Instant. Try Temporal.ZonedDateTime instead.`);
 	  }
 	  const internalDuration = ToInternalDurationRecordWith24HourDays(duration);
 	  const ns = AddInstant(GetSlot(instant, EPOCHNANOSECONDS), internalDuration.time);
@@ -12276,20 +12798,23 @@
 	  // Delegate the date part addition to the calendar
 	  RejectDuration(dateDuration.years, dateDuration.months, dateDuration.weeks, dateDuration.days, 0, 0, 0, 0, 0, 0);
 	  const addedDate = CalendarDateAdd(calendar, isoDateTime.isoDate, dateDuration, overflow);
-	  const result = CombineISODateAndTimeRecord(addedDate, timeResult);
-	  return CreateTemporalDateTime(result, calendar);
+	  return CreateTemporalDateTime({
+	    isoDate: addedDate,
+	    time: timeResult
+	  }, calendar);
 	}
 	function AddDurationToTime(operation, temporalTime, durationLike) {
 	  let duration = ToTemporalDuration(durationLike);
 	  if (operation === 'subtract') duration = CreateNegatedTemporalDuration(duration);
 	  const internalDuration = ToInternalDurationRecordWith24HourDays(duration);
-	  const _AddTime = AddTime(GetSlot(temporalTime, TIME), internalDuration.time),
-	    hour = _AddTime.hour,
-	    minute = _AddTime.minute,
-	    second = _AddTime.second,
-	    millisecond = _AddTime.millisecond,
-	    microsecond = _AddTime.microsecond,
-	    nanosecond = _AddTime.nanosecond;
+	  const {
+	    hour,
+	    minute,
+	    second,
+	    millisecond,
+	    microsecond,
+	    nanosecond
+	  } = AddTime(GetSlot(temporalTime, TIME), internalDuration.time);
 	  const time = RegulateTime(hour, minute, second, millisecond, microsecond, nanosecond, 'reject');
 	  return CreateTemporalTime(time);
 	}
@@ -12336,9 +12861,10 @@
 	  return increment * (sign === 'positive' ? rounded : -rounded);
 	}
 	function RoundNumberToIncrementAsIfPositive(quantity, increment, mode) {
-	  const _quantity$divmod = quantity.divmod(increment),
-	    quotient = _quantity$divmod.quotient,
-	    remainder = _quantity$divmod.remainder;
+	  const {
+	    quotient,
+	    remainder
+	  } = quantity.divmod(increment);
 	  const unsignedRoundingMode = GetUnsignedRoundingMode(mode, 'positive');
 	  let r1, r2;
 	  if (quantity.lt(0)) {
@@ -12362,49 +12888,45 @@
 	  AssertISODateTimeWithinLimits(isoDateTime);
 	  const time = RoundTime(isoDateTime.time, increment, unit, roundingMode);
 	  const isoDate = AddDaysToISODate(isoDateTime.isoDate, time.deltaDays);
-	  return CombineISODateAndTimeRecord(isoDate, time);
+	  return {
+	    isoDate,
+	    time
+	  };
 	}
-	function RoundTime(_ref12, increment, unit, roundingMode) {
-	  let hour = _ref12.hour,
-	    minute = _ref12.minute,
-	    second = _ref12.second,
-	    millisecond = _ref12.millisecond,
-	    microsecond = _ref12.microsecond,
-	    nanosecond = _ref12.nanosecond;
-	  let quantity;
+	function RoundTime({
+	  hour,
+	  minute,
+	  second,
+	  millisecond,
+	  microsecond,
+	  nanosecond
+	}, increment, unit, roundingMode) {
+	  let quantity = 0;
 	  switch (unit) {
 	    case 'day':
 	    case 'hour':
-	      quantity = ((((hour * 60 + minute) * 60 + second) * 1000 + millisecond) * 1000 + microsecond) * 1000 + nanosecond;
-	      break;
+	      quantity = hour * NANOSECONDS_PER_HOUR;
+	    // fallthrough
 	    case 'minute':
-	      quantity = (((minute * 60 + second) * 1000 + millisecond) * 1000 + microsecond) * 1000 + nanosecond;
-	      break;
+	      quantity += minute * NANOSECONDS_PER_MINUTE;
+	    // fallthrough
 	    case 'second':
-	      quantity = ((second * 1000 + millisecond) * 1000 + microsecond) * 1000 + nanosecond;
-	      break;
+	      quantity += second * NANOSECONDS_PER_SECOND;
+	    // fallthrough
 	    case 'millisecond':
-	      quantity = (millisecond * 1000 + microsecond) * 1000 + nanosecond;
-	      break;
+	      quantity += millisecond * NANOSECONDS_PER_MILLISECOND;
+	    // fallthrough
 	    case 'microsecond':
-	      quantity = microsecond * 1000 + nanosecond;
-	      break;
+	      quantity += microsecond * NANOSECONDS_PER_MICROSECOND;
+	    // fallthrough
 	    case 'nanosecond':
-	      quantity = nanosecond;
+	      quantity += nanosecond;
 	  }
 	  const nsPerUnit = Call$1(MapPrototypeGet, NS_PER_TIME_UNIT, [unit]);
 	  const result = RoundNumberToIncrement(quantity, nsPerUnit * increment, roundingMode) / nsPerUnit;
 	  switch (unit) {
 	    case 'day':
-	      return {
-	        deltaDays: result,
-	        hour: 0,
-	        minute: 0,
-	        second: 0,
-	        millisecond: 0,
-	        microsecond: 0,
-	        nanosecond: 0
-	      };
+	      return CreateTimeRecordInfallible(0, 0, 0, 0, 0, 0, result);
 	    case 'hour':
 	      return BalanceTime(result, 0, 0, 0, 0, 0);
 	    case 'minute':
@@ -12453,9 +12975,10 @@
 
 	// rounding modes supported: floor, ceil
 	function epochNsToMs(epochNanoseconds, mode) {
-	  const _bigInt$divmod2 = bigInt(epochNanoseconds).divmod(1e6),
-	    quotient = _bigInt$divmod2.quotient,
-	    remainder = _bigInt$divmod2.remainder;
+	  const {
+	    quotient,
+	    remainder
+	  } = bigInt(epochNanoseconds).divmod(1e6);
 	  let epochMilliseconds = +quotient;
 	  if (mode === 'floor' && +remainder < 0) epochMilliseconds -= 1;
 	  if (mode === 'ceil' && +remainder > 0) epochMilliseconds += 1;
@@ -12474,7 +12997,7 @@
 	    case 'object':
 	    case 'number':
 	    case 'symbol':
-	      throw new TypeError$1("cannot convert ".concat(typeof arg, " to bigint"));
+	      throw new TypeError$1(`cannot convert ${typeof arg} to bigint`);
 	    case 'string':
 	      if (!Call$1(StringPrototypeMatch, prim, [/^\s*(?:[+-]?\d+\s*)?$/])) {
 	        throw new SyntaxError$1('invalid BigInt syntax');
@@ -12520,19 +13043,7 @@
 	function GetOptionsObject(options) {
 	  if (options === undefined) return ObjectCreate(null);
 	  if (Type$1(options) === 'Object') return options;
-	  throw new TypeError$1("Options parameter must be an object, not ".concat(options === null ? 'null' : "a ".concat(typeof options)));
-	}
-	function GetOption(options, property, allowedValues, fallback) {
-	  let value = options[property];
-	  if (value !== undefined) {
-	    value = ToString$1(value);
-	    if (!Call$1(ArrayPrototypeIncludes, allowedValues, [value])) {
-	      throw new RangeError$1("".concat(property, " must be one of ").concat(Call$1(ArrayPrototypeJoin, allowedValues, [', ']), ", not ").concat(value));
-	    }
-	    return value;
-	  }
-	  if (fallback === REQUIRED) throw new RangeError$1("".concat(property, " option is required"));
-	  return fallback;
+	  throw new TypeError$1(`Options parameter must be an object, not ${options === null ? 'null' : `a ${typeof options}`}`);
 	}
 
 	// This is a temporary implementation. Ideally we'd rely on Intl.DateTimeFormat
@@ -12542,7 +13053,7 @@
 	function CanonicalizeCalendar(id) {
 	  id = ASCIILowercase(id);
 	  if (!Call$1(ArrayPrototypeIncludes, BUILTIN_CALENDAR_IDS, [ASCIILowercase(id)])) {
-	    throw new RangeError$1("invalid calendar identifier ".concat(id));
+	    throw new RangeError$1(`invalid calendar identifier ${id}`);
 	  }
 	  switch (id) {
 	    case 'ethiopic-amete-alem':
@@ -12580,14 +13091,12 @@
 	// This function isn't in the spec, but we put it in the polyfill to avoid
 	// repeating the same (long) error message in many files.
 	function ValueOfThrows(constructorName) {
-	  const compareCode = constructorName === 'PlainMonthDay' ? 'Temporal.PlainDate.compare(obj1.toPlainDate(year), obj2.toPlainDate(year))' : "Temporal.".concat(constructorName, ".compare(obj1, obj2)");
-	  throw new TypeError$1('Do not use built-in arithmetic operators with Temporal objects. ' + "When comparing, use ".concat(compareCode, ", not obj1 > obj2. ") + "When coercing to strings, use `${obj}` or String(obj), not '' + obj. " + 'When coercing to numbers, use properties or methods of the object, not `+obj`. ' + 'When concatenating with strings, use `${str}${obj}` or str.concat(obj), not str + obj. ' + 'In React, coerce to a string before rendering a Temporal object.');
+	  const compareCode = constructorName === 'PlainMonthDay' ? 'Temporal.PlainDate.compare(obj1.toPlainDate(year), obj2.toPlainDate(year))' : `Temporal.${constructorName}.compare(obj1, obj2)`;
+	  throw new TypeError$1('Do not use built-in arithmetic operators with Temporal objects. ' + `When comparing, use ${compareCode}, not obj1 > obj2. ` + "When coercing to strings, use `${obj}` or String(obj), not '' + obj. " + 'When coercing to numbers, use properties or methods of the object, not `+obj`. ' + 'When concatenating with strings, use `${str}${obj}` or str.concat(obj), not str + obj. ' + 'In React, coerce to a string before rendering a Temporal object.');
 	}
-	const OFFSET = new RegExp$1("^".concat(offset.source, "$"));
-	const OFFSET_WITH_PARTS = new RegExp$1("^".concat(offsetWithParts.source, "$"));
-	function bisect(getState, left, right) {
-	  let lstate = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : getState(left);
-	  let rstate = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : getState(right);
+	const OFFSET = new RegExp$1(`^${offset.source}$`);
+	const OFFSET_WITH_PARTS = new RegExp$1(`^${offsetWithParts.source}$`);
+	function bisect(getState, left, right, lstate = getState(left), rstate = getState(right)) {
 	  while (right - left > 1) {
 	    let middle = MathTrunc((left + right) / 2);
 	    const mstate = getState(middle);
@@ -12598,13 +13107,12 @@
 	      right = middle;
 	      rstate = mstate;
 	    } else {
-	      /* c8 ignore next */assertNotReached("invalid state in bisection ".concat(lstate, " - ").concat(mstate, " - ").concat(rstate));
+	      /* c8 ignore next */assertNotReached(`invalid state in bisection ${lstate} - ${mstate} - ${rstate}`);
 	    }
 	  }
 	  return right;
 	}
 
-	const midnightTimeRecord = MidnightTimeRecord();
 	function arrayFromSet(src) {
 	  const valuesIterator = Call$1(SetPrototypeValues, src, []);
 	  return ArrayFrom({
@@ -12627,14 +13135,15 @@
 	  };
 	  const calendar = impl[id];
 	  let yow = isoDate.year;
-	  const _calendar$isoToDate = calendar.isoToDate(isoDate, {
-	      dayOfWeek: true,
-	      dayOfYear: true,
-	      daysInYear: true
-	    }),
-	    dayOfWeek = _calendar$isoToDate.dayOfWeek,
-	    dayOfYear = _calendar$isoToDate.dayOfYear,
-	    daysInYear = _calendar$isoToDate.daysInYear;
+	  const {
+	    dayOfWeek,
+	    dayOfYear,
+	    daysInYear
+	  } = calendar.isoToDate(isoDate, {
+	    dayOfWeek: true,
+	    dayOfYear: true,
+	    daysInYear: true
+	  });
 	  const fdow = 1;
 	  const mdow = 4;
 
@@ -12694,7 +13203,7 @@
 	  }
 	  return false;
 	}
-	function ISODateSurpasses(sign, baseDate, isoDate2, years, months) {
+	function ISODateSurpasses(sign, baseDate, years, months, isoDate2) {
 	  const y0 = baseDate.year + years;
 	  if (CompareSurpasses(sign, y0, baseDate.month, baseDate.day, isoDate2)) return true;
 	  if (months === 0) return false;
@@ -12719,16 +13228,12 @@
 	    return RegulateISODate(fields.year, fields.month, fields.day, overflow);
 	  },
 	  monthDayToISOReferenceDate(fields, overflow) {
-	    var _fields$year;
 	    const referenceISOYear = 1972;
-	    const _ES$RegulateISODate = RegulateISODate((_fields$year = fields.year) !== null && _fields$year !== void 0 ? _fields$year : referenceISOYear, fields.month, fields.day, overflow),
-	      month = _ES$RegulateISODate.month,
-	      day = _ES$RegulateISODate.day;
-	    return {
+	    const {
 	      month,
-	      day,
-	      year: referenceISOYear
-	    };
+	      day
+	    } = RegulateISODate(fields.year ?? referenceISOYear, fields.month, fields.day, overflow);
+	    return CreateISODateRecordInfallible(referenceISOYear, month, day);
 	  },
 	  extraFields() {
 	    return [];
@@ -12746,23 +13251,22 @@
 	    }
 	    return arrayFromSet(result);
 	  },
-	  dateAdd(_ref, _ref2, overflow) {
-	    let year = _ref.year,
-	      month = _ref.month,
-	      day = _ref.day;
-	    let _ref2$years = _ref2.years,
-	      years = _ref2$years === void 0 ? 0 : _ref2$years,
-	      _ref2$months = _ref2.months,
-	      months = _ref2$months === void 0 ? 0 : _ref2$months,
-	      _ref2$weeks = _ref2.weeks,
-	      weeks = _ref2$weeks === void 0 ? 0 : _ref2$weeks,
-	      _ref2$days = _ref2.days,
-	      days = _ref2$days === void 0 ? 0 : _ref2$days;
+	  dateAdd({
+	    year,
+	    month,
+	    day
+	  }, {
+	    years = 0,
+	    months = 0,
+	    weeks = 0,
+	    days = 0
+	  }, overflow) {
 	    year += years;
 	    month += months;
-	    var _ES$BalanceISOYearMon = BalanceISOYearMonth(year, month);
-	    year = _ES$BalanceISOYearMon.year;
-	    month = _ES$BalanceISOYearMon.month;
+	    ({
+	      year,
+	      month
+	    } = BalanceISOYearMonth(year, month));
 	    const intermediate = RegulateISODate(year, month, day, overflow);
 	    days += 7 * weeks;
 	    return AddDaysToISODate(intermediate, days);
@@ -12779,13 +13283,13 @@
 	      let candidateYears = two.year - one.year;
 	      if (candidateYears !== 0) candidateYears -= sign;
 	      // loops at most twice
-	      while (!ISODateSurpasses(sign, one, two, candidateYears, 0)) {
+	      while (!ISODateSurpasses(sign, one, candidateYears, 0, two)) {
 	        years = candidateYears;
 	        candidateYears += sign;
 	      }
 	      let candidateMonths = sign;
 	      // loops at most 12 times
-	      while (!ISODateSurpasses(sign, one, two, years, candidateMonths)) {
+	      while (!ISODateSurpasses(sign, one, years, candidateMonths, two)) {
 	        months = candidateMonths;
 	        candidateMonths += sign;
 	      }
@@ -12797,7 +13301,7 @@
 	    const intermediate = BalanceISOYearMonth(one.year + years, one.month + months);
 	    const constrained = ConstrainISODate(intermediate.year, intermediate.month, one.day);
 	    let weeks = 0;
-	    let days = ISODateToEpochDays(two.year, two.month - 1, two.day) - ISODateToEpochDays(constrained.year, constrained.month - 1, constrained.day);
+	    let days = ISODateToEpochDays(two.year, two.month, two.day) - ISODateToEpochDays(constrained.year, constrained.month, constrained.day);
 	    if (largestUnit === 'week') {
 	      weeks = MathTrunc(days / 7);
 	      days %= 7;
@@ -12809,10 +13313,11 @@
 	      days
 	    };
 	  },
-	  isoToDate(_ref3, requestedFields) {
-	    let year = _ref3.year,
-	      month = _ref3.month,
-	      day = _ref3.day;
+	  isoToDate({
+	    year,
+	    month,
+	    day
+	  }, requestedFields) {
 	    // requestedFields parameter is not part of the spec text. It's an
 	    // illustration of one way implementations may choose to optimize this
 	    // operation.
@@ -12930,9 +13435,10 @@
 	  roc: 273849
 	};
 	function IsValidMonthCodeForCalendar(calendar, monthCode) {
-	  const _ParseMonthCode = ParseMonthCode(monthCode),
-	    monthNumber = _ParseMonthCode.monthNumber,
-	    isLeapMonth = _ParseMonthCode.isLeapMonth;
+	  const {
+	    monthNumber,
+	    isLeapMonth
+	  } = ParseMonthCode(monthCode);
 	  if (!isLeapMonth && monthNumber >= 1 && monthNumber <= 12) return true;
 	  if (!ObjectHasOwn(monthCodeInfo, calendar)) return false;
 	  return Call$1(ArrayPrototypeIncludes, monthCodeInfo[calendar].additionalMonths, [monthCode]);
@@ -12943,10 +13449,11 @@
 	 * If both are present, make sure they match.
 	 * This logic doesn't work for lunisolar calendars!
 	 * */
-	function resolveNonLunisolarMonth(calendarDate, calendar) {
-	  let overflow = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : undefined;
-	  let month = calendarDate.month,
-	    monthCode = calendarDate.monthCode;
+	function resolveNonLunisolarMonth(calendarDate, calendar, overflow = undefined) {
+	  let {
+	    month,
+	    monthCode
+	  } = calendarDate;
 	  if (monthCode === undefined) {
 	    if (month === undefined) throw new TypeError$1('Either month or monthCode are required');
 	    // The ISO calendar uses the default (undefined) value because it does
@@ -12958,19 +13465,21 @@
 	    monthCode = CreateMonthCode(month, false);
 	  } else {
 	    if (!IsValidMonthCodeForCalendar(calendar, monthCode)) {
-	      throw new RangeError$1("Invalid monthCode: ".concat(monthCode, " does not exist in calendar ").concat(calendar));
+	      throw new RangeError$1(`Invalid monthCode: ${monthCode} does not exist in calendar ${calendar}`);
 	    }
-	    const _ParseMonthCode2 = ParseMonthCode(monthCode),
-	      monthNumber = _ParseMonthCode2.monthNumber;
+	    const {
+	      monthNumber
+	    } = ParseMonthCode(monthCode);
 	    if (month !== undefined && month !== monthNumber) {
-	      throw new RangeError$1("monthCode ".concat(monthCode, " and month ").concat(month, " must match if both are present"));
+	      throw new RangeError$1(`monthCode ${monthCode} and month ${month} must match if both are present`);
 	    }
 	    month = monthNumber;
 	  }
-	  return _objectSpread2(_objectSpread2({}, calendarDate), {}, {
+	  return {
+	    ...calendarDate,
 	    month,
 	    monthCode
-	  });
+	  };
 	}
 	function weekNumber(firstDayOfWeek, minimalDaysInFirstWeek, desiredDay, dayOfWeek) {
 	  var periodStartDayOfWeek = (dayOfWeek - firstDayOfWeek - desiredDay + 1) % 7;
@@ -13083,8 +13592,7 @@
 	 * object is GC-ed.
 	 */
 	class OneObjectCache {
-	  constructor(id) {
-	    let cacheToClone = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  constructor(id, cacheToClone = undefined) {
 	    this.id = id;
 	    this.map = new Map$1();
 	    this.calls = 0;
@@ -13149,17 +13657,19 @@
 	    const unsignedYear = year + 280804;
 	    return unsignedYear << 11 | month << 7 | day << 2 | flags;
 	  }
-	  static generateCalendarToISOKey(_ref4, overflow) {
-	    let year = _ref4.year,
-	      month = _ref4.month,
-	      day = _ref4.day;
+	  static generateCalendarToISOKey({
+	    year,
+	    month,
+	    day
+	  }, overflow) {
 	    const flags = overflow === 'constrain' ? 0b10 : 0b11;
 	    return this.privKey(year, month, day, flags);
 	  }
-	  static generateISOToCalendarKey(_ref5) {
-	    let year = _ref5.year,
-	      month = _ref5.month,
-	      day = _ref5.day;
+	  static generateISOToCalendarKey({
+	    year,
+	    month,
+	    day
+	  }) {
 	    return this.privKey(year, month, day, 1);
 	  }
 	  static generateMonthListKey(year) {
@@ -13187,7 +13697,7 @@
 	  const yearString = ISOYearString(isoYear);
 	  const monthString = ISODateTimePartString(isoMonth);
 	  const dayString = ISODateTimePartString(isoDay);
-	  return "".concat(yearString, "-").concat(monthString, "-").concat(dayString, "T00:00Z");
+	  return `${yearString}-${monthString}-${dayString}T00:00Z`;
 	}
 	function simpleDateDiff(one, two) {
 	  return {
@@ -13211,9 +13721,11 @@
 	  return iso;
 	}
 	function compareISODateToLegacyDateRange(isoDate) {
-	  const year = isoDate.year,
-	    month = isoDate.month,
-	    day = isoDate.day;
+	  const {
+	    year,
+	    month,
+	    day
+	  } = isoDate;
 	  if (year < -271821 || year === -271821 && (month < 4 || month === 4 && day < 19)) return -1;
 	  if (year > 275760 || year === 275760 && (month > 9 || month === 9 && day > 13)) return 1;
 	  return 0;
@@ -13224,13 +13736,15 @@
 	      return nonIsoHelperBase.isoToCalendarDate.call(this, isoDate, cache);
 	    }
 	    const offset = MathRound((isoDate.year - 2000) / cycleYears) * cycleYears;
-	    const safeIsoDate = _objectSpread2(_objectSpread2({}, isoDate), {}, {
+	    const safeIsoDate = {
+	      ...isoDate,
 	      year: isoDate.year - offset
-	    });
+	    };
 	    const result = nonIsoHelperBase.isoToCalendarDate.call(this, safeIsoDate, cache);
-	    const adjusted = _objectSpread2(_objectSpread2({}, result), {}, {
+	    const adjusted = {
+	      ...result,
 	      year: result.year + offset
-	    });
+	    };
 	    if (adjusted.eraYear !== undefined) adjusted.eraYear += offset;
 	    const key = OneObjectCache.generateISOToCalendarKey(isoDate);
 	    cache.set(key, adjusted);
@@ -13255,9 +13769,10 @@
 	    assert(compareISODateToLegacyDateRange(safeIsoDate) === 0, 'numCycles calculation should be correct');
 	    const yearShift = numCycles * cycleYears * direction;
 	    const result = nonIsoHelperBase.isoToCalendarDate.call(this, safeIsoDate, cache);
-	    const adjusted = _objectSpread2(_objectSpread2({}, result), {}, {
+	    const adjusted = {
+	      ...result,
 	      year: result.year + yearShift
-	    });
+	    };
 	    if (adjusted.eraYear !== undefined) adjusted.eraYear += yearShift;
 	    const key = OneObjectCache.generateISOToCalendarKey(isoDate);
 	    cache.set(key, adjusted);
@@ -13281,7 +13796,7 @@
 	    // into each calendar's implementation before any cache is created, so
 	    // each calendar gets its own separate cached formatter.
 	    if (typeof this.formatter === 'undefined') {
-	      this.formatter = new IntlDateTimeFormat("en-US-u-ca-".concat(this.id), {
+	      this.formatter = new IntlDateTimeFormat(`en-US-u-ca-${this.id}`, {
 	        day: 'numeric',
 	        month: 'numeric',
 	        year: 'numeric',
@@ -13302,22 +13817,25 @@
 	    // because we create a new Intl.DateTimeFormat.
 	    if (isoString === '-271821-04-19T00:00Z') {
 	      const options = dateTimeFormat.resolvedOptions();
-	      dateTimeFormat = new IntlDateTimeFormat(options.locale, _objectSpread2(_objectSpread2({}, options), {}, {
+	      dateTimeFormat = new IntlDateTimeFormat(options.locale, {
+	        ...options,
 	        timeZone: 'Etc/GMT+1'
-	      }));
+	      });
 	      legacyDate = new Date$1('-271821-04-20T00:00Z');
 	    }
 	    try {
 	      return Call$1(IntlDateTimeFormatPrototypeFormatToParts, dateTimeFormat, [legacyDate]);
 	    } catch (e) {
-	      if (e instanceof RangeError$1) throw new RangeError$1("Invalid ISO date: ".concat(isoString));
+	      if (e instanceof RangeError$1) throw new RangeError$1(`Invalid ISO date: ${isoString}`);
 	      throw e;
 	    }
 	  },
 	  isoToCalendarDate(isoDate, cache) {
-	    const isoYear = isoDate.year,
-	      isoMonth = isoDate.month,
-	      isoDay = isoDate.day;
+	    const {
+	      year: isoYear,
+	      month: isoMonth,
+	      day: isoDay
+	    } = isoDate;
 	    const key = OneObjectCache.generateISOToCalendarKey(isoDate);
 	    const cached = cache.get(key);
 	    if (cached) return cached;
@@ -13326,9 +13844,10 @@
 	    const hasEra = CalendarSupportsEra(this.id);
 	    const result = {};
 	    for (let i = 0; i < parts.length; i++) {
-	      let _parts$i = parts[i],
-	        type = _parts$i.type,
-	        value = _parts$i.value;
+	      let {
+	        type,
+	        value
+	      } = parts[i];
 	      if (type === 'year' || type === 'relatedYear') {
 	        if (hasEra) {
 	          result.eraYear = +value;
@@ -13341,7 +13860,7 @@
 	        // and Dangi months
 	        const matches = Call$1(RegExpPrototypeExec, /^(?:Mo)?([0-9]*)(.*?)$/, [value]);
 	        if (!matches || matches.length != 3 || !matches[1] && !matches[2]) {
-	          throw new RangeError$1("Unexpected month: ".concat(value));
+	          throw new RangeError$1(`Unexpected month: ${value}`);
 	        }
 	        // If the month has no numeric part (should only see this for the Hebrew
 	        // calendar with newer FF / Chromium versions; see
@@ -13351,10 +13870,10 @@
 	        // `monthExtra`.
 	        result.month = matches[1] ? +matches[1] : 1;
 	        if (result.month < 1) {
-	          throw new RangeError$1("Invalid month ".concat(value, " from ").concat(isoString, "[u-ca-").concat(this.id, "]") + ' (probably due to https://bugs.chromium.org/p/v8/issues/detail?id=10527)');
+	          throw new RangeError$1(`Invalid month ${value} from ${isoString}[u-ca-${this.id}]` + ' (probably due to https://bugs.chromium.org/p/v8/issues/detail?id=10527)');
 	        }
 	        if (result.month > 13) {
-	          throw new RangeError$1("Invalid month ".concat(value, " from ").concat(isoString, "[u-ca-").concat(this.id, "]") + ' (probably due to https://bugs.chromium.org/p/v8/issues/detail?id=10529)');
+	          throw new RangeError$1(`Invalid month ${value} from ${isoString}[u-ca-${this.id}]` + ' (probably due to https://bugs.chromium.org/p/v8/issues/detail?id=10529)');
 	        }
 
 	        // The ICU formats for the Hebrew calendar no longer support a numeric
@@ -13374,7 +13893,7 @@
 	        // ignore extra content in parentheses like JPN era date ranges.
 	        value = Call$1(StringPrototypeSplit, value, [' ('])[0];
 	        value = Call$1(StringPrototypeNormalize, value, ['NFD']);
-	        value = Call$1(StringPrototypeReplace, value, [/(?:[\0-\x1F!-,\.\/:-@\[-`\{-\xA9\xAB-\xB4\xB6-\xB9\xBB-\xBF\xD7\xF7\u02C2-\u02C5\u02D2-\u02DF\u02E5-\u02EB\u02ED\u02EF-\u036F\u0375\u0378\u0379\u037E\u0380-\u0385\u0387\u038B\u038D\u03A2\u03F6\u0482-\u0489\u0530\u0557\u0558\u055A-\u055F\u0589-\u05CF\u05EB-\u05EE\u05F3-\u061F\u064B-\u066D\u0670\u06D4\u06D6-\u06E4\u06E7-\u06ED\u06F0-\u06F9\u06FD\u06FE\u0700-\u070F\u0711\u0730-\u074C\u07A6-\u07B0\u07B2-\u07C9\u07EB-\u07F3\u07F6-\u07F9\u07FB-\u07FF\u0816-\u0819\u081B-\u0823\u0825-\u0827\u0829-\u083F\u0859-\u085F\u086B-\u086F\u0888\u0890-\u089F\u08CA-\u0903\u093A-\u093C\u093E-\u094F\u0951-\u0957\u0962-\u0970\u0981-\u0984\u098D\u098E\u0991\u0992\u09A9\u09B1\u09B3-\u09B5\u09BA-\u09BC\u09BE-\u09CD\u09CF-\u09DB\u09DE\u09E2-\u09EF\u09F2-\u09FB\u09FD-\u0A04\u0A0B-\u0A0E\u0A11\u0A12\u0A29\u0A31\u0A34\u0A37\u0A3A-\u0A58\u0A5D\u0A5F-\u0A71\u0A75-\u0A84\u0A8E\u0A92\u0AA9\u0AB1\u0AB4\u0ABA-\u0ABC\u0ABE-\u0ACF\u0AD1-\u0ADF\u0AE2-\u0AF8\u0AFA-\u0B04\u0B0D\u0B0E\u0B11\u0B12\u0B29\u0B31\u0B34\u0B3A-\u0B3C\u0B3E-\u0B5B\u0B5E\u0B62-\u0B70\u0B72-\u0B82\u0B84\u0B8B-\u0B8D\u0B91\u0B96-\u0B98\u0B9B\u0B9D\u0BA0-\u0BA2\u0BA5-\u0BA7\u0BAB-\u0BAD\u0BBA-\u0BCF\u0BD1-\u0C04\u0C0D\u0C11\u0C29\u0C3A-\u0C3C\u0C3E-\u0C57\u0C5B\u0C5E\u0C5F\u0C62-\u0C7F\u0C81-\u0C84\u0C8D\u0C91\u0CA9\u0CB4\u0CBA-\u0CBC\u0CBE-\u0CDB\u0CDF\u0CE2-\u0CF0\u0CF3-\u0D03\u0D0D\u0D11\u0D3B\u0D3C\u0D3E-\u0D4D\u0D4F-\u0D53\u0D57-\u0D5E\u0D62-\u0D79\u0D80-\u0D84\u0D97-\u0D99\u0DB2\u0DBC\u0DBE\u0DBF\u0DC7-\u0E00\u0E31\u0E34-\u0E3F\u0E47-\u0E80\u0E83\u0E85\u0E8B\u0EA4\u0EA6\u0EB1\u0EB4-\u0EBC\u0EBE\u0EBF\u0EC5\u0EC7-\u0EDB\u0EE0-\u0EFF\u0F01-\u0F3F\u0F48\u0F6D-\u0F87\u0F8D-\u0FFF\u102B-\u103E\u1040-\u104F\u1056-\u1059\u105E-\u1060\u1062-\u1064\u1067-\u106D\u1071-\u1074\u1082-\u108D\u108F-\u109F\u10C6\u10C8-\u10CC\u10CE\u10CF\u10FB\u1249\u124E\u124F\u1257\u1259\u125E\u125F\u1289\u128E\u128F\u12B1\u12B6\u12B7\u12BF\u12C1\u12C6\u12C7\u12D7\u1311\u1316\u1317\u135B-\u137F\u1390-\u139F\u13F6\u13F7\u13FE-\u1400\u166D\u166E\u1680\u169B-\u169F\u16EB-\u16F0\u16F9-\u16FF\u1712-\u171E\u1732-\u173F\u1752-\u175F\u176D\u1771-\u177F\u17B4-\u17D6\u17D8-\u17DB\u17DD-\u181F\u1879-\u187F\u1885\u1886\u18A9\u18AB-\u18AF\u18F6-\u18FF\u191F-\u194F\u196E\u196F\u1975-\u197F\u19AC-\u19AF\u19CA-\u19FF\u1A17-\u1A1F\u1A55-\u1AA6\u1AA8-\u1B04\u1B34-\u1B44\u1B4D-\u1B82\u1BA1-\u1BAD\u1BB0-\u1BB9\u1BE6-\u1BFF\u1C24-\u1C4C\u1C50-\u1C59\u1C7E\u1C7F\u1C8B-\u1C8F\u1CBB\u1CBC\u1CC0-\u1CE8\u1CED\u1CF4\u1CF7-\u1CF9\u1CFB-\u1CFF\u1DC0-\u1DFF\u1F16\u1F17\u1F1E\u1F1F\u1F46\u1F47\u1F4E\u1F4F\u1F58\u1F5A\u1F5C\u1F5E\u1F7E\u1F7F\u1FB5\u1FBD\u1FBF-\u1FC1\u1FC5\u1FCD-\u1FCF\u1FD4\u1FD5\u1FDC-\u1FDF\u1FED-\u1FF1\u1FF5\u1FFD-\u2070\u2072-\u207E\u2080-\u208F\u209D-\u2101\u2103-\u2106\u2108\u2109\u2114\u2116-\u2118\u211E-\u2123\u2125\u2127\u2129\u212E\u213A\u213B\u2140-\u2144\u214A-\u214D\u214F-\u2182\u2185-\u2BFF\u2CE5-\u2CEA\u2CEF-\u2CF1\u2CF4-\u2CFF\u2D26\u2D28-\u2D2C\u2D2E\u2D2F\u2D68-\u2D6E\u2D70-\u2D7F\u2D97-\u2D9F\u2DA7\u2DAF\u2DB7\u2DBF\u2DC7\u2DCF\u2DD7\u2DDF-\u2E2E\u2E30-\u3004\u3007-\u3030\u3036-\u303A\u303D-\u3040\u3097-\u309C\u30A0\u30FB\u3100-\u3104\u3130\u318F-\u319F\u31C0-\u31EF\u3200-\u33FF\u4DC0-\u4DFF\uA48D-\uA4CF\uA4FE\uA4FF\uA60D-\uA60F\uA620-\uA629\uA62C-\uA63F\uA66F-\uA67E\uA69E\uA69F\uA6E6-\uA716\uA720\uA721\uA789\uA78A\uA7DD-\uA7F0\uA802\uA806\uA80B\uA823-\uA83F\uA874-\uA881\uA8B4-\uA8F1\uA8F8-\uA8FA\uA8FC\uA8FF-\uA909\uA926-\uA92F\uA947-\uA95F\uA97D-\uA983\uA9B3-\uA9CE\uA9D0-\uA9DF\uA9E5\uA9F0-\uA9F9\uA9FF\uAA29-\uAA3F\uAA43\uAA4C-\uAA5F\uAA77-\uAA79\uAA7B-\uAA7D\uAAB0\uAAB2-\uAAB4\uAAB7\uAAB8\uAABE\uAABF\uAAC1\uAAC3-\uAADA\uAADE\uAADF\uAAEB-\uAAF1\uAAF5-\uAB00\uAB07\uAB08\uAB0F\uAB10\uAB17-\uAB1F\uAB27\uAB2F\uAB5B\uAB6A-\uAB6F\uABE3-\uABFF\uD7A4-\uD7AF\uD7C7-\uD7CA\uD7FC-\uD7FF\uE000-\uF8FF\uFA6E\uFA6F\uFADA-\uFAFF\uFB07-\uFB12\uFB18-\uFB1C\uFB1E\uFB29\uFB37\uFB3D\uFB3F\uFB42\uFB45\uFBB2-\uFBD2\uFD3E-\uFD4F\uFD90\uFD91\uFDC8-\uFDEF\uFDFC-\uFE6F\uFE75\uFEFD-\uFF20\uFF3B-\uFF40\uFF5B-\uFF65\uFFBF-\uFFC1\uFFC8\uFFC9\uFFD0\uFFD1\uFFD8\uFFD9\uFFDD-\uFFFF]|\uD800[\uDC0C\uDC27\uDC3B\uDC3E\uDC4E\uDC4F\uDC5E-\uDC7F\uDCFB-\uDE7F\uDE9D-\uDE9F\uDED1-\uDEFF\uDF20-\uDF2C\uDF41\uDF4A-\uDF4F\uDF76-\uDF7F\uDF9E\uDF9F\uDFC4-\uDFC7\uDFD0-\uDFFF]|\uD801[\uDC9E-\uDCAF\uDCD4-\uDCD7\uDCFC-\uDCFF\uDD28-\uDD2F\uDD64-\uDD6F\uDD7B\uDD8B\uDD93\uDD96\uDDA2\uDDB2\uDDBA\uDDBD-\uDDBF\uDDF4-\uDDFF\uDF37-\uDF3F\uDF56-\uDF5F\uDF68-\uDF7F\uDF86\uDFB1\uDFBB-\uDFFF]|\uD802[\uDC06\uDC07\uDC09\uDC36\uDC39-\uDC3B\uDC3D\uDC3E\uDC56-\uDC5F\uDC77-\uDC7F\uDC9F-\uDCDF\uDCF3\uDCF6-\uDCFF\uDD16-\uDD1F\uDD3A-\uDD3F\uDD5A-\uDD7F\uDDB8-\uDDBD\uDDC0-\uDDFF\uDE01-\uDE0F\uDE14\uDE18\uDE36-\uDE5F\uDE7D-\uDE7F\uDE9D-\uDEBF\uDEC8\uDEE5-\uDEFF\uDF36-\uDF3F\uDF56-\uDF5F\uDF73-\uDF7F\uDF92-\uDFFF]|\uD803[\uDC49-\uDC7F\uDCB3-\uDCBF\uDCF3-\uDCFF\uDD24-\uDD49\uDD66-\uDD6E\uDD86-\uDE7F\uDEAA-\uDEAF\uDEB2-\uDEC1\uDEC8-\uDEFF\uDF1D-\uDF26\uDF28-\uDF2F\uDF46-\uDF6F\uDF82-\uDFAF\uDFC5-\uDFDF\uDFF7-\uDFFF]|\uD804[\uDC00-\uDC02\uDC38-\uDC70\uDC73\uDC74\uDC76-\uDC82\uDCB0-\uDCCF\uDCE9-\uDD02\uDD27-\uDD43\uDD45\uDD46\uDD48-\uDD4F\uDD73-\uDD75\uDD77-\uDD82\uDDB3-\uDDC0\uDDC5-\uDDD9\uDDDB\uDDDD-\uDDFF\uDE12\uDE2C-\uDE3E\uDE41-\uDE7F\uDE87\uDE89\uDE8E\uDE9E\uDEA9-\uDEAF\uDEDF-\uDF04\uDF0D\uDF0E\uDF11\uDF12\uDF29\uDF31\uDF34\uDF3A-\uDF3C\uDF3E-\uDF4F\uDF51-\uDF5C\uDF62-\uDF7F\uDF8A\uDF8C\uDF8D\uDF8F\uDFB6\uDFB8-\uDFD0\uDFD2\uDFD4-\uDFFF]|\uD805[\uDC35-\uDC46\uDC4B-\uDC5E\uDC62-\uDC7F\uDCB0-\uDCC3\uDCC6\uDCC8-\uDD7F\uDDAF-\uDDD7\uDDDC-\uDDFF\uDE30-\uDE43\uDE45-\uDE7F\uDEAB-\uDEB7\uDEB9-\uDEFF\uDF1B-\uDF3F\uDF47-\uDFFF]|\uD806[\uDC2C-\uDC9F\uDCE0-\uDCFE\uDD07\uDD08\uDD0A\uDD0B\uDD14\uDD17\uDD30-\uDD3E\uDD40\uDD42-\uDD9F\uDDA8\uDDA9\uDDD1-\uDDE0\uDDE2\uDDE4-\uDDFF\uDE01-\uDE0A\uDE33-\uDE39\uDE3B-\uDE4F\uDE51-\uDE5B\uDE8A-\uDE9C\uDE9E-\uDEAF\uDEF9-\uDFBF\uDFE1-\uDFFF]|\uD807[\uDC09\uDC2F-\uDC3F\uDC41-\uDC71\uDC90-\uDCFF\uDD07\uDD0A\uDD31-\uDD45\uDD47-\uDD5F\uDD66\uDD69\uDD8A-\uDD97\uDD99-\uDDAF\uDDDC-\uDEDF\uDEF3-\uDF01\uDF03\uDF11\uDF34-\uDFAF\uDFB1-\uDFFF]|\uD808[\uDF9A-\uDFFF]|\uD809[\uDC00-\uDC7F\uDD44-\uDFFF]|[\uD80A\uD812-\uD817\uD819\uD824-\uD82A\uD82D\uD82E\uD830-\uD834\uD836\uD83C-\uD83F\uD87C\uD87D\uD87F\uD88E-\uDBFF][\uDC00-\uDFFF]|\uD80B[\uDC00-\uDF8F\uDFF1-\uDFFF]|\uD80D[\uDC30-\uDC40\uDC47-\uDC5F]|\uD810[\uDFFB-\uDFFF]|\uD811[\uDE47-\uDFFF]|\uD818[\uDC00-\uDCFF\uDD1E-\uDFFF]|\uD81A[\uDE39-\uDE3F\uDE5F-\uDE6F\uDEBF-\uDECF\uDEEE-\uDEFF\uDF30-\uDF3F\uDF44-\uDF62\uDF78-\uDF7C\uDF90-\uDFFF]|\uD81B[\uDC00-\uDD3F\uDD6D-\uDE3F\uDE80-\uDE9F\uDEB9\uDEBA\uDED4-\uDEFF\uDF4B-\uDF4F\uDF51-\uDF92\uDFA0-\uDFDF\uDFE2\uDFE4-\uDFF1\uDFF4-\uDFFF]|\uD823[\uDCD6-\uDCFE\uDD1F-\uDD7F\uDDF3-\uDFFF]|\uD82B[\uDC00-\uDFEF\uDFF4\uDFFC\uDFFF]|\uD82C[\uDD23-\uDD31\uDD33-\uDD4F\uDD53\uDD54\uDD56-\uDD63\uDD68-\uDD6F\uDEFC-\uDFFF]|\uD82F[\uDC6B-\uDC6F\uDC7D-\uDC7F\uDC89-\uDC8F\uDC9A-\uDFFF]|\uD835[\uDC55\uDC9D\uDCA0\uDCA1\uDCA3\uDCA4\uDCA7\uDCA8\uDCAD\uDCBA\uDCBC\uDCC4\uDD06\uDD0B\uDD0C\uDD15\uDD1D\uDD3A\uDD3F\uDD45\uDD47-\uDD49\uDD51\uDEA6\uDEA7\uDEC1\uDEDB\uDEFB\uDF15\uDF35\uDF4F\uDF6F\uDF89\uDFA9\uDFC3\uDFCC-\uDFFF]|\uD837[\uDC00-\uDEFF\uDF1F-\uDF24\uDF2B-\uDFFF]|\uD838[\uDC00-\uDC2F\uDC6E-\uDCFF\uDD2D-\uDD36\uDD3E-\uDD4D\uDD4F-\uDE8F\uDEAE-\uDEBF\uDEEC-\uDFFF]|\uD839[\uDC00-\uDCCF\uDCEC-\uDDCF\uDDEE\uDDEF\uDDF1-\uDEBF\uDEDF\uDEE3\uDEE6\uDEEE\uDEEF\uDEF5-\uDEFD\uDF00-\uDFDF\uDFE7\uDFEC\uDFEF\uDFFF]|\uD83A[\uDCC5-\uDCFF\uDD44-\uDD4A\uDD4C-\uDFFF]|\uD83B[\uDC00-\uDDFF\uDE04\uDE20\uDE23\uDE25\uDE26\uDE28\uDE33\uDE38\uDE3A\uDE3C-\uDE41\uDE43-\uDE46\uDE48\uDE4A\uDE4C\uDE50\uDE53\uDE55\uDE56\uDE58\uDE5A\uDE5C\uDE5E\uDE60\uDE63\uDE65\uDE66\uDE6B\uDE73\uDE78\uDE7D\uDE7F\uDE8A\uDE9C-\uDEA0\uDEA4\uDEAA\uDEBC-\uDFFF]|\uD869[\uDEE0-\uDEFF]|\uD86E[\uDC1E\uDC1F]|\uD873[\uDEAE\uDEAF]|\uD87A[\uDFE1-\uDFEF]|\uD87B[\uDE5E-\uDFFF]|\uD87E[\uDE1E-\uDFFF]|\uD884[\uDF4B-\uDF4F]|\uD88D[\uDC7A-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])/g, '']);
+	        value = Call$1(StringPrototypeReplace, value, [/[^-0-9 \p{L}]/gu, '']);
 	        value = Call$1(StringPrototypeReplace, value, [/ /g, '-']);
 	        value = Call$1(StringPrototypeToLowerCase, value, []);
 	        result.era = value;
@@ -13385,7 +13904,7 @@
 	      // eraYear in the coptic calendar
 	      if (this.id !== 'coptic') {
 	        // If missing from any other calendar, it's an as-yet-unknown bug
-	        throw new RangeError$1("Intl.DateTimeFormat.formatToParts lacks era in ".concat(this.id, " calendar."));
+	        throw new RangeError$1(`Intl.DateTimeFormat.formatToParts lacks era in ${this.id} calendar.`);
 	      }
 	      // eraYear is also reversed, but using the legacy era code will set it
 	      // right
@@ -13394,7 +13913,7 @@
 	    if (hasEra && result.eraYear === undefined) {
 	      // Node 12 has outdated ICU data that lacks the `relatedYear` field in the
 	      // output of Intl.DateTimeFormat.formatToParts.
-	      throw new RangeError$1("Intl.DateTimeFormat.formatToParts lacks relatedYear in ".concat(this.id, " calendar. Try Node 14+ or modern browsers."));
+	      throw new RangeError$1(`Intl.DateTimeFormat.formatToParts lacks relatedYear in ${this.id} calendar. Try Node 14+ or modern browsers.`);
 	    }
 	    // Translate old ICU era codes "ERA0" etc. into canonical era names.
 	    if (hasEra) {
@@ -13404,17 +13923,18 @@
 	    // Translate eras that may be handled differently by Temporal vs. by Intl
 	    // (e.g. Japanese pre-Meiji eras). See #526 for details.
 	    if (this.reviseIntlEra) {
-	      const _this$reviseIntlEra = this.reviseIntlEra(result, isoDate),
-	        era = _this$reviseIntlEra.era,
-	        eraYear = _this$reviseIntlEra.eraYear;
+	      const {
+	        era,
+	        eraYear
+	      } = this.reviseIntlEra(result, isoDate);
 	      result.era = era;
 	      result.eraYear = eraYear;
 	    }
 	    if (this.checkIcuBugs) this.checkIcuBugs(isoDate);
 	    const calendarDate = this.adjustCalendarDate(result, cache, 'constrain', true);
-	    assert(calendarDate.year !== undefined, "Missing year converting ".concat(JSONStringify(isoDate)));
-	    assert(calendarDate.month !== undefined, "Missing month converting ".concat(JSONStringify(isoDate)));
-	    assert(calendarDate.day !== undefined, "Missing day converting ".concat(JSONStringify(isoDate)));
+	    assert(calendarDate.year !== undefined, `Missing year converting ${JSONStringify(isoDate)}`);
+	    assert(calendarDate.month !== undefined, `Missing month converting ${JSONStringify(isoDate)}`);
+	    assert(calendarDate.day !== undefined, `Missing day converting ${JSONStringify(isoDate)}`);
 	    cache.set(key, calendarDate);
 	    // Also cache the reverse mapping
 	    const cacheReverse = overflow => {
@@ -13425,12 +13945,14 @@
 	    return calendarDate;
 	  },
 	  validateCalendarDate(calendarDate) {
-	    const month = calendarDate.month,
-	      year = calendarDate.year,
-	      day = calendarDate.day,
-	      eraYear = calendarDate.eraYear,
-	      monthCode = calendarDate.monthCode,
-	      monthExtra = calendarDate.monthExtra;
+	    const {
+	      month,
+	      year,
+	      day,
+	      eraYear,
+	      monthCode,
+	      monthExtra
+	    } = calendarDate;
 	    // When there's a suffix (e.g. "5bis" for a leap month in Chinese calendar)
 	    // the derived class must deal with it.
 	    if (monthExtra !== undefined) throw new RangeError$1('Unexpected `monthExtra` value');
@@ -13438,10 +13960,11 @@
 	    if (month === undefined && monthCode === undefined) throw new TypeError$1('month or monthCode is required');
 	    if (day === undefined) throw new RangeError$1('Missing day');
 	    if (monthCode !== undefined) {
-	      assert(typeof monthCode === 'string', "monthCode must be a string, not ".concat(typeof monthCode));
-	      const _ParseMonthCode3 = ParseMonthCode(monthCode),
-	        monthNumber = _ParseMonthCode3.monthNumber;
-	      if (monthNumber < 1 || monthNumber > 13) throw new RangeError$1("Invalid monthCode: ".concat(monthCode));
+	      assert(typeof monthCode === 'string', `monthCode must be a string, not ${typeof monthCode}`);
+	      const {
+	        monthNumber
+	      } = ParseMonthCode(monthCode);
+	      if (monthNumber < 1 || monthNumber > 13) throw new RangeError$1(`Invalid monthCode: ${monthCode}`);
 	    }
 	    if (CalendarSupportsEra(this.id)) {
 	      if (calendarDate['era'] === undefined !== (calendarDate['eraYear'] === undefined)) {
@@ -13451,7 +13974,9 @@
 	  },
 	  /** Private helper function */
 	  eraFromYear(calendarDate) {
-	    const year = calendarDate.year;
+	    const {
+	      year
+	    } = calendarDate;
 	    let eraYear;
 	    const ix = Call$1(ArrayPrototypeFindIndex, this.eras, [(e, i) => {
 	      if (i === this.eras.length - 1) {
@@ -13483,7 +14008,7 @@
 	      return false;
 	    }]);
 	    // Last era in the list should always match if no other era does
-	    assert(ix >= 0, "Year ".concat(year, " was not matched by any era"));
+	    assert(ix >= 0, `Year ${year} was not matched by any era`);
 	    let matchingEra = this.eras[ix];
 	    if (matchingEra.skip) matchingEra = this.eras[ix - 1];
 	    return {
@@ -13493,26 +14018,29 @@
 	  },
 	  /** Fill in missing parts of the (year, era, eraYear) tuple */
 	  completeEraYear(calendarDate) {
-	    let year = calendarDate.year,
-	      eraYear = calendarDate.eraYear,
-	      era = calendarDate.era;
+	    let {
+	      year,
+	      eraYear,
+	      era
+	    } = calendarDate;
 	    if (year !== undefined) {
 	      const matchData = this.eraFromYear(calendarDate);
-	      eraYear = matchData.eraYear;
-	      era = matchData.era;
+	      ({
+	        eraYear,
+	        era
+	      } = matchData);
 	      if (calendarDate.era !== undefined && CanonicalizeEraInCalendar(this.id, calendarDate.era) !== era) {
-	        throw new RangeError$1("Input era ".concat(calendarDate.era, " doesn't match calculated value ").concat(era));
+	        throw new RangeError$1(`Input era ${calendarDate.era} doesn't match calculated value ${era}`);
 	      }
 	      if (calendarDate.eraYear !== undefined && calendarDate.eraYear !== eraYear) {
-	        throw new RangeError$1("Input eraYear ".concat(calendarDate.eraYear, " doesn't match calculated value ").concat(eraYear));
+	        throw new RangeError$1(`Input eraYear ${calendarDate.eraYear} doesn't match calculated value ${eraYear}`);
 	      }
 	    } else if (eraYear !== undefined) {
 	      const canonicalName = CanonicalizeEraInCalendar(this.id, era);
-	      const matchingEra = Call$1(ArrayPrototypeFind, this.eras, [_ref6 => {
-	        let code = _ref6.code;
-	        return code === canonicalName;
-	      }]);
-	      if (!matchingEra) throw new RangeError$1("Era ".concat(era, " (ISO year ").concat(eraYear, ") was not matched by any era"));
+	      const matchingEra = Call$1(ArrayPrototypeFind, this.eras, [({
+	        code
+	      }) => code === canonicalName]);
+	      if (!matchingEra) throw new RangeError$1(`Era ${era} (ISO year ${eraYear}) was not matched by any era`);
 	      if (matchingEra.reverseOf) {
 	        year = matchingEra.anchorEpoch.year - eraYear;
 	      } else {
@@ -13527,17 +14055,19 @@
 	        month: calendarDate.month,
 	        day: calendarDate.day
 	      };
-	      var _this$eraFromYear = this.eraFromYear(adjustedCalendarDate);
-	      eraYear = _this$eraFromYear.eraYear;
-	      era = _this$eraFromYear.era;
+	      ({
+	        eraYear,
+	        era
+	      } = this.eraFromYear(adjustedCalendarDate));
 	    }
 	    // validateCalendarDate already ensured that either year or era+eraYear are
 	    // present
-	    return _objectSpread2(_objectSpread2({}, calendarDate), {}, {
+	    return {
+	      ...calendarDate,
 	      year,
 	      eraYear,
 	      era
-	    });
+	    };
 	  },
 	  /**
 	   * Allows derived calendars to add additional fields and/or to make
@@ -13552,56 +14082,62 @@
 	  adjustCalendarDate(calendarDate, cache, overflow /*, fromLegacyDate = false */) {
 	    if (this.calendarType === 'lunisolar') throw new RangeError$1('Override required for lunisolar calendars');
 	    this.validateCalendarDate(calendarDate);
-	    let _calendarDate = calendarDate,
-	      month = _calendarDate.month,
-	      monthCode = _calendarDate.monthCode;
-	    var _resolveNonLunisolarM = resolveNonLunisolarMonth(calendarDate, this.id, overflow);
-	    month = _resolveNonLunisolarM.month;
-	    monthCode = _resolveNonLunisolarM.monthCode;
-	    calendarDate = _objectSpread2(_objectSpread2({}, calendarDate), {}, {
+	    let {
 	      month,
 	      monthCode
-	    });
+	    } = calendarDate;
+	    ({
+	      month,
+	      monthCode
+	    } = resolveNonLunisolarMonth(calendarDate, this.id, overflow));
+	    calendarDate = {
+	      ...calendarDate,
+	      month,
+	      monthCode
+	    };
 	    if (CalendarSupportsEra(this.id)) calendarDate = this.completeEraYear(calendarDate);
 	    return calendarDate;
 	  },
 	  regulateMonthDayNaive(calendarDate, overflow, cache) {
 	    const largestMonth = this.monthsInYear(calendarDate, cache);
-	    let month = calendarDate.month,
-	      day = calendarDate.day;
+	    let {
+	      month,
+	      day
+	    } = calendarDate;
 	    if (overflow === 'reject') {
 	      RejectToRange(month, 1, largestMonth);
 	      RejectToRange(day, 1, this.maximumMonthLength(calendarDate));
 	    } else {
 	      month = ConstrainToRange(month, 1, largestMonth);
-	      day = ConstrainToRange(day, 1, this.maximumMonthLength(_objectSpread2(_objectSpread2({}, calendarDate), {}, {
+	      day = ConstrainToRange(day, 1, this.maximumMonthLength({
+	        ...calendarDate,
 	        month
-	      })));
+	      }));
 	    }
-	    return _objectSpread2(_objectSpread2({}, calendarDate), {}, {
+	    return {
+	      ...calendarDate,
 	      month,
 	      day
-	    });
+	    };
 	  },
-	  calendarToIsoDate(date) {
-	    let overflow = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'constrain';
-	    let cache = arguments.length > 2 ? arguments[2] : undefined;
+	  calendarToIsoDate(date, overflow = 'constrain', cache) {
 	    const originalDate = date;
 	    // First, normalize the calendar date to ensure that (year, month, day)
 	    // are all present, converting monthCode and eraYear if needed.
 	    date = this.adjustCalendarDate(date, cache, overflow, false);
 	    if (date.year > calendarMaxYear[this.id] || date.year < calendarMinYear[this.id]) {
-	      throw new RangeError("Year ".concat(date.year, " out of range for calendar ").concat(this.id));
+	      throw new RangeError(`Year ${date.year} out of range for calendar ${this.id}`);
 	    }
 
 	    // Fix obviously out-of-bounds values. Values that are valid generally, but
 	    // not in this particular year, may not be caught here for some calendars.
 	    // If so, these will be handled lower below.
 	    date = this.regulateMonthDayNaive(date, overflow, cache);
-	    const _date = date,
-	      year = _date.year,
-	      month = _date.month,
-	      day = _date.day;
+	    const {
+	      year,
+	      month,
+	      day
+	    } = date;
 	    const key = OneObjectCache.generateCalendarToISOKey(date, overflow);
 	    let cached = cache.get(key);
 	    if (cached) return cached;
@@ -13637,7 +14173,7 @@
 	        let testCalendarDate = this.isoToCalendarDate(testIsoEstimate, cache);
 	        while (testCalendarDate.month !== month || testCalendarDate.year !== year) {
 	          if (overflow === 'reject') {
-	            throw new RangeError$1("day ".concat(day, " does not exist in month ").concat(month, " of year ").concat(year));
+	            throw new RangeError$1(`day ${day} does not exist in month ${month} of year ${year}`);
 	          }
 	          // Back up a day at a time until we're not hanging over the month end
 	          testIsoEstimate = AddDaysToISODate(testIsoEstimate, -1);
@@ -13693,9 +14229,7 @@
 	    return 0;
 	  },
 	  /** Ensure that a calendar date actually exists. If not, return the closest earlier date. */
-	  regulateDate(calendarDate) {
-	    let overflow = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'constrain';
-	    let cache = arguments.length > 2 ? arguments[2] : undefined;
+	  regulateDate(calendarDate, overflow = 'constrain', cache) {
 	    const isoDate = this.calendarToIsoDate(calendarDate, overflow, cache);
 	    return this.isoToCalendarDate(isoDate, cache);
 	  },
@@ -13706,11 +14240,13 @@
 	    return addedCalendar;
 	  },
 	  addMonthsCalendar(calendarDate, months, overflow, cache) {
-	    const _calendarDate2 = calendarDate,
-	      day = _calendarDate2.day;
+	    const {
+	      day
+	    } = calendarDate;
 	    for (let i = 0, absMonths = MathAbs(months); i < absMonths; i++) {
-	      const _calendarDate3 = calendarDate,
-	        month = _calendarDate3.month;
+	      const {
+	        month
+	      } = calendarDate;
 	      const oldCalendarDate = calendarDate;
 	      const days = months < 0 ? -MathMax(day, this.daysInPreviousMonth(calendarDate, cache)) : this.daysInMonth(calendarDate, cache);
 	      const isoDate = this.calendarToIsoDate(calendarDate, 'constrain', cache);
@@ -13731,28 +14267,28 @@
 	      }
 	      if (calendarDate.day !== day) {
 	        // try to retain the original day-of-month, if possible
-	        calendarDate = this.regulateDate(_objectSpread2(_objectSpread2({}, calendarDate), {}, {
+	        calendarDate = this.regulateDate({
+	          ...calendarDate,
 	          day
-	        }), 'constrain', cache);
+	        }, 'constrain', cache);
 	      }
 	    }
 	    if (overflow === 'reject' && calendarDate.day !== day) {
-	      throw new RangeError$1("Day ".concat(day, " does not exist in resulting calendar month"));
+	      throw new RangeError$1(`Day ${day} does not exist in resulting calendar month`);
 	    }
 	    return this.regulateDate(calendarDate, overflow, cache);
 	  },
-	  addCalendar(calendarDate, _ref7, overflow, cache) {
-	    let _ref7$years = _ref7.years,
-	      years = _ref7$years === void 0 ? 0 : _ref7$years,
-	      _ref7$months = _ref7.months,
-	      months = _ref7$months === void 0 ? 0 : _ref7$months,
-	      _ref7$weeks = _ref7.weeks,
-	      weeks = _ref7$weeks === void 0 ? 0 : _ref7$weeks,
-	      _ref7$days = _ref7.days,
-	      days = _ref7$days === void 0 ? 0 : _ref7$days;
-	    const year = calendarDate.year,
-	      day = calendarDate.day,
-	      monthCode = calendarDate.monthCode;
+	  addCalendar(calendarDate, {
+	    years = 0,
+	    months = 0,
+	    weeks = 0,
+	    days = 0
+	  }, overflow, cache) {
+	    const {
+	      year,
+	      day,
+	      monthCode
+	    } = calendarDate;
 	    const monthInfo = monthCodeInfo[this.id];
 	    const cycleInfo = monthInfo ? monthInfo.cycleInfo : {
 	      years: 1,
@@ -13879,7 +14415,9 @@
 	    // (https://bugs.chromium.org/p/chromium/issues/detail?id=1173158) that's
 	    // currently worked around by a custom calendarToIsoDate implementation in
 	    // those calendars. So this code should be safe for all ICU calendars.
-	    const day = calendarDate.day;
+	    const {
+	      day
+	    } = calendarDate;
 	    const max = this.maximumMonthLength(calendarDate);
 	    const min = this.minimumMonthLength(calendarDate);
 	    // easiest case: we already know the month length if min and max are the same.
@@ -13897,9 +14435,11 @@
 	    return endOfMonthCalendar.day;
 	  },
 	  daysInPreviousMonth(calendarDate, cache) {
-	    const day = calendarDate.day,
-	      month = calendarDate.month,
-	      year = calendarDate.year;
+	    const {
+	      day,
+	      month,
+	      year
+	    } = calendarDate;
 
 	    // Check to see if we already know the month length, and return it if so
 	    const previousMonthYear = month > 1 ? year : year - 1;
@@ -13909,9 +14449,10 @@
 	      day: 1
 	    };
 	    const previousMonth = month > 1 ? month - 1 : this.monthsInYear(previousMonthDate, cache);
-	    previousMonthDate = _objectSpread2(_objectSpread2({}, previousMonthDate), {}, {
+	    previousMonthDate = {
+	      ...previousMonthDate,
 	      month: previousMonth
-	    });
+	    };
 	    const min = this.minimumMonthLength(previousMonthDate);
 	    const max = this.maximumMonthLength(previousMonthDate);
 	    if (min === max) return max;
@@ -13931,13 +14472,13 @@
 	  calendarDaysUntil(calendarOne, calendarTwo, cache) {
 	    const oneIso = this.calendarToIsoDate(calendarOne, 'constrain', cache);
 	    const twoIso = this.calendarToIsoDate(calendarTwo, 'constrain', cache);
-	    return ISODateToEpochDays(twoIso.year, twoIso.month - 1, twoIso.day) - ISODateToEpochDays(oneIso.year, oneIso.month - 1, oneIso.day);
+	    return ISODateToEpochDays(twoIso.year, twoIso.month, twoIso.day) - ISODateToEpochDays(oneIso.year, oneIso.month, oneIso.day);
 	  },
 	  // This must be overridden to provide a hardcoded ISO reference year for the
 	  // given month and day.
 	  monthDayISOReferenceYear(/* monthCode, day */
 	  ) {
-	    /* c8 ignore next */assertNotReached("monthDayISOReferenceYear() should be implemented for ".concat(this.id));
+	    /* c8 ignore next */assertNotReached(`monthDayISOReferenceYear() should be implemented for ${this.id}`);
 	  },
 	  // This must be overridden to give the maximum month length of the month code
 	  // in any year, for the purposes of overflow in ToTemporalMonthDay. There is
@@ -13946,33 +14487,33 @@
 	  // consisting of [new month code, max days in month].
 	  maxLengthOfAdjustedMonthCodeInAnyYear(/* monthCode, day, overflow */
 	  ) {
-	    /* c8 ignore next */assertNotReached("maxLengthOfAdjustedMonthCodeInAnyYear() should be implemented for ".concat(this.id));
+	    /* c8 ignore next */assertNotReached(`maxLengthOfAdjustedMonthCodeInAnyYear() should be implemented for ${this.id}`);
 	  },
 	  monthDayFromFields(fields, overflow, cache) {
-	    let eraYear = fields.eraYear,
-	      year = fields.year,
-	      monthCode = fields.monthCode,
-	      day = fields.day;
+	    let {
+	      eraYear,
+	      year,
+	      monthCode,
+	      day
+	    } = fields;
 	    const hasEra = CalendarSupportsEra(this.id);
 	    if (monthCode === undefined || year !== undefined || hasEra && eraYear !== undefined) {
 	      // Apply overflow behaviour to year/month/day, to get correct monthCode/day
-	      var _this$isoToCalendarDa = this.isoToCalendarDate(this.calendarToIsoDate(fields, overflow, cache), cache);
-	      monthCode = _this$isoToCalendarDa.monthCode;
-	      day = _this$isoToCalendarDa.day;
+	      ({
+	        monthCode,
+	        day
+	      } = this.isoToCalendarDate(this.calendarToIsoDate(fields, overflow, cache), cache));
 	    }
 
 	    // Shape of property bag is correct, check valid input and apply overflow
 	    if (!IsValidMonthCodeForCalendar(this.id, monthCode)) {
-	      throw new RangeError$1("Invalid monthCode: ".concat(monthCode, " does not exist in calendar ").concat(this.id));
+	      throw new RangeError$1(`Invalid monthCode: ${monthCode} does not exist in calendar ${this.id}`);
 	    }
 	    let maxDayForMonthCode;
-	    var _this$maxLengthOfAdju = this.maxLengthOfAdjustedMonthCodeInAnyYear(monthCode, day, overflow);
-	    var _this$maxLengthOfAdju2 = _slicedToArray(_this$maxLengthOfAdju, 2);
-	    monthCode = _this$maxLengthOfAdju2[0];
-	    maxDayForMonthCode = _this$maxLengthOfAdju2[1];
+	    [monthCode, maxDayForMonthCode] = this.maxLengthOfAdjustedMonthCodeInAnyYear(monthCode, day, overflow);
 	    if (day > maxDayForMonthCode) {
 	      if (overflow === 'reject') {
-	        throw new RangeError$1("No ".concat(this.id, " year with month code ").concat(monthCode, " and day ").concat(day));
+	        throw new RangeError$1(`No ${this.id} year with month code ${monthCode} and day ${day}`);
 	      }
 	      day = maxDayForMonthCode;
 	    }
@@ -14001,7 +14542,7 @@
 	      }
 	    }
 	    /* c8 ignore next */
-	    assertNotReached("reference year ".concat(startDateIso.year, " should be correct for ").concat(monthCode, "-").concat(day));
+	    assertNotReached(`reference year ${startDateIso.year} should be correct for ${monthCode}-${day}`);
 	  }
 	};
 	function makeNonISOHelper(eras, helper) {
@@ -14018,7 +14559,9 @@
 	  id: 'hebrew',
 	  calendarType: 'lunisolar',
 	  inLeapYear(calendarDate /*, cache */) {
-	    const year = calendarDate.year;
+	    const {
+	      year
+	    } = calendarDate;
 	    // FYI: In addition to adding a month in leap years, the Hebrew calendar
 	    // also has per-year changes to the number of days of Heshvan and Kislev.
 	    // Given that these can be calculated by counting the number of days in
@@ -14038,12 +14581,13 @@
 	    return this.minMaxMonthLength(calendarDate, 1);
 	  },
 	  minMaxMonthLength(calendarDate, minOrMax) {
-	    var _calendarDate$monthCo;
-	    const month = calendarDate.month,
-	      year = calendarDate.year;
-	    const monthCode = (_calendarDate$monthCo = calendarDate.monthCode) !== null && _calendarDate$monthCo !== void 0 ? _calendarDate$monthCo : this.getMonthCode(year, month);
+	    const {
+	      month,
+	      year
+	    } = calendarDate;
+	    const monthCode = calendarDate.monthCode ?? this.getMonthCode(year, month);
 	    const daysInMonth = this.monthLengths[monthCode];
-	    assert(daysInMonth, "missing daysInMonth for Hebrew month ".concat(monthCode));
+	    assert(daysInMonth, `missing daysInMonth for Hebrew month ${monthCode}`);
 	    return typeof daysInMonth === 'number' ? daysInMonth : daysInMonth[minOrMax];
 	  },
 	  monthDayISOReferenceYear(monthCode, day) {
@@ -14057,7 +14601,9 @@
 	  },
 	  /** Take a guess at what ISO date a particular calendar date corresponds to */
 	  estimateIsoDate(calendarDate) {
-	    const year = calendarDate.year;
+	    const {
+	      year
+	    } = calendarDate;
 	    return {
 	      year: year - 3760,
 	      month: 1,
@@ -14147,17 +14693,16 @@
 	      return CreateMonthCode(month, false);
 	    }
 	  },
-	  adjustCalendarDate(calendarDate, cache) {
-	    let overflow = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 'constrain';
-	    let fromLegacyDate = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : false;
-	    let _this$completeEraYear = this.completeEraYear(calendarDate),
-	      era = _this$completeEraYear.era,
-	      eraYear = _this$completeEraYear.eraYear,
-	      year = _this$completeEraYear.year,
-	      month = _this$completeEraYear.month,
-	      monthCode = _this$completeEraYear.monthCode,
-	      day = _this$completeEraYear.day,
-	      monthExtra = _this$completeEraYear.monthExtra;
+	  adjustCalendarDate(calendarDate, cache, overflow = 'constrain', fromLegacyDate = false) {
+	    let {
+	      era,
+	      eraYear,
+	      year,
+	      month,
+	      monthCode,
+	      day,
+	      monthExtra
+	    } = this.completeEraYear(calendarDate);
 	    if (fromLegacyDate) {
 	      // In Pre Node-14 V8, DateTimeFormat.formatToParts `month: 'numeric'`
 	      // output returns the numeric equivalent of `month` as a string, meaning
@@ -14168,7 +14713,7 @@
 	      // correct `month` using the string name as a key.
 	      if (monthExtra) {
 	        const monthInfo = this.months[monthExtra];
-	        if (!monthInfo) throw new RangeError$1("Unrecognized month from formatToParts: ".concat(monthExtra));
+	        if (!monthInfo) throw new RangeError$1(`Unrecognized month from formatToParts: ${monthExtra}`);
 	        month = this.inLeapYear({
 	          year
 	        }) ? monthInfo.leap : monthInfo.regular;
@@ -14187,19 +14732,20 @@
 	      // that all fields are present.
 	      this.validateCalendarDate(calendarDate);
 	      if (month === undefined) {
-	        const _ParseMonthCode4 = ParseMonthCode(monthCode),
-	          monthNumber = _ParseMonthCode4.monthNumber,
-	          isLeapMonth = _ParseMonthCode4.isLeapMonth;
+	        const {
+	          monthNumber,
+	          isLeapMonth
+	        } = ParseMonthCode(monthCode);
 	        if (isLeapMonth) {
 	          if (monthNumber !== 5) {
-	            throw new RangeError$1("Hebrew leap month must have monthCode M05L, not ".concat(monthCode));
+	            throw new RangeError$1(`Hebrew leap month must have monthCode M05L, not ${monthCode}`);
 	          }
 	          month = 6;
 	          if (!this.inLeapYear({
 	            year
 	          })) {
 	            if (overflow === 'reject') {
-	              throw new RangeError$1("Hebrew monthCode M05L is invalid in year ".concat(year, " which is not a leap year"));
+	              throw new RangeError$1(`Hebrew monthCode M05L is invalid in year ${year} which is not a leap year`);
 	            } else {
 	              // constrain to same day of next month (Adar)
 	              month = 6;
@@ -14215,7 +14761,7 @@
 	          const largestMonth = this.monthsInYear({
 	            year
 	          });
-	          if (month < 1 || month > largestMonth) throw new RangeError$1("Invalid monthCode: ".concat(monthCode));
+	          if (month < 1 || month > largestMonth) throw new RangeError$1(`Invalid monthCode: ${monthCode}`);
 	        }
 	      } else {
 	        if (overflow === 'reject') {
@@ -14240,18 +14786,19 @@
 	        } else {
 	          const calculatedMonthCode = this.getMonthCode(year, month);
 	          if (calculatedMonthCode !== monthCode) {
-	            throw new RangeError$1("monthCode ".concat(monthCode, " doesn't correspond to month ").concat(month, " in Hebrew year ").concat(year));
+	            throw new RangeError$1(`monthCode ${monthCode} doesn't correspond to month ${month} in Hebrew year ${year}`);
 	          }
 	        }
 	      }
-	      return _objectSpread2(_objectSpread2({}, calendarDate), {}, {
+	      return {
+	        ...calendarDate,
 	        day,
 	        month,
 	        monthCode,
 	        year,
 	        era,
 	        eraYear
-	      });
+	      };
 	    }
 	  }
 	});
@@ -14321,8 +14868,9 @@
 	  DAYS_PER_ISLAMIC_YEAR: 354 + 11 / 30,
 	  DAYS_PER_ISO_YEAR: 365.2425,
 	  estimateIsoDate(calendarDate) {
-	    const _this$adjustCalendarD = this.adjustCalendarDate(calendarDate),
-	      year = _this$adjustCalendarD.year;
+	    const {
+	      year
+	    } = this.adjustCalendarDate(calendarDate);
 	    return {
 	      year: MathFloor(year * this.DAYS_PER_ISLAMIC_YEAR / this.DAYS_PER_ISO_YEAR) + 622,
 	      month: 1,
@@ -14354,12 +14902,16 @@
 	    return 12;
 	  },
 	  minimumMonthLength(calendarDate) {
-	    const month = calendarDate.month;
+	    const {
+	      month
+	    } = calendarDate;
 	    if (month === 12) return 29;
 	    return month <= 6 ? 31 : 30;
 	  },
 	  maximumMonthLength(calendarDate) {
-	    const month = calendarDate.month;
+	    const {
+	      month
+	    } = calendarDate;
 	    if (month === 12) return 30;
 	    return month <= 6 ? 31 : 30;
 	  },
@@ -14372,8 +14924,9 @@
 	    return [monthCode, daysInMonth];
 	  },
 	  estimateIsoDate(calendarDate) {
-	    const _this$adjustCalendarD2 = this.adjustCalendarDate(calendarDate),
-	      year = _this$adjustCalendarD2.year;
+	    const {
+	      year
+	    } = this.adjustCalendarDate(calendarDate);
 	    return {
 	      year: year + 621,
 	      month: 1,
@@ -14414,9 +14967,8 @@
 	    return 1972;
 	  },
 	  maxLengthOfAdjustedMonthCodeInAnyYear(monthCode /*, day, overflow */) {
-	    var _monthInfo$leap;
 	    let monthInfo = this.months[ParseMonthCode(monthCode).monthNumber];
-	    monthInfo = (_monthInfo$leap = monthInfo.leap) !== null && _monthInfo$leap !== void 0 ? _monthInfo$leap : monthInfo;
+	    monthInfo = monthInfo.leap ?? monthInfo;
 	    return [monthCode, monthInfo.length];
 	  },
 	  // Indian months always start at the same well-known Gregorian month and
@@ -14492,9 +15044,11 @@
 	    }
 	  },
 	  getMonthInfo(calendarDate) {
-	    const month = calendarDate.month;
+	    const {
+	      month
+	    } = calendarDate;
 	    let monthInfo = this.months[month];
-	    assert(monthInfo, "getMonthInfo called on date with invalid month ".concat(month));
+	    assert(monthInfo, `getMonthInfo called on date with invalid month ${month}`);
 	    if (this.inLeapYear(calendarDate) && monthInfo.leap) monthInfo = monthInfo.leap;
 	    return monthInfo;
 	  },
@@ -14522,7 +15076,7 @@
 	  }]), ['10/11/-79']),
 	  checkIcuBugs(isoDate) {
 	    if (this.vulnerableToBceBug && isoDate.year < 1) {
-	      throw new RangeError$1("calendar '".concat(this.id, "' is broken for ISO dates before 0001-01-01") + ' (see https://bugs.chromium.org/p/v8/issues/detail?id=10529)');
+	      throw new RangeError$1(`calendar '${this.id}' is broken for ISO dates before 0001-01-01` + ' (see https://bugs.chromium.org/p/v8/issues/detail?id=10529)');
 	    }
 	  },
 	  reviseIntlEra(calendarDate /*, isoDate*/) {
@@ -14590,8 +15144,7 @@
 	  // anchor.
 	  let anchorEra;
 	  Call$1(ArrayPrototypeForEach, eras, [e => {
-	    var _e$startingYear;
-	    (_e$startingYear = e.startingYear) !== null && _e$startingYear !== void 0 ? _e$startingYear : e.startingYear = 1;
+	    e.startingYear ??= 1;
 	    if (e.isAnchor || !e.anchorEpoch && !e.reverseOf) {
 	      assert(!anchorEra, 'Invalid era data: cannot have multiple anchor eras');
 	      anchorEra = e;
@@ -14612,10 +15165,12 @@
 	    // Some eras are mirror images of another era e.g. B.C. is the reverse of A.D.
 	    // Replace the string-valued "reverseOf" property with the actual era object
 	    // that's reversed.
-	    const reverseOf = e.reverseOf;
+	    const {
+	      reverseOf
+	    } = e;
 	    if (reverseOf) {
 	      const reversedEra = Call$1(ArrayPrototypeFind, eras, [era => era.code === reverseOf]);
-	      assert(reversedEra, "Invalid era data: unmatched reverseOf era: ".concat(reverseOf));
+	      assert(reversedEra, `Invalid era data: unmatched reverseOf era: ${reverseOf}`);
 	      e.reverseOf = reversedEra;
 	      e.anchorEpoch = reversedEra.anchorEpoch;
 	      e.isoEpoch = reversedEra.isoEpoch;
@@ -14645,7 +15200,7 @@
 	  // zero-based index, with the oldest era being zero. This format is used by
 	  // older versions of ICU data.
 	  Call$1(ArrayPrototypeForEach, eras, [(e, i) => {
-	    e.genericName = "era".concat(eras.length - 1 - i);
+	    e.genericName = `era${eras.length - 1 - i}`;
 	  }]);
 	  return {
 	    eras,
@@ -14658,17 +15213,19 @@
 
 	/** Base for Gregorian-like calendars with eras. */
 	const makeHelperGregorian = (id, originalEras) => {
-	  const _adjustEras = adjustEras(originalEras),
-	    eras = _adjustEras.eras,
-	    anchorEra = _adjustEras.anchorEra;
+	  const {
+	    eras,
+	    anchorEra
+	  } = adjustEras(originalEras);
 	  return ObjectAssign({}, nonIsoHelperBase, {
 	    id,
 	    eras,
 	    anchorEra,
 	    calendarType: 'solar',
 	    inLeapYear(calendarDate /*, cache */) {
-	      const _this$estimateIsoDate = this.estimateIsoDate(calendarDate),
-	        year = _this$estimateIsoDate.year;
+	      const {
+	        year
+	      } = this.estimateIsoDate(calendarDate);
 	      return isGregorianLeapYear(year);
 	    },
 	    monthsInYear(/* calendarDate */
@@ -14676,7 +15233,9 @@
 	      return 12;
 	    },
 	    minimumMonthLength(calendarDate) {
-	      const month = calendarDate.month;
+	      const {
+	        month
+	      } = calendarDate;
 	      if (month === 2) return this.inLeapYear(calendarDate) ? 29 : 28;
 	      return Call$1(ArrayPrototypeIndexOf, [4, 6, 9, 11], [month]) >= 0 ? 30 : 31;
 	    },
@@ -14694,11 +15253,14 @@
 	    },
 	    estimateIsoDate(calendarDate) {
 	      calendarDate = this.adjustCalendarDate(calendarDate);
-	      const _calendarDate4 = calendarDate,
-	        year = _calendarDate4.year,
-	        month = _calendarDate4.month,
-	        day = _calendarDate4.day;
-	      const anchorEra = this.anchorEra;
+	      const {
+	        year,
+	        month,
+	        day
+	      } = calendarDate;
+	      const {
+	        anchorEra
+	      } = this;
 	      const isoYearEstimate = year + anchorEra.isoEpoch.year - anchorEra.startingYear;
 	      return RegulateISODate(isoYearEstimate, month, day, 'constrain');
 	    }
@@ -14718,9 +15280,11 @@
 	    isoToCalendarDate(isoDate) {
 	      // Month and day are same as ISO, so bypass Intl.DateTimeFormat and
 	      // calculate the year, era, and eraYear here.
-	      const isoYear = isoDate.year,
-	        month = isoDate.month,
-	        day = isoDate.day;
+	      const {
+	        year: isoYear,
+	        month,
+	        day
+	      } = isoDate;
 	      const monthCode = CreateMonthCode(month, false);
 	      const year = isoYear - this.anchorEra.isoEpoch.year + 1;
 	      return this.completeEraYear({
@@ -14744,7 +15308,9 @@
 	      // Note that we're assuming that leap years in before-epoch times match
 	      // how leap years are defined now. This is probably not accurate but I'm
 	      // not sure how better to do it.
-	      const year = calendarDate.year;
+	      const {
+	        year
+	      } = calendarDate;
 	      return (year + 1) % 4 === 0;
 	    },
 	    monthsInYear(/* calendarDate */
@@ -14752,7 +15318,9 @@
 	      return 13;
 	    },
 	    minimumMonthLength(calendarDate) {
-	      const month = calendarDate.month;
+	      const {
+	        month
+	      } = calendarDate;
 	      // Ethiopian/Coptic calendars have 12 30-day months and an extra 5-6 day 13th month.
 	      if (month === 13) return this.inLeapYear(calendarDate) ? 6 : 5;
 	      return 30;
@@ -14803,8 +15371,10 @@
 	  skip: true
 	}]), {
 	  reviseIntlEra(calendarDate /*, isoDate */) {
-	    let era = calendarDate.era,
-	      eraYear = calendarDate.eraYear;
+	    let {
+	      era,
+	      eraYear
+	    } = calendarDate;
 	    return {
 	      era: 'am',
 	      eraYear: era === copticLegacyEra0 ? 1 - eraYear : eraYear
@@ -14959,9 +15529,13 @@
 	}]), {
 	  erasBeginMidYear: true,
 	  reviseIntlEra(calendarDate, isoDate) {
-	    const era = calendarDate.era,
-	      eraYear = calendarDate.eraYear;
-	    const isoYear = isoDate.year;
+	    const {
+	      era,
+	      eraYear
+	    } = calendarDate;
+	    const {
+	      year: isoYear
+	    } = isoDate;
 	    if (Call$1(ArrayPrototypeFind, this.eras, [e => e.code === era])) return {
 	      era,
 	      eraYear
@@ -14991,7 +15565,7 @@
 	      try {
 	        Call$1(IntlDateTimeFormatPrototypeFormatToParts, formatter, [2146851043199999 + 1]);
 	        this.vulnerableTo70000Bug = false;
-	      } catch (_unused) {
+	      } catch {
 	        this.vulnerableTo70000Bug = true;
 	      }
 	    }
@@ -15007,13 +15581,15 @@
 	    if (offset === 0) {
 	      return nonIsoHelperBase.isoToCalendarDate.call(this, isoDate, cache);
 	    }
-	    const safeIsoDate = _objectSpread2(_objectSpread2({}, isoDate), {}, {
+	    const safeIsoDate = {
+	      ...isoDate,
 	      year: isoDate.year - offset
-	    });
+	    };
 	    const result = nonIsoHelperBase.isoToCalendarDate.call(this, safeIsoDate, cache);
-	    const adjusted = _objectSpread2(_objectSpread2({}, result), {}, {
+	    const adjusted = {
+	      ...result,
 	      year: result.year + offset
-	    });
+	    };
 	    // Cache both directions with the original (not shifted) date keys
 	    const key = OneObjectCache.generateISOToCalendarKey(isoDate);
 	    cache.set(key, adjusted);
@@ -15031,15 +15607,19 @@
 	    return this.getMonthList(calendarDate.year, cache).monthsInYear;
 	  },
 	  daysInMonth(calendarDate, cache) {
-	    const month = calendarDate.month,
-	      year = calendarDate.year;
+	    const {
+	      month,
+	      year
+	    } = calendarDate;
 	    const matchingMonthEntry = this.getMonthList(year, cache)[month];
-	    assert(matchingMonthEntry, "Invalid month ".concat(month, " in ").concat(this.id, " year ").concat(year));
+	    assert(matchingMonthEntry, `Invalid month ${month} in ${this.id} year ${year}`);
 	    return matchingMonthEntry.daysInMonth;
 	  },
 	  daysInPreviousMonth(calendarDate, cache) {
-	    const month = calendarDate.month,
-	      year = calendarDate.year;
+	    const {
+	      month,
+	      year
+	    } = calendarDate;
 	    const previousMonthYear = month > 1 ? year : year - 1;
 	    const previousMonthDate = {
 	      year: previousMonthYear,
@@ -15084,12 +15664,10 @@
 	    return this.monthDayISOReferenceYears[monthCode][day === 30 ? 1 : 0];
 	  },
 	  maxLengthOfAdjustedMonthCodeInAnyYear(monthCode, day, overflow) {
-	    let _this$monthDayISORefe = _slicedToArray(this.monthDayISOReferenceYears[monthCode], 2),
-	      refYear29 = _this$monthDayISORefe[0],
-	      refYear30 = _this$monthDayISORefe[1];
+	    let [refYear29, refYear30] = this.monthDayISOReferenceYears[monthCode];
 	    if (refYear29 === null || day >= 30 && refYear30 === null) {
 	      if (overflow === 'reject') {
-	        throw new RangeError$1("No ".concat(this.id, " year known to exist historically with month code ").concat(monthCode, " and day ").concat(day));
+	        throw new RangeError$1(`No ${this.id} year known to exist historically with month code ${monthCode} and day ${day}`);
 	      }
 	      monthCode = CreateMonthCode(ParseMonthCode(monthCode).monthNumber, false);
 	    }
@@ -15115,18 +15693,14 @@
 	    };
 	    const dateTimeFormat = this.getFormatter();
 	    const updateCalendarFields = () => {
-	      // Abuse GetUTCEpochMilliseconds for automatic rebalancing.
-	      const isoNumbers = {
-	        year: effectiveYear,
-	        month: 2,
-	        day: daysPastJan31
-	      };
-	      const ms = GetUTCEpochMilliseconds(isoNumbers, midnightTimeRecord);
+	      // Abuse ISODateToEpochDays for automatic rebalancing.
+	      const ms = ISODateToEpochDays(effectiveYear, 2, daysPastJan31) * MILLISECONDS_PER_DAY;
 	      const fieldEntries = Call$1(IntlDateTimeFormatPrototypeFormatToParts, dateTimeFormat, [ms]);
 	      for (let i = 0; i < fieldEntries.length; i++) {
-	        const _fieldEntries$i = fieldEntries[i],
-	          type = _fieldEntries$i.type,
-	          value = _fieldEntries$i.value;
+	        const {
+	          type,
+	          value
+	        } = fieldEntries[i];
 	        // day and year should be decimal strings, but month values like "5bis" are not number-coercible.
 	        if (type === 'day' || type === 'relatedYear') {
 	          calendarFields[type] = +value;
@@ -15141,7 +15715,7 @@
 	      if (calendarFields.relatedYear === undefined) {
 	        // Node 12 has outdated ICU data that lacks the `relatedYear` field in the
 	        // output of Intl.DateTimeFormat.formatToParts.
-	        throw new RangeError$1("Intl.DateTimeFormat.formatToParts lacks relatedYear in ".concat(this.id, " calendar. Try Node 14+ or modern browsers."));
+	        throw new RangeError$1(`Intl.DateTimeFormat.formatToParts lacks relatedYear in ${this.id} calendar. Try Node 14+ or modern browsers.`);
 	      }
 	      return calendarFields;
 	    };
@@ -15174,11 +15748,12 @@
 	    let monthIndex = 1;
 	    let oldDay;
 	    for (;;) {
-	      const _updateCalendarFields = updateCalendarFields(),
-	        day = _updateCalendarFields.day,
-	        monthString = _updateCalendarFields.monthString,
-	        relatedYear = _updateCalendarFields.relatedYear;
-	      if (monthIndex === 1) assert(monthString === '1', "we didn't back up to the beginning of year ".concat(calendarYear));
+	      const {
+	        day,
+	        monthString,
+	        relatedYear
+	      } = updateCalendarFields();
+	      if (monthIndex === 1) assert(monthString === '1', `we didn't back up to the beginning of year ${calendarYear}`);
 	      const isLeapMonth = Call$1(StringPrototypeEndsWith, monthString, ['bis']);
 	      const monthCode = CreateMonthCode(isLeapMonth ? Call$1(StringPrototypeSlice, monthString, [0, -3]) : monthString, isLeapMonth);
 	      if (oldDay) {
@@ -15202,32 +15777,34 @@
 	    return monthList;
 	  },
 	  estimateIsoDate(calendarDate) {
-	    const year = calendarDate.year,
-	      month = calendarDate.month;
+	    const {
+	      year,
+	      month
+	    } = calendarDate;
 	    return {
 	      year,
 	      month: month >= 12 ? 12 : month + 1,
 	      day: 1
 	    };
 	  },
-	  adjustCalendarDate(calendarDate, cache) {
-	    let overflow = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 'constrain';
-	    let fromLegacyDate = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : false;
-	    let year = calendarDate.year,
-	      month = calendarDate.month,
-	      monthExtra = calendarDate.monthExtra,
-	      day = calendarDate.day,
-	      monthCode = calendarDate.monthCode;
-	    assert(year !== undefined, "adjustCalendarDate called on date ".concat(JSONStringify(calendarDate), " with undefined year property"));
+	  adjustCalendarDate(calendarDate, cache, overflow = 'constrain', fromLegacyDate = false) {
+	    let {
+	      year,
+	      month,
+	      monthExtra,
+	      day,
+	      monthCode
+	    } = calendarDate;
+	    assert(year !== undefined, `adjustCalendarDate called on date ${JSONStringify(calendarDate)} with undefined year property`);
 	    if (fromLegacyDate) {
 	      // Legacy Date output returns a string that's an integer with an optional
 	      // "bis" suffix used only by the Chinese/Dangi calendar to indicate a leap
 	      // month. Below we'll normalize the output.
-	      if (monthExtra && monthExtra !== 'bis') throw new RangeError$1("Unexpected leap month suffix: ".concat(monthExtra));
+	      if (monthExtra && monthExtra !== 'bis') throw new RangeError$1(`Unexpected leap month suffix: ${monthExtra}`);
 	      const monthCode = CreateMonthCode(month, monthExtra !== undefined);
 	      const months = this.getMonthList(year, cache);
 	      month = months[monthCode];
-	      assert(month !== undefined, "Unmatched month ".concat(month).concat(monthExtra || '', " in ").concat(this.id, " year ").concat(year));
+	      assert(month !== undefined, `Unmatched month ${month}${monthExtra || ''} in ${this.id} year ${year}`);
 	      return {
 	        year,
 	        month,
@@ -15240,9 +15817,10 @@
 	      this.validateCalendarDate(calendarDate);
 	      if (month === undefined) {
 	        const months = this.getMonthList(year, cache);
-	        const _ParseMonthCode5 = ParseMonthCode(monthCode),
-	          monthNumber = _ParseMonthCode5.monthNumber,
-	          isLeapMonth = _ParseMonthCode5.isLeapMonth;
+	        const {
+	          monthNumber,
+	          isLeapMonth
+	        } = ParseMonthCode(monthCode);
 	        month = months[monthCode];
 	        // If this leap month isn't present in this year, constrain to the same
 	        // day of the previous month.
@@ -15252,7 +15830,7 @@
 	          monthCode = adjustedMonthCode;
 	        }
 	        if (month === undefined) {
-	          throw new RangeError$1("Unmatched month ".concat(monthCode, " in ").concat(this.id, " year ").concat(year));
+	          throw new RangeError$1(`Unmatched month ${monthCode} in ${this.id} year ${year}`);
 	        }
 	      } else if (monthCode === undefined) {
 	        const months = this.getMonthList(year, cache);
@@ -15265,33 +15843,36 @@
 	          day = ConstrainToRange(day, 1, this.maximumMonthLength());
 	        }
 	        monthCode = months[month].monthCode;
-	        assert(monthCode !== undefined, "Invalid month ".concat(month, " in ").concat(this.id, " year ").concat(year));
+	        assert(monthCode !== undefined, `Invalid month ${month} in ${this.id} year ${year}`);
 	      } else {
 	        // Both month and monthCode are present. Make sure they don't conflict.
 	        const months = this.getMonthList(year, cache);
 	        const monthIndex = months[monthCode];
-	        assert(monthIndex, "Unmatched monthCode ".concat(monthCode, " in ").concat(this.id, " year ").concat(year));
+	        assert(monthIndex, `Unmatched monthCode ${monthCode} in ${this.id} year ${year}`);
 	        if (month !== monthIndex) {
-	          throw new RangeError$1("monthCode ".concat(monthCode, " doesn't correspond to month ").concat(month, " in ").concat(this.id, " year ").concat(year));
+	          throw new RangeError$1(`monthCode ${monthCode} doesn't correspond to month ${month} in ${this.id} year ${year}`);
 	        }
 	      }
-	      return _objectSpread2(_objectSpread2({}, calendarDate), {}, {
+	      return {
+	        ...calendarDate,
 	        year,
 	        month,
 	        monthCode,
 	        day
-	      });
+	      };
 	    }
 	  }
 	});
 
 	// Dangi (Korean) calendar has same implementation as Chinese
-	const helperDangi = _objectSpread2(_objectSpread2({}, helperChinese), {}, {
+	const helperDangi = {
+	  ...helperChinese,
 	  id: 'dangi',
-	  monthDayISOReferenceYears: _objectSpread2(_objectSpread2({}, helperChinese.monthDayISOReferenceYears), {}, {
+	  monthDayISOReferenceYears: {
+	    ...helperChinese.monthDayISOReferenceYears,
 	    M03: [1972, 1968]
-	  })
-	});
+	  }
+	};
 
 	/**
 	 * Common implementation of all non-ISO calendars.
@@ -15386,11 +15967,12 @@
 	    }
 	    return arrayFromSet(result);
 	  },
-	  dateAdd(isoDate, _ref8, overflow) {
-	    let years = _ref8.years,
-	      months = _ref8.months,
-	      weeks = _ref8.weeks,
-	      days = _ref8.days;
+	  dateAdd(isoDate, {
+	    years,
+	    months,
+	    weeks,
+	    days
+	  }, overflow) {
 	    const cache = OneObjectCache.getCacheForObject(this.id, isoDate);
 	    const calendarDate = this.helper.isoToCalendarDate(isoDate, cache);
 	    const added = this.helper.addCalendar(calendarDate, {
@@ -15412,7 +15994,7 @@
 	    const cacheTwo = OneObjectCache.getCacheForObject(this.id, two);
 	    if (largestUnit === 'week' || largestUnit === 'day') {
 	      let weeks = 0;
-	      let days = ISODateToEpochDays(two.year, two.month - 1, two.day) - ISODateToEpochDays(one.year, one.month - 1, one.day);
+	      let days = ISODateToEpochDays(two.year, two.month, two.day) - ISODateToEpochDays(one.year, one.month, one.day);
 	      if (largestUnit === 'week') {
 	        weeks = MathTrunc(days / 7);
 	        days %= 7;
@@ -15476,14 +16058,16 @@
 	  id: 'islamicc',
 	  firstDay: 20,
 	  tabular: true
-	}], [_ref9 => {
-	  let id = _ref9.id,
-	    firstDay = _ref9.firstDay,
-	    tabular = _ref9.tabular;
-	  const helper = _objectSpread2(_objectSpread2({}, helperIslamic), {}, {
+	}], [({
+	  id,
+	  firstDay,
+	  tabular
+	}) => {
+	  const helper = {
+	    ...helperIslamic,
 	    id,
 	    tabular
-	  });
+	  };
 	  helper.eras[0].isoEpoch.day = firstDay;
 	  impl[id] = ObjectAssign({}, nonIsoGeneralImpl, {
 	    helper
@@ -15592,7 +16176,7 @@
 	  options.timeZone = 'UTC';
 	  const weekdayFormatter = new IntlDateTimeFormat(GetSlot(polyfilledFormatter, LOCALE), options);
 	  // Weekday of 1970-01-01 is 4 (Thursday)
-	  const weekdayParts = Call$1(IntlDateTimeFormatPrototypeFormatToParts, weekdayFormatter, [(zdt.dayOfWeek - dayAdjust - 4) * DAY_MS]);
+	  const weekdayParts = Call$1(IntlDateTimeFormatPrototypeFormatToParts, weekdayFormatter, [(zdt.dayOfWeek - dayAdjust - 4) * MILLISECONDS_PER_DAY]);
 	  return findPart(weekdayParts, 'weekday');
 	}
 	function internalCreateDateTimeFormat(dtf, locale, options, required) {
@@ -15616,7 +16200,7 @@
 	              value = ToString$1(value);
 	              const allowed = entry[2];
 	              if (allowed !== null && !Call$1(ArrayPrototypeIncludes, allowed, [value])) {
-	                throw new RangeError("Value ".concat(value, " out of range for Intl.DateTimeFormat options property ").concat(prop));
+	                throw new RangeError(`Value ${value} out of range for Intl.DateTimeFormat options property ${prop}`);
 	              }
 	            }
 	            break;
@@ -15626,7 +16210,7 @@
 	              const minimum = entry[2];
 	              const maximum = entry[3];
 	              if (!NumberIsFinite(value) || value < minimum || value > maximum) {
-	                throw new RangeError("".concat(prop, " value is out of range"));
+	                throw new RangeError(`${prop} value is out of range`);
 	              }
 	            }
 	            break;
@@ -15650,7 +16234,7 @@
 	    const substitute = fallbacks[ix][1];
 	    if (ro.calendar === id) {
 	      options.calendar = substitute;
-	      warn("\"".concat(id, "\" calendar ID does not specify the calendar algorithm. \"").concat(substitute, "\" was used. ") + 'Please specify one of "islamic-umalqura", "islamic-tbla", or "islamic-civil" explicitly.');
+	      warn(`"${id}" calendar ID does not specify the calendar algorithm. "${substitute}" was used. ` + 'Please specify one of "islamic-umalqura", "islamic-tbla", or "islamic-civil" explicitly.');
 	      original = new IntlDateTimeFormat(locale, options);
 	      ro = Call$1(IntlDateTimeFormatPrototypeResolvedOptions, original, []);
 	    }
@@ -15737,20 +16321,12 @@
 	  }
 	}
 	class DateTimeFormatImpl {
-	  constructor() {
-	    let locales = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : undefined;
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  constructor(locales = undefined, options = undefined) {
 	    internalCreateDateTimeFormat(this, locales, options, 'any');
 	  }
 	  get format() {
-	    var _this = this;
 	    if (!HasSlot(this, ORIGINAL)) throw new TypeError$1('invalid receiver');
-	    const boundFormat = function () {
-	      for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-	        args[_key] = arguments[_key];
-	      }
-	      return Call$1(format, _this, args);
-	    };
+	    const boundFormat = (...args) => Call$1(format, this, args);
 	    ObjectDefineProperties(boundFormat, {
 	      length: {
 	        value: 1,
@@ -15773,10 +16349,7 @@
 	  }
 
 	  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-	  formatToParts(datetime) {
-	    for (var _len2 = arguments.length, rest = new Array(_len2 > 1 ? _len2 - 1 : 0), _key2 = 1; _key2 < _len2; _key2++) {
-	      rest[_key2 - 1] = arguments[_key2];
-	    }
+	  formatToParts(datetime, ...rest) {
 	    if (!HasSlot(this, ORIGINAL)) throw new TypeError$1('invalid receiver');
 	    const args = Call$1(ArrayPrototypeSlice, arguments, []);
 	    return Call$1(formatToParts, this, args);
@@ -15799,9 +16372,7 @@
 
 	// A non-class constructor is needed because Intl.DateTimeFormat must be able to
 	// be called without 'new'
-	function DateTimeFormat() {
-	  let locales = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : undefined;
-	  let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	function DateTimeFormat(locales = undefined, options = undefined) {
 	  return new DateTimeFormatImpl(locales, options);
 	}
 	DateTimeFormatImpl.prototype.constructor = DateTimeFormat;
@@ -15831,15 +16402,12 @@
 	}
 
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	function format(datetime) {
-	  for (var _len3 = arguments.length, rest = new Array(_len3 > 1 ? _len3 - 1 : 0), _key3 = 1; _key3 < _len3; _key3++) {
-	    rest[_key3 - 1] = arguments[_key3];
-	  }
-	  let _extractOverrides = extractOverrides(datetime, this),
-	    epochNs = _extractOverrides.epochNs,
-	    formatter = _extractOverrides.formatter,
-	    _extractOverrides$day = _extractOverrides.dayAdjust,
-	    dayAdjust = _extractOverrides$day === void 0 ? 0 : _extractOverrides$day;
+	function format(datetime, ...rest) {
+	  let {
+	    epochNs,
+	    formatter,
+	    dayAdjust = 0
+	  } = extractOverrides(datetime, this);
 	  let formatArgs;
 	  if (formatter) {
 	    formatArgs = [epochNsToMs(epochNs, 'floor')];
@@ -15857,9 +16425,10 @@
 	  const parts = Call$1(IntlDateTimeFormatPrototypeFormatToParts, formatter, formatArgs);
 	  let result = '';
 	  for (let ix = 0; ix < parts.length; ix++) {
-	    const _parts$ix = parts[ix],
-	      type = _parts$ix.type,
-	      value = _parts$ix.value;
+	    const {
+	      type,
+	      value
+	    } = parts[ix];
 	    if (type === 'day') {
 	      result += adjustRenderedDay(this, formatter, formatArgs[0], value, dayAdjust);
 	    } else if (type === 'weekday') {
@@ -15872,15 +16441,12 @@
 	}
 
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	function formatToParts(datetime) {
-	  for (var _len4 = arguments.length, rest = new Array(_len4 > 1 ? _len4 - 1 : 0), _key4 = 1; _key4 < _len4; _key4++) {
-	    rest[_key4 - 1] = arguments[_key4];
-	  }
-	  let _extractOverrides2 = extractOverrides(datetime, this),
-	    epochNs = _extractOverrides2.epochNs,
-	    formatter = _extractOverrides2.formatter,
-	    _extractOverrides2$da = _extractOverrides2.dayAdjust,
-	    dayAdjust = _extractOverrides2$da === void 0 ? 0 : _extractOverrides2$da;
+	function formatToParts(datetime, ...rest) {
+	  let {
+	    epochNs,
+	    formatter,
+	    dayAdjust = 0
+	  } = extractOverrides(datetime, this);
 	  let formatArgs;
 	  if (formatter) {
 	    formatArgs = [epochNsToMs(epochNs, 'floor')];
@@ -15892,9 +16458,10 @@
 	  if (dayAdjust !== 0) {
 	    // Special case for extreme dates, to avoid TimeClip restriction
 	    for (let ix = 0; ix < parts.length; ix++) {
-	      const _parts$ix2 = parts[ix],
-	        type = _parts$ix2.type,
-	        value = _parts$ix2.value;
+	      const {
+	        type,
+	        value
+	      } = parts[ix];
 	      if (type === 'day') {
 	        parts[ix].value = adjustRenderedDay(this, formatter, formatArgs[0], value, dayAdjust);
 	      } else if (type === 'weekday') {
@@ -15915,7 +16482,6 @@
 	  let aDayAdjust = 0;
 	  let bDayAdjust = 0;
 	  if (isFormattableTemporalObject(a) || isFormattableTemporalObject(b)) {
-	    var _aRecord$dayAdjust, _bRecord$dayAdjust;
 	    if (!sameTemporalType(a, b)) {
 	      throw new TypeError$1('Intl.DateTimeFormat.formatRange accepts two values of the same type');
 	    }
@@ -15924,8 +16490,8 @@
 	    assert(bRecord.formatter == aRecord.formatter, 'formatters for same Temporal type should be identical');
 	    formatter = aRecord.formatter;
 	    formatArgs = [epochNsToMs(aRecord.epochNs, 'floor'), epochNsToMs(bRecord.epochNs, 'floor')];
-	    aDayAdjust = (_aRecord$dayAdjust = aRecord.dayAdjust) !== null && _aRecord$dayAdjust !== void 0 ? _aRecord$dayAdjust : 0;
-	    bDayAdjust = (_bRecord$dayAdjust = bRecord.dayAdjust) !== null && _bRecord$dayAdjust !== void 0 ? _bRecord$dayAdjust : 0;
+	    aDayAdjust = aRecord.dayAdjust ?? 0;
+	    bDayAdjust = bRecord.dayAdjust ?? 0;
 	  } else {
 	    formatter = GetSlot(this, ORIGINAL);
 	  }
@@ -15934,10 +16500,11 @@
 	    const parts = Call$1(IntlDateTimeFormatPrototypeFormatRangeToParts, formatter, formatArgs);
 	    let result = '';
 	    for (let ix = 0; ix < parts.length; ix++) {
-	      const _parts$ix3 = parts[ix],
-	        type = _parts$ix3.type,
-	        value = _parts$ix3.value,
-	        source = _parts$ix3.source;
+	      const {
+	        type,
+	        value,
+	        source
+	      } = parts[ix];
 	      const isStart = source === 'startRange';
 	      if (type === 'day') {
 	        result += adjustRenderedDay(this, formatter, formatArgs[isStart ? 0 : 1], value, isStart ? aDayAdjust : bDayAdjust);
@@ -15962,7 +16529,6 @@
 	  let aDayAdjust = 0;
 	  let bDayAdjust = 0;
 	  if (isFormattableTemporalObject(a) || isFormattableTemporalObject(b)) {
-	    var _aRecord$dayAdjust2, _bRecord$dayAdjust2;
 	    if (!sameTemporalType(a, b)) {
 	      throw new TypeError$1('Intl.DateTimeFormat.formatRangeToParts accepts two values of the same type');
 	    }
@@ -15971,8 +16537,8 @@
 	    assert(bRecord.formatter == aRecord.formatter, 'formatters for same Temporal type should be identical');
 	    formatter = aRecord.formatter;
 	    formatArgs = [epochNsToMs(aRecord.epochNs, 'floor'), epochNsToMs(bRecord.epochNs, 'floor')];
-	    aDayAdjust = (_aRecord$dayAdjust2 = aRecord.dayAdjust) !== null && _aRecord$dayAdjust2 !== void 0 ? _aRecord$dayAdjust2 : 0;
-	    bDayAdjust = (_bRecord$dayAdjust2 = bRecord.dayAdjust) !== null && _bRecord$dayAdjust2 !== void 0 ? _bRecord$dayAdjust2 : 0;
+	    aDayAdjust = aRecord.dayAdjust ?? 0;
+	    bDayAdjust = bRecord.dayAdjust ?? 0;
 	  } else {
 	    formatter = GetSlot(this, ORIGINAL);
 	  }
@@ -15980,10 +16546,11 @@
 	  if (aDayAdjust !== 0 || bDayAdjust !== 0) {
 	    // Special case for extreme dates, to avoid TimeClip restriction
 	    for (let ix = 0; ix < parts.length; ix++) {
-	      const _parts$ix4 = parts[ix],
-	        type = _parts$ix4.type,
-	        value = _parts$ix4.value,
-	        source = _parts$ix4.source;
+	      const {
+	        type,
+	        value,
+	        source
+	      } = parts[ix];
 	      const isStart = source === 'startRange';
 	      if (type === 'day') {
 	        parts[ix].value = adjustRenderedDay(this, formatter, formatArgs[isStart ? 0 : 1], value, isStart ? aDayAdjust : bDayAdjust);
@@ -15994,9 +16561,7 @@
 	  }
 	  return parts;
 	}
-	function amend() {
-	  let options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
-	  let amended = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+	function amend(options = {}, amended = {}) {
 	  options = ObjectAssign({}, options);
 	  const props = ['era', 'year', 'month', 'day', 'hour', 'minute', 'second', 'weekday', 'dayPeriod', 'timeZoneName', 'dateStyle', 'timeStyle'];
 	  for (let i = 0; i < props.length; i++) {
@@ -16027,7 +16592,7 @@
 	  }
 	  if (!hasTimeOptions(options)) {
 	    if (hasAnyDateTimeOptions(originalOptions)) {
-	      throw new TypeError$1("cannot format Temporal.PlainTime with options [".concat(ObjectKeys(originalOptions), "]"));
+	      throw new TypeError$1(`cannot format Temporal.PlainTime with options [${ObjectKeys(originalOptions)}]`);
 	    }
 	    ObjectAssign(options, {
 	      hour: 'numeric',
@@ -16076,7 +16641,7 @@
 	  }
 	  if (!('year' in options || 'month' in options)) {
 	    if (hasAnyDateTimeOptions(originalOptions)) {
-	      throw new TypeError$1("cannot format PlainYearMonth with options [".concat(ObjectKeys(originalOptions), "]"));
+	      throw new TypeError$1(`cannot format PlainYearMonth with options [${ObjectKeys(originalOptions)}]`);
 	    }
 	    ObjectAssign(options, {
 	      year: 'numeric',
@@ -16124,7 +16689,7 @@
 	  }
 	  if (!('month' in options || 'day' in options)) {
 	    if (hasAnyDateTimeOptions(originalOptions)) {
-	      throw new TypeError$1("cannot format PlainMonthDay with options [".concat(ObjectKeys(originalOptions), "]"));
+	      throw new TypeError$1(`cannot format PlainMonthDay with options [${ObjectKeys(originalOptions)}]`);
 	    }
 	    ObjectAssign(options, {
 	      month: 'numeric',
@@ -16145,7 +16710,7 @@
 	  });
 	  if (!hasDateOptions(options)) {
 	    if (hasAnyDateTimeOptions(originalOptions)) {
-	      throw new TypeError$1("cannot format PlainDate with options [".concat(ObjectKeys(originalOptions), "]"));
+	      throw new TypeError$1(`cannot format PlainDate with options [${ObjectKeys(originalOptions)}]`);
 	    }
 	    ObjectAssign(options, {
 	      year: 'numeric',
@@ -16201,7 +16766,7 @@
 	  }
 	  if (!hasTimeOptions(options) && !hasDateOptions(options)) {
 	    if (hasAnyDateTimeOptions(originalOptions)) {
-	      throw new TypeError$1("cannot format PlainDateTime with options [".concat(ObjectKeys(originalOptions), "]"));
+	      throw new TypeError$1(`cannot format PlainDateTime with options [${ObjectKeys(originalOptions)}]`);
 	    }
 	    ObjectAssign(options, {
 	      year: 'numeric',
@@ -16264,11 +16829,11 @@
 	    ValidateEpochNanoseconds(epochNs);
 	  } catch (e) {
 	    if (!(e instanceof RangeError$1)) throw e;
-	    const minAdjust = MathCeil(epochNs.abs().subtract(NS_MAX).toJSNumber() / DAY_NANOS);
+	    const minAdjust = MathCeil(epochNs.abs().subtract(NS_MAX).toJSNumber() / NANOSECONDS_PER_DAY);
 	    const dayAdjust = minAdjust * (epochNs.geq(0) ? -1 : 1);
 	    return {
 	      dayAdjust,
-	      epochNs: epochNs.add(dayAdjust * DAY_NANOS)
+	      epochNs: epochNs.add(dayAdjust * NANOSECONDS_PER_DAY)
 	    };
 	  }
 	  return {
@@ -16297,14 +16862,18 @@
 	    const calendar = GetSlot(temporalObj, CALENDAR);
 	    const mainCalendar = GetSlot(main, CAL_ID);
 	    if (calendar !== mainCalendar) {
-	      throw new RangeError$1("cannot format PlainYearMonth with calendar ".concat(calendar, " in locale with calendar ").concat(mainCalendar));
+	      throw new RangeError$1(`cannot format PlainYearMonth with calendar ${calendar} in locale with calendar ${mainCalendar}`);
 	    }
-	    const isoDateTime = CombineISODateAndTimeRecord(GetSlot(temporalObj, ISO_DATE), NoonTimeRecord());
+	    const isoDateTime = {
+	      isoDate: GetSlot(temporalObj, ISO_DATE),
+	      time: NoonTimeRecord()
+	    };
 	    const formatter = getSlotLazy(main, YM);
 	    if (!formatter) throw new TypeError$1('cannot format PlainYearMonth with only time options');
-	    const _getAdjustedEpochNano = getAdjustedEpochNanoseconds(isoDateTime),
-	      epochNs = _getAdjustedEpochNano.epochNs,
-	      dayAdjust = _getAdjustedEpochNano.dayAdjust;
+	    const {
+	      epochNs,
+	      dayAdjust
+	    } = getAdjustedEpochNanoseconds(isoDateTime);
 	    return {
 	      epochNs,
 	      formatter,
@@ -16315,9 +16884,12 @@
 	    const calendar = GetSlot(temporalObj, CALENDAR);
 	    const mainCalendar = GetSlot(main, CAL_ID);
 	    if (calendar !== mainCalendar) {
-	      throw new RangeError$1("cannot format PlainMonthDay with calendar ".concat(calendar, " in locale with calendar ").concat(mainCalendar));
+	      throw new RangeError$1(`cannot format PlainMonthDay with calendar ${calendar} in locale with calendar ${mainCalendar}`);
 	    }
-	    const isoDateTime = CombineISODateAndTimeRecord(GetSlot(temporalObj, ISO_DATE), NoonTimeRecord());
+	    const isoDateTime = {
+	      isoDate: GetSlot(temporalObj, ISO_DATE),
+	      time: NoonTimeRecord()
+	    };
 	    const formatter = getSlotLazy(main, MD);
 	    if (!formatter) throw new TypeError$1('cannot format PlainMonthDay with only time options');
 	    return {
@@ -16329,14 +16901,18 @@
 	    const calendar = GetSlot(temporalObj, CALENDAR);
 	    const mainCalendar = GetSlot(main, CAL_ID);
 	    if (calendar !== 'iso8601' && calendar !== mainCalendar) {
-	      throw new RangeError$1("cannot format PlainDate with calendar ".concat(calendar, " in locale with calendar ").concat(mainCalendar));
+	      throw new RangeError$1(`cannot format PlainDate with calendar ${calendar} in locale with calendar ${mainCalendar}`);
 	    }
-	    const isoDateTime = CombineISODateAndTimeRecord(GetSlot(temporalObj, ISO_DATE), NoonTimeRecord());
+	    const isoDateTime = {
+	      isoDate: GetSlot(temporalObj, ISO_DATE),
+	      time: NoonTimeRecord()
+	    };
 	    const formatter = getSlotLazy(main, DATE);
 	    if (!formatter) throw new TypeError$1('cannot format PlainDate with only time options');
-	    const _getAdjustedEpochNano2 = getAdjustedEpochNanoseconds(isoDateTime),
-	      epochNs = _getAdjustedEpochNano2.epochNs,
-	      dayAdjust = _getAdjustedEpochNano2.dayAdjust;
+	    const {
+	      epochNs,
+	      dayAdjust
+	    } = getAdjustedEpochNanoseconds(isoDateTime);
 	    return {
 	      epochNs,
 	      formatter,
@@ -16347,12 +16923,13 @@
 	    const calendar = GetSlot(temporalObj, CALENDAR);
 	    const mainCalendar = GetSlot(main, CAL_ID);
 	    if (calendar !== 'iso8601' && calendar !== mainCalendar) {
-	      throw new RangeError$1("cannot format PlainDateTime with calendar ".concat(calendar, " in locale with calendar ").concat(mainCalendar));
+	      throw new RangeError$1(`cannot format PlainDateTime with calendar ${calendar} in locale with calendar ${mainCalendar}`);
 	    }
 	    const isoDateTime = GetSlot(temporalObj, ISO_DATE_TIME);
-	    const _getAdjustedEpochNano3 = getAdjustedEpochNanoseconds(isoDateTime),
-	      epochNs = _getAdjustedEpochNano3.epochNs,
-	      dayAdjust = _getAdjustedEpochNano3.dayAdjust;
+	    const {
+	      epochNs,
+	      dayAdjust
+	    } = getAdjustedEpochNanoseconds(isoDateTime);
 	    return {
 	      epochNs,
 	      formatter: getSlotLazy(main, DATETIME),
@@ -16424,7 +17001,7 @@
 	      const iso = GetISOPartsFromEpoch(ns);
 	      const repr = ISODateTimeToString(iso, 'iso8601', 'auto', 'never') + 'Z';
 	      ObjectDefineProperty(this, '_repr_', {
-	        value: "".concat(this[SymbolToStringTag], " <").concat(repr, ">"),
+	        value: `${this[SymbolToStringTag]} <${repr}>`,
 	        writable: false,
 	        enumerable: false,
 	        configurable: false
@@ -16448,13 +17025,11 @@
 	    if (!IsTemporalInstant(this)) throw new TypeError$1('invalid receiver');
 	    return AddDurationToInstant('subtract', this, temporalDurationLike);
 	  }
-	  until(other) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  until(other, options = undefined) {
 	    if (!IsTemporalInstant(this)) throw new TypeError$1('invalid receiver');
 	    return DifferenceTemporalInstant('until', this, other, options);
 	  }
-	  since(other) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  since(other, options = undefined) {
 	    if (!IsTemporalInstant(this)) throw new TypeError$1('invalid receiver');
 	    return DifferenceTemporalInstant('since', this, other, options);
 	  }
@@ -16492,8 +17067,7 @@
 	    const two = GetSlot(other, EPOCHNANOSECONDS);
 	    return bigInt(one).equals(two);
 	  }
-	  toString() {
-	    let options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : undefined;
+	  toString(options = undefined) {
 	    if (!IsTemporalInstant(this)) throw new TypeError$1('invalid receiver');
 	    const resolvedOptions = GetOptionsObject(options);
 	    const digits = GetTemporalFractionalSecondDigitsOption(resolvedOptions);
@@ -16503,10 +17077,11 @@
 	    ValidateTemporalUnitValue(smallestUnit, 'time');
 	    if (smallestUnit === 'hour') throw new RangeError$1('smallestUnit must be a time unit other than "hour"');
 	    if (timeZone !== undefined) timeZone = ToTemporalTimeZoneIdentifier(timeZone);
-	    const _ES$ToSecondsStringPr = ToSecondsStringPrecisionRecord(smallestUnit, digits),
-	      precision = _ES$ToSecondsStringPr.precision,
-	      unit = _ES$ToSecondsStringPr.unit,
-	      increment = _ES$ToSecondsStringPr.increment;
+	    const {
+	      precision,
+	      unit,
+	      increment
+	    } = ToSecondsStringPrecisionRecord(smallestUnit, digits);
 	    const ns = GetSlot(this, EPOCHNANOSECONDS);
 	    const roundedNs = RoundTemporalInstant(ns, increment, unit, roundingMode);
 	    const roundedInstant = new Instant(roundedNs);
@@ -16516,9 +17091,7 @@
 	    if (!IsTemporalInstant(this)) throw new TypeError$1('invalid receiver');
 	    return TemporalInstantToString(this, undefined, 'auto');
 	  }
-	  toLocaleString() {
-	    let locales = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : undefined;
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  toLocaleString(locales = undefined, options = undefined) {
 	    if (!IsTemporalInstant(this)) throw new TypeError$1('invalid receiver');
 	    return new DateTimeFormat(locales, options).format(this);
 	  }
@@ -16557,19 +17130,14 @@
 	MakeIntrinsicClass(Instant, 'Temporal.Instant');
 
 	class PlainDate {
-	  constructor(isoYear, isoMonth, isoDay) {
-	    let calendar = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 'iso8601';
-	    const year = ToIntegerWithTruncation(isoYear);
-	    const month = ToIntegerWithTruncation(isoMonth);
-	    const day = ToIntegerWithTruncation(isoDay);
+	  constructor(isoYear, isoMonth, isoDay, calendar = 'iso8601') {
+	    const year = SnapToInteger(isoYear, 'truncate', 'isoYear');
+	    const month = SnapToInteger(isoMonth, 'truncate', 'isoMonth');
+	    const day = SnapToInteger(isoDay, 'truncate', 'isoDay');
 	    calendar = calendar === undefined ? 'iso8601' : RequireString(calendar);
 	    calendar = CanonicalizeCalendar(calendar);
-	    RejectISODate(year, month, day);
-	    CreateTemporalDateSlots(this, {
-	      year,
-	      month,
-	      day
-	    }, calendar);
+	    const isoDate = CreateISODateRecord(year, month, day);
+	    CreateTemporalDateSlots(this, isoDate, calendar);
 	  }
 	  get calendarId() {
 	    if (!IsTemporalDate(this)) throw new TypeError$1('invalid receiver');
@@ -16680,8 +17248,7 @@
 	      inLeapYear: true
 	    }).inLeapYear;
 	  }
-	  with(temporalDateLike) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  with(temporalDateLike, options = undefined) {
 	    if (!IsTemporalDate(this)) throw new TypeError$1('invalid receiver');
 	    if (Type$1(temporalDateLike) !== 'Object') {
 	      throw new TypeError$1('invalid argument');
@@ -16689,7 +17256,7 @@
 	    RejectTemporalLikeObject(temporalDateLike);
 	    const calendar = GetSlot(this, CALENDAR);
 	    let fields = ISODateToFields(calendar, GetSlot(this, ISO_DATE));
-	    const partialDate = PrepareCalendarFields(calendar, temporalDateLike, ['year', 'month', 'monthCode', 'day'], [], 'partial');
+	    const partialDate = PrepareCalendarFields(calendar, temporalDateLike, 'date-fields', 'no-non-calendar-fields', 'partial');
 	    fields = CalendarMergeFields(calendar, fields, partialDate);
 	    const overflow = GetTemporalOverflowOption(GetOptionsObject(options));
 	    const isoDate = CalendarDateFromFields(calendar, fields, overflow);
@@ -16700,33 +17267,30 @@
 	    calendar = ToTemporalCalendarIdentifier(calendar);
 	    // Don't reuse the same ISODate object, as it should start with a fresh
 	    // calendar cache
-	    const _GetSlot = GetSlot(this, ISO_DATE),
-	      year = _GetSlot.year,
-	      month = _GetSlot.month,
-	      day = _GetSlot.day;
+	    const {
+	      year,
+	      month,
+	      day
+	    } = GetSlot(this, ISO_DATE);
 	    return CreateTemporalDate({
 	      year,
 	      month,
 	      day
 	    }, calendar);
 	  }
-	  add(temporalDurationLike) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  add(temporalDurationLike, options = undefined) {
 	    if (!IsTemporalDate(this)) throw new TypeError$1('invalid receiver');
 	    return AddDurationToDate('add', this, temporalDurationLike, options);
 	  }
-	  subtract(temporalDurationLike) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  subtract(temporalDurationLike, options = undefined) {
 	    if (!IsTemporalDate(this)) throw new TypeError$1('invalid receiver');
 	    return AddDurationToDate('subtract', this, temporalDurationLike, options);
 	  }
-	  until(other) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  until(other, options = undefined) {
 	    if (!IsTemporalDate(this)) throw new TypeError$1('invalid receiver');
 	    return DifferenceTemporalPlainDate('until', this, other, options);
 	  }
-	  since(other) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  since(other, options = undefined) {
 	    if (!IsTemporalDate(this)) throw new TypeError$1('invalid receiver');
 	    return DifferenceTemporalPlainDate('since', this, other, options);
 	  }
@@ -16736,8 +17300,7 @@
 	    if (CompareISODate(GetSlot(this, ISO_DATE), GetSlot(other, ISO_DATE)) !== 0) return false;
 	    return CalendarEquals(GetSlot(this, CALENDAR), GetSlot(other, CALENDAR));
 	  }
-	  toString() {
-	    let options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : undefined;
+	  toString(options = undefined) {
 	    if (!IsTemporalDate(this)) throw new TypeError$1('invalid receiver');
 	    const resolvedOptions = GetOptionsObject(options);
 	    const showCalendar = GetTemporalShowCalendarNameOption(resolvedOptions);
@@ -16747,20 +17310,20 @@
 	    if (!IsTemporalDate(this)) throw new TypeError$1('invalid receiver');
 	    return TemporalDateToString(this);
 	  }
-	  toLocaleString() {
-	    let locales = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : undefined;
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  toLocaleString(locales = undefined, options = undefined) {
 	    if (!IsTemporalDate(this)) throw new TypeError$1('invalid receiver');
 	    return CreateDateTimeFormat(locales, options, 'date').format(this);
 	  }
 	  valueOf() {
 	    ValueOfThrows('PlainDate');
 	  }
-	  toPlainDateTime() {
-	    let temporalTime = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : undefined;
+	  toPlainDateTime(temporalTime = undefined) {
 	    if (!IsTemporalDate(this)) throw new TypeError$1('invalid receiver');
 	    const time = ToTimeRecordOrMidnight(temporalTime);
-	    const isoDateTime = CombineISODateAndTimeRecord(GetSlot(this, ISO_DATE), time);
+	    const isoDateTime = {
+	      isoDate: GetSlot(this, ISO_DATE),
+	      time
+	    };
 	    return CreateTemporalDateTime(isoDateTime, GetSlot(this, CALENDAR));
 	  }
 	  toZonedDateTime(item) {
@@ -16783,7 +17346,10 @@
 	      epochNs = GetStartOfDay(timeZone, isoDate);
 	    } else {
 	      temporalTime = ToTemporalTime(temporalTime);
-	      const isoDateTime = CombineISODateAndTimeRecord(isoDate, GetSlot(temporalTime, TIME));
+	      const isoDateTime = {
+	        isoDate,
+	        time: GetSlot(temporalTime, TIME)
+	      };
 	      epochNs = GetEpochNanosecondsFor(timeZone, isoDateTime, 'compatible');
 	    }
 	    return CreateTemporalZonedDateTime(epochNs, timeZone, GetSlot(this, CALENDAR));
@@ -16802,8 +17368,7 @@
 	    const isoDate = CalendarMonthDayFromFields(calendar, fields, 'constrain');
 	    return CreateTemporalMonthDay(isoDate, calendar);
 	  }
-	  static from(item) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  static from(item, options = undefined) {
 	    return ToTemporalDate(item, options);
 	  }
 	  static compare(one, two) {
@@ -16815,40 +17380,23 @@
 	MakeIntrinsicClass(PlainDate, 'Temporal.PlainDate');
 
 	class PlainDateTime {
-	  constructor(isoYear, isoMonth, isoDay) {
-	    let hour = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 0;
-	    let minute = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : 0;
-	    let second = arguments.length > 5 && arguments[5] !== undefined ? arguments[5] : 0;
-	    let millisecond = arguments.length > 6 && arguments[6] !== undefined ? arguments[6] : 0;
-	    let microsecond = arguments.length > 7 && arguments[7] !== undefined ? arguments[7] : 0;
-	    let nanosecond = arguments.length > 8 && arguments[8] !== undefined ? arguments[8] : 0;
-	    let calendar = arguments.length > 9 && arguments[9] !== undefined ? arguments[9] : 'iso8601';
-	    const year = ToIntegerWithTruncation(isoYear);
-	    const month = ToIntegerWithTruncation(isoMonth);
-	    const day = ToIntegerWithTruncation(isoDay);
-	    hour = ToIntegerWithTruncation(hour);
-	    minute = ToIntegerWithTruncation(minute);
-	    second = ToIntegerWithTruncation(second);
-	    millisecond = ToIntegerWithTruncation(millisecond);
-	    microsecond = ToIntegerWithTruncation(microsecond);
-	    nanosecond = ToIntegerWithTruncation(nanosecond);
+	  constructor(isoYear, isoMonth, isoDay, hour = 0, minute = 0, second = 0, millisecond = 0, microsecond = 0, nanosecond = 0, calendar = 'iso8601') {
+	    const year = SnapToInteger(isoYear, 'truncate', 'isoYear');
+	    const month = SnapToInteger(isoMonth, 'truncate', 'isoMonth');
+	    const day = SnapToInteger(isoDay, 'truncate', 'isoDay');
+	    hour = SnapToInteger(hour, 'truncate', 'hour');
+	    minute = SnapToInteger(minute, 'truncate', 'minute');
+	    second = SnapToInteger(second, 'truncate', 'second');
+	    millisecond = SnapToInteger(millisecond, 'truncate', 'millisecond');
+	    microsecond = SnapToInteger(microsecond, 'truncate', 'microsecond');
+	    nanosecond = SnapToInteger(nanosecond, 'truncate', 'nanosecond');
 	    calendar = RequireString(calendar);
 	    calendar = CanonicalizeCalendar(calendar);
-	    RejectDateTime(year, month, day, hour, minute, second, millisecond, microsecond, nanosecond);
+	    const isoDate = CreateISODateRecord(year, month, day);
+	    const time = CreateTimeRecord(hour, minute, second, millisecond, microsecond, nanosecond);
 	    CreateTemporalDateTimeSlots(this, {
-	      isoDate: {
-	        year,
-	        month,
-	        day
-	      },
-	      time: {
-	        hour,
-	        minute,
-	        second,
-	        millisecond,
-	        microsecond,
-	        nanosecond
-	      }
+	      isoDate,
+	      time
 	    }, calendar);
 	  }
 	  get calendarId() {
@@ -16984,8 +17532,7 @@
 	      inLeapYear: true
 	    }).inLeapYear;
 	  }
-	  with(temporalDateTimeLike) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  with(temporalDateTimeLike, options = undefined) {
 	    if (!IsTemporalDateTime(this)) throw new TypeError$1('invalid receiver');
 	    if (Type$1(temporalDateTimeLike) !== 'Object') {
 	      throw new TypeError$1('invalid argument');
@@ -16994,18 +17541,23 @@
 	    const calendar = GetSlot(this, CALENDAR);
 	    let fields = ISODateToFields(calendar, GetSlot(this, ISO_DATE_TIME).isoDate);
 	    const isoDateTime = GetSlot(this, ISO_DATE_TIME);
-	    fields = _objectSpread2(_objectSpread2({}, fields), isoDateTime.time);
-	    const partialDateTime = PrepareCalendarFields(calendar, temporalDateTimeLike, ['year', 'month', 'monthCode', 'day'], ['hour', 'minute', 'second', 'millisecond', 'microsecond', 'nanosecond'], 'partial');
+	    fields = {
+	      ...fields,
+	      ...isoDateTime.time
+	    };
+	    const partialDateTime = PrepareCalendarFields(calendar, temporalDateTimeLike, 'date-fields', 'time-fields', 'partial');
 	    fields = CalendarMergeFields(calendar, fields, partialDateTime);
 	    const overflow = GetTemporalOverflowOption(GetOptionsObject(options));
 	    const newDateTime = InterpretTemporalDateTimeFields(calendar, fields, overflow);
 	    return CreateTemporalDateTime(newDateTime, calendar);
 	  }
-	  withPlainTime() {
-	    let temporalTime = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : undefined;
+	  withPlainTime(temporalTime = undefined) {
 	    if (!IsTemporalDateTime(this)) throw new TypeError$1('invalid receiver');
 	    const time = ToTimeRecordOrMidnight(temporalTime);
-	    const isoDateTime = CombineISODateAndTimeRecord(GetSlot(this, ISO_DATE_TIME).isoDate, time);
+	    const isoDateTime = {
+	      isoDate: GetSlot(this, ISO_DATE_TIME).isoDate,
+	      time
+	    };
 	    return CreateTemporalDateTime(isoDateTime, GetSlot(this, CALENDAR));
 	  }
 	  withCalendar(calendar) {
@@ -17013,35 +17565,36 @@
 	    calendar = ToTemporalCalendarIdentifier(calendar);
 	    // Don't reuse the same ISODate object, as it should start with a fresh
 	    // calendar cache
-	    const _GetSlot = GetSlot(this, ISO_DATE_TIME),
-	      _GetSlot$isoDate = _GetSlot.isoDate,
-	      year = _GetSlot$isoDate.year,
-	      month = _GetSlot$isoDate.month,
-	      day = _GetSlot$isoDate.day,
-	      time = _GetSlot.time;
-	    return CreateTemporalDateTime(CombineISODateAndTimeRecord({
-	      year,
-	      month,
-	      day
-	    }, time), calendar);
+	    const {
+	      isoDate: {
+	        year,
+	        month,
+	        day
+	      },
+	      time
+	    } = GetSlot(this, ISO_DATE_TIME);
+	    return CreateTemporalDateTime({
+	      isoDate: {
+	        year,
+	        month,
+	        day
+	      },
+	      time
+	    }, calendar);
 	  }
-	  add(temporalDurationLike) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  add(temporalDurationLike, options = undefined) {
 	    if (!IsTemporalDateTime(this)) throw new TypeError$1('invalid receiver');
 	    return AddDurationToDateTime('add', this, temporalDurationLike, options);
 	  }
-	  subtract(temporalDurationLike) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  subtract(temporalDurationLike, options = undefined) {
 	    if (!IsTemporalDateTime(this)) throw new TypeError$1('invalid receiver');
 	    return AddDurationToDateTime('subtract', this, temporalDurationLike, options);
 	  }
-	  until(other) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  until(other, options = undefined) {
 	    if (!IsTemporalDateTime(this)) throw new TypeError$1('invalid receiver');
 	    return DifferenceTemporalPlainDateTime('until', this, other, options);
 	  }
-	  since(other) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  since(other, options = undefined) {
 	    if (!IsTemporalDateTime(this)) throw new TypeError$1('invalid receiver');
 	    return DifferenceTemporalPlainDateTime('since', this, other, options);
 	  }
@@ -17084,8 +17637,7 @@
 	    if (CompareISODateTime(GetSlot(this, ISO_DATE_TIME), GetSlot(other, ISO_DATE_TIME)) !== 0) return false;
 	    return CalendarEquals(GetSlot(this, CALENDAR), GetSlot(other, CALENDAR));
 	  }
-	  toString() {
-	    let options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : undefined;
+	  toString(options = undefined) {
 	    if (!IsTemporalDateTime(this)) throw new TypeError$1('invalid receiver');
 	    const resolvedOptions = GetOptionsObject(options);
 	    const showCalendar = GetTemporalShowCalendarNameOption(resolvedOptions);
@@ -17094,10 +17646,11 @@
 	    const smallestUnit = GetTemporalUnitValuedOption(resolvedOptions, 'smallestUnit');
 	    ValidateTemporalUnitValue(smallestUnit, 'time');
 	    if (smallestUnit === 'hour') throw new RangeError$1('smallestUnit must be a time unit other than "hour"');
-	    const _ES$ToSecondsStringPr = ToSecondsStringPrecisionRecord(smallestUnit, digits),
-	      precision = _ES$ToSecondsStringPr.precision,
-	      unit = _ES$ToSecondsStringPr.unit,
-	      increment = _ES$ToSecondsStringPr.increment;
+	    const {
+	      precision,
+	      unit,
+	      increment
+	    } = ToSecondsStringPrecisionRecord(smallestUnit, digits);
 	    const result = RoundISODateTime(GetSlot(this, ISO_DATE_TIME), increment, unit, roundingMode);
 	    RejectDateTimeRange(result);
 	    return ISODateTimeToString(result, GetSlot(this, CALENDAR), precision, showCalendar);
@@ -17106,17 +17659,14 @@
 	    if (!IsTemporalDateTime(this)) throw new TypeError$1('invalid receiver');
 	    return ISODateTimeToString(GetSlot(this, ISO_DATE_TIME), GetSlot(this, CALENDAR), 'auto');
 	  }
-	  toLocaleString() {
-	    let locales = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : undefined;
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  toLocaleString(locales = undefined, options = undefined) {
 	    if (!IsTemporalDateTime(this)) throw new TypeError$1('invalid receiver');
 	    return new DateTimeFormat(locales, options).format(this);
 	  }
 	  valueOf() {
 	    ValueOfThrows('PlainDateTime');
 	  }
-	  toZonedDateTime(temporalTimeZoneLike) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  toZonedDateTime(temporalTimeZoneLike, options = undefined) {
 	    if (!IsTemporalDateTime(this)) throw new TypeError$1('invalid receiver');
 	    const timeZone = ToTemporalTimeZoneIdentifier(temporalTimeZoneLike);
 	    const resolvedOptions = GetOptionsObject(options);
@@ -17132,8 +17682,7 @@
 	    if (!IsTemporalDateTime(this)) throw new TypeError$1('invalid receiver');
 	    return CreateTemporalTime(GetSlot(this, ISO_DATE_TIME).time);
 	  }
-	  static from(item) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  static from(item, options = undefined) {
 	    return ToTemporalDateTime(item, options);
 	  }
 	  static compare(one, two) {
@@ -17147,27 +17696,17 @@
 	/* global true */
 
 	class Duration {
-	  constructor() {
-	    let years = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 0;
-	    let months = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
-	    let weeks = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 0;
-	    let days = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 0;
-	    let hours = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : 0;
-	    let minutes = arguments.length > 5 && arguments[5] !== undefined ? arguments[5] : 0;
-	    let seconds = arguments.length > 6 && arguments[6] !== undefined ? arguments[6] : 0;
-	    let milliseconds = arguments.length > 7 && arguments[7] !== undefined ? arguments[7] : 0;
-	    let microseconds = arguments.length > 8 && arguments[8] !== undefined ? arguments[8] : 0;
-	    let nanoseconds = arguments.length > 9 && arguments[9] !== undefined ? arguments[9] : 0;
-	    years = ToIntegerIfIntegral(years);
-	    months = ToIntegerIfIntegral(months);
-	    weeks = ToIntegerIfIntegral(weeks);
-	    days = ToIntegerIfIntegral(days);
-	    hours = ToIntegerIfIntegral(hours);
-	    minutes = ToIntegerIfIntegral(minutes);
-	    seconds = ToIntegerIfIntegral(seconds);
-	    milliseconds = ToIntegerIfIntegral(milliseconds);
-	    microseconds = ToIntegerIfIntegral(microseconds);
-	    nanoseconds = ToIntegerIfIntegral(nanoseconds);
+	  constructor(years = 0, months = 0, weeks = 0, days = 0, hours = 0, minutes = 0, seconds = 0, milliseconds = 0, microseconds = 0, nanoseconds = 0) {
+	    years = SnapToInteger(years, 'reject', 'years');
+	    months = SnapToInteger(months, 'reject', 'months');
+	    weeks = SnapToInteger(weeks, 'reject', 'weeks');
+	    days = SnapToInteger(days, 'reject', 'days');
+	    hours = SnapToInteger(hours, 'reject', 'hours');
+	    minutes = SnapToInteger(minutes, 'reject', 'minutes');
+	    seconds = SnapToInteger(seconds, 'reject', 'seconds');
+	    milliseconds = SnapToInteger(milliseconds, 'reject', 'milliseconds');
+	    microseconds = SnapToInteger(microseconds, 'reject', 'microseconds');
+	    nanoseconds = SnapToInteger(nanoseconds, 'reject', 'nanoseconds');
 	    RejectDuration(years, months, weeks, days, hours, minutes, seconds, milliseconds, microseconds, nanoseconds);
 	    CreateSlots(this);
 	    SetSlot(this, YEARS, years);
@@ -17182,7 +17721,7 @@
 	    SetSlot(this, NANOSECONDS, nanoseconds);
 	    {
 	      ObjectDefineProperty(this, '_repr_', {
-	        value: "Temporal.Duration <".concat(TemporalDurationToString(this, 'auto'), ">"),
+	        value: `Temporal.Duration <${TemporalDurationToString(this, 'auto')}>`,
 	        writable: false,
 	        enumerable: false,
 	        configurable: false
@@ -17240,26 +17779,18 @@
 	  with(durationLike) {
 	    if (!IsTemporalDuration(this)) throw new TypeError$1('invalid receiver');
 	    const partialDuration = ToTemporalPartialDurationRecord(durationLike);
-	    const _partialDuration$year = partialDuration.years,
-	      years = _partialDuration$year === void 0 ? GetSlot(this, YEARS) : _partialDuration$year,
-	      _partialDuration$mont = partialDuration.months,
-	      months = _partialDuration$mont === void 0 ? GetSlot(this, MONTHS) : _partialDuration$mont,
-	      _partialDuration$week = partialDuration.weeks,
-	      weeks = _partialDuration$week === void 0 ? GetSlot(this, WEEKS) : _partialDuration$week,
-	      _partialDuration$days = partialDuration.days,
-	      days = _partialDuration$days === void 0 ? GetSlot(this, DAYS) : _partialDuration$days,
-	      _partialDuration$hour = partialDuration.hours,
-	      hours = _partialDuration$hour === void 0 ? GetSlot(this, HOURS) : _partialDuration$hour,
-	      _partialDuration$minu = partialDuration.minutes,
-	      minutes = _partialDuration$minu === void 0 ? GetSlot(this, MINUTES) : _partialDuration$minu,
-	      _partialDuration$seco = partialDuration.seconds,
-	      seconds = _partialDuration$seco === void 0 ? GetSlot(this, SECONDS) : _partialDuration$seco,
-	      _partialDuration$mill = partialDuration.milliseconds,
-	      milliseconds = _partialDuration$mill === void 0 ? GetSlot(this, MILLISECONDS) : _partialDuration$mill,
-	      _partialDuration$micr = partialDuration.microseconds,
-	      microseconds = _partialDuration$micr === void 0 ? GetSlot(this, MICROSECONDS) : _partialDuration$micr,
-	      _partialDuration$nano = partialDuration.nanoseconds,
-	      nanoseconds = _partialDuration$nano === void 0 ? GetSlot(this, NANOSECONDS) : _partialDuration$nano;
+	    const {
+	      years = GetSlot(this, YEARS),
+	      months = GetSlot(this, MONTHS),
+	      weeks = GetSlot(this, WEEKS),
+	      days = GetSlot(this, DAYS),
+	      hours = GetSlot(this, HOURS),
+	      minutes = GetSlot(this, MINUTES),
+	      seconds = GetSlot(this, SECONDS),
+	      milliseconds = GetSlot(this, MILLISECONDS),
+	      microseconds = GetSlot(this, MICROSECONDS),
+	      nanoseconds = GetSlot(this, NANOSECONDS)
+	    } = partialDuration;
 	    return new Duration(years, months, weeks, days, hours, minutes, seconds, milliseconds, microseconds, nanoseconds);
 	  }
 	  negated() {
@@ -17290,9 +17821,10 @@
 	      roundTo = GetOptionsObject(roundTo);
 	    }
 	    let largestUnit = GetTemporalUnitValuedOption(roundTo, 'largestUnit');
-	    let _ES$GetTemporalRelati = GetTemporalRelativeToOption(roundTo),
-	      plainRelativeTo = _ES$GetTemporalRelati.plainRelativeTo,
-	      zonedRelativeTo = _ES$GetTemporalRelati.zonedRelativeTo;
+	    let {
+	      plainRelativeTo,
+	      zonedRelativeTo
+	    } = GetTemporalRelativeToOption(roundTo);
 	    const roundingIncrement = GetRoundingIncrementOption(roundTo);
 	    const roundingMode = GetRoundingModeOption(roundTo, 'halfExpand');
 	    let smallestUnit = GetTemporalUnitValuedOption(roundTo, 'smallestUnit');
@@ -17313,7 +17845,7 @@
 	      throw new RangeError$1('at least one of smallestUnit or largestUnit is required');
 	    }
 	    if (LargerOfTwoTemporalUnits(largestUnit, smallestUnit) !== largestUnit) {
-	      throw new RangeError$1("largestUnit ".concat(largestUnit, " cannot be smaller than smallestUnit ").concat(smallestUnit));
+	      throw new RangeError$1(`largestUnit ${largestUnit} cannot be smaller than smallestUnit ${smallestUnit}`);
 	    }
 	    const maximumIncrements = {
 	      hour: 24,
@@ -17325,7 +17857,7 @@
 	    };
 	    const maximum = maximumIncrements[smallestUnit];
 	    if (maximum !== undefined) ValidateTemporalRoundingIncrement(roundingIncrement, maximum, false);
-	    if (roundingIncrement > 1 && TemporalUnitCategory(smallestUnit) === 'date' && largestUnit !== smallestUnit) {
+	    if (roundingIncrement > 1 && IsDateUnit(smallestUnit) && largestUnit !== smallestUnit) {
 	      throw new RangeError$1('For calendar units with roundingIncrement > 1, use largestUnit = smallestUnit');
 	    }
 	    if (zonedRelativeTo) {
@@ -17335,7 +17867,7 @@
 	      const relativeEpochNs = GetSlot(zonedRelativeTo, EPOCHNANOSECONDS);
 	      const targetEpochNs = AddZonedDateTime(relativeEpochNs, timeZone, calendar, duration);
 	      duration = DifferenceZonedDateTimeWithRounding(relativeEpochNs, targetEpochNs, timeZone, calendar, largestUnit, roundingIncrement, smallestUnit, roundingMode);
-	      if (TemporalUnitCategory(largestUnit) === 'date') largestUnit = 'hour';
+	      if (IsDateUnit(largestUnit)) largestUnit = 'hour';
 	      return TemporalDurationFromInternal(duration, largestUnit);
 	    }
 	    if (plainRelativeTo) {
@@ -17347,18 +17879,24 @@
 	      const calendar = GetSlot(plainRelativeTo, CALENDAR);
 	      const dateDuration = AdjustDateDurationRecord(duration.date, targetTime.deltaDays);
 	      const targetDate = CalendarDateAdd(calendar, isoRelativeToDate, dateDuration, 'constrain');
-	      const isoDateTime = CombineISODateAndTimeRecord(isoRelativeToDate, MidnightTimeRecord());
-	      const targetDateTime = CombineISODateAndTimeRecord(targetDate, targetTime);
+	      const isoDateTime = {
+	        isoDate: isoRelativeToDate,
+	        time: MidnightTimeRecord()
+	      };
+	      const targetDateTime = {
+	        isoDate: targetDate,
+	        time: targetTime
+	      };
 	      duration = DifferencePlainDateTimeWithRounding(isoDateTime, targetDateTime, calendar, largestUnit, roundingIncrement, smallestUnit, roundingMode);
 	      return TemporalDurationFromInternal(duration, largestUnit);
 	    }
 
 	    // No reference date to calculate difference relative to
 	    if (IsCalendarUnit(existingLargestUnit)) {
-	      throw new RangeError$1("a starting point is required for ".concat(existingLargestUnit, "s balancing"));
+	      throw new RangeError$1(`a starting point is required for ${existingLargestUnit}s balancing`);
 	    }
 	    if (IsCalendarUnit(largestUnit)) {
-	      throw new RangeError$1("a starting point is required for ".concat(largestUnit, "s balancing"));
+	      throw new RangeError$1(`a starting point is required for ${largestUnit}s balancing`);
 	    }
 	    assert(!IsCalendarUnit(smallestUnit), 'smallestUnit was larger than largestUnit');
 	    let internalDuration = ToInternalDurationRecordWith24HourDays(this);
@@ -17366,10 +17904,10 @@
 	      // Round in nanosecond (bigInt) space to avoid floating-point
 	      // precision loss when the sub-day remainder is tiny relative to
 	      // the number of days.
-	      const DAY_NANOS = 86400 * 1e9;
 	      const rounded = RoundTimeDuration(internalDuration.time, roundingIncrement, 'day', roundingMode);
-	      const _rounded$divmod = rounded.divmod(DAY_NANOS),
-	        days = _rounded$divmod.quotient;
+	      const {
+	        quotient: days
+	      } = rounded.divmod(NANOSECONDS_PER_DAY);
 	      const dateDuration = {
 	        years: 0,
 	        months: 0,
@@ -17393,9 +17931,10 @@
 	    } else {
 	      totalOf = GetOptionsObject(totalOf);
 	    }
-	    let _ES$GetTemporalRelati2 = GetTemporalRelativeToOption(totalOf),
-	      plainRelativeTo = _ES$GetTemporalRelati2.plainRelativeTo,
-	      zonedRelativeTo = _ES$GetTemporalRelati2.zonedRelativeTo;
+	    let {
+	      plainRelativeTo,
+	      zonedRelativeTo
+	    } = GetTemporalRelativeToOption(totalOf);
 	    const unit = GetTemporalUnitValuedOption(totalOf, 'unit', REQUIRED);
 	    ValidateTemporalUnitValue(unit, 'datetime');
 	    if (zonedRelativeTo) {
@@ -17415,24 +17954,29 @@
 	      const calendar = GetSlot(plainRelativeTo, CALENDAR);
 	      const dateDuration = AdjustDateDurationRecord(duration.date, targetTime.deltaDays);
 	      const targetDate = CalendarDateAdd(calendar, isoRelativeToDate, dateDuration, 'constrain');
-	      const isoDateTime = CombineISODateAndTimeRecord(isoRelativeToDate, MidnightTimeRecord());
-	      const targetDateTime = CombineISODateAndTimeRecord(targetDate, targetTime);
+	      const isoDateTime = {
+	        isoDate: isoRelativeToDate,
+	        time: MidnightTimeRecord()
+	      };
+	      const targetDateTime = {
+	        isoDate: targetDate,
+	        time: targetTime
+	      };
 	      return DifferencePlainDateTimeWithTotal(isoDateTime, targetDateTime, calendar, unit);
 	    }
 
 	    // No reference date to calculate difference relative to
 	    const largestUnit = DefaultTemporalLargestUnit(this);
 	    if (IsCalendarUnit(largestUnit)) {
-	      throw new RangeError$1("a starting point is required for ".concat(largestUnit, "s total"));
+	      throw new RangeError$1(`a starting point is required for ${largestUnit}s total`);
 	    }
 	    if (IsCalendarUnit(unit)) {
-	      throw new RangeError$1("a starting point is required for ".concat(unit, "s total"));
+	      throw new RangeError$1(`a starting point is required for ${unit}s total`);
 	    }
 	    const duration = ToInternalDurationRecordWith24HourDays(this);
 	    return TotalTimeDuration(duration.time, unit);
 	  }
-	  toString() {
-	    let options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : undefined;
+	  toString(options = undefined) {
 	    if (!IsTemporalDuration(this)) throw new TypeError$1('invalid receiver');
 	    const resolvedOptions = GetOptionsObject(options);
 	    const digits = GetTemporalFractionalSecondDigitsOption(resolvedOptions);
@@ -17442,10 +17986,11 @@
 	    if (smallestUnit === 'hour' || smallestUnit === 'minute') {
 	      throw new RangeError$1('smallestUnit must be a time unit other than "hours" or "minutes"');
 	    }
-	    const _ES$ToSecondsStringPr = ToSecondsStringPrecisionRecord(smallestUnit, digits),
-	      precision = _ES$ToSecondsStringPr.precision,
-	      unit = _ES$ToSecondsStringPr.unit,
-	      increment = _ES$ToSecondsStringPr.increment;
+	    const {
+	      precision,
+	      unit,
+	      increment
+	    } = ToSecondsStringPrecisionRecord(smallestUnit, digits);
 	    if (unit === 'nanosecond' && increment === 1) return TemporalDurationToString(this, precision);
 	    const largestUnit = DefaultTemporalLargestUnit(this);
 	    let internalDuration = ToInternalDurationRecord(this);
@@ -17458,9 +18003,7 @@
 	    if (!IsTemporalDuration(this)) throw new TypeError$1('invalid receiver');
 	    return TemporalDurationToString(this, 'auto');
 	  }
-	  toLocaleString() {
-	    let locales = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : undefined;
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  toLocaleString(locales = undefined, options = undefined) {
 	    if (!IsTemporalDuration(this)) throw new TypeError$1('invalid receiver');
 	    if (typeof IntlDurationFormat === 'function') {
 	      const formatter = new IntlDurationFormat(locales, options);
@@ -17475,14 +18018,14 @@
 	  static from(item) {
 	    return ToTemporalDuration(item);
 	  }
-	  static compare(one, two) {
-	    let options = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : undefined;
+	  static compare(one, two, options = undefined) {
 	    one = ToTemporalDuration(one);
 	    two = ToTemporalDuration(two);
 	    const resolvedOptions = GetOptionsObject(options);
-	    const _ES$GetTemporalRelati3 = GetTemporalRelativeToOption(resolvedOptions),
-	      plainRelativeTo = _ES$GetTemporalRelati3.plainRelativeTo,
-	      zonedRelativeTo = _ES$GetTemporalRelati3.zonedRelativeTo;
+	    const {
+	      plainRelativeTo,
+	      zonedRelativeTo
+	    } = GetTemporalRelativeToOption(resolvedOptions);
 	    if (GetSlot(one, YEARS) === GetSlot(two, YEARS) && GetSlot(one, MONTHS) === GetSlot(two, MONTHS) && GetSlot(one, WEEKS) === GetSlot(two, WEEKS) && GetSlot(one, DAYS) === GetSlot(two, DAYS) && GetSlot(one, HOURS) === GetSlot(two, HOURS) && GetSlot(one, MINUTES) === GetSlot(two, MINUTES) && GetSlot(one, SECONDS) === GetSlot(two, SECONDS) && GetSlot(one, MILLISECONDS) === GetSlot(two, MILLISECONDS) && GetSlot(one, MICROSECONDS) === GetSlot(two, MICROSECONDS) && GetSlot(one, NANOSECONDS) === GetSlot(two, NANOSECONDS)) {
 	      return 0;
 	    }
@@ -17490,7 +18033,7 @@
 	    const largestUnit2 = DefaultTemporalLargestUnit(two);
 	    const duration1 = ToInternalDurationRecord(one);
 	    const duration2 = ToInternalDurationRecord(two);
-	    if (zonedRelativeTo && (TemporalUnitCategory(largestUnit1) === 'date' || TemporalUnitCategory(largestUnit2) === 'date')) {
+	    if (zonedRelativeTo && (IsDateUnit(largestUnit1) || IsDateUnit(largestUnit2))) {
 	      const timeZone = GetSlot(zonedRelativeTo, TIME_ZONE);
 	      const calendar = GetSlot(zonedRelativeTo, CALENDAR);
 	      const epochNs = GetSlot(zonedRelativeTo, EPOCHNANOSECONDS);
@@ -17515,20 +18058,14 @@
 	MakeIntrinsicClass(Duration, 'Temporal.Duration');
 
 	class PlainMonthDay {
-	  constructor(isoMonth, isoDay) {
-	    let calendar = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 'iso8601';
-	    let referenceISOYear = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 1972;
-	    const month = ToIntegerWithTruncation(isoMonth);
-	    const day = ToIntegerWithTruncation(isoDay);
+	  constructor(isoMonth, isoDay, calendar = 'iso8601', referenceISOYear = 1972) {
+	    const month = SnapToInteger(isoMonth, 'truncate', 'isoMonth');
+	    const day = SnapToInteger(isoDay, 'truncate', 'isoDay');
 	    calendar = RequireString(calendar);
 	    calendar = CanonicalizeCalendar(calendar);
-	    const year = ToIntegerWithTruncation(referenceISOYear);
-	    RejectISODate(year, month, day);
-	    CreateTemporalMonthDaySlots(this, {
-	      year,
-	      month,
-	      day
-	    }, calendar);
+	    const year = SnapToInteger(referenceISOYear, 'truncate', 'referenceISOYear');
+	    const isoDate = CreateISODateRecord(year, month, day);
+	    CreateTemporalMonthDaySlots(this, isoDate, calendar);
 	  }
 	  get monthCode() {
 	    if (!IsTemporalMonthDay(this)) throw new TypeError$1('invalid receiver');
@@ -17548,8 +18085,7 @@
 	    if (!IsTemporalMonthDay(this)) throw new TypeError$1('invalid receiver');
 	    return GetSlot(this, CALENDAR);
 	  }
-	  with(temporalMonthDayLike) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  with(temporalMonthDayLike, options = undefined) {
 	    if (!IsTemporalMonthDay(this)) throw new TypeError$1('invalid receiver');
 	    if (Type$1(temporalMonthDayLike) !== 'Object') {
 	      throw new TypeError$1('invalid argument');
@@ -17557,7 +18093,7 @@
 	    RejectTemporalLikeObject(temporalMonthDayLike);
 	    const calendar = GetSlot(this, CALENDAR);
 	    let fields = ISODateToFields(calendar, GetSlot(this, ISO_DATE), 'month-day');
-	    const partialMonthDay = PrepareCalendarFields(calendar, temporalMonthDayLike, ['year', 'month', 'monthCode', 'day'], [], 'partial');
+	    const partialMonthDay = PrepareCalendarFields(calendar, temporalMonthDayLike, 'date-fields', 'no-non-calendar-fields', 'partial');
 	    fields = CalendarMergeFields(calendar, fields, partialMonthDay);
 	    const overflow = GetTemporalOverflowOption(GetOptionsObject(options));
 	    const isoDate = CalendarMonthDayFromFields(calendar, fields, overflow);
@@ -17569,8 +18105,7 @@
 	    if (CompareISODate(GetSlot(this, ISO_DATE), GetSlot(other, ISO_DATE)) !== 0) return false;
 	    return CalendarEquals(GetSlot(this, CALENDAR), GetSlot(other, CALENDAR));
 	  }
-	  toString() {
-	    let options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : undefined;
+	  toString(options = undefined) {
 	    if (!IsTemporalMonthDay(this)) throw new TypeError$1('invalid receiver');
 	    const resolvedOptions = GetOptionsObject(options);
 	    const showCalendar = GetTemporalShowCalendarNameOption(resolvedOptions);
@@ -17580,9 +18115,7 @@
 	    if (!IsTemporalMonthDay(this)) throw new TypeError$1('invalid receiver');
 	    return TemporalMonthDayToString(this);
 	  }
-	  toLocaleString() {
-	    let locales = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : undefined;
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  toLocaleString(locales = undefined, options = undefined) {
 	    if (!IsTemporalMonthDay(this)) throw new TypeError$1('invalid receiver');
 	    return CreateDateTimeFormat(locales, options, 'date').format(this);
 	  }
@@ -17594,13 +18127,12 @@
 	    if (Type$1(item) !== 'Object') throw new TypeError$1('argument should be an object');
 	    const calendar = GetSlot(this, CALENDAR);
 	    const fields = ISODateToFields(calendar, GetSlot(this, ISO_DATE), 'month-day');
-	    const inputFields = PrepareCalendarFields(calendar, item, ['year'], [], []);
+	    const inputFields = PrepareCalendarFields(calendar, item, 'only-year', 'no-non-calendar-fields', 'no-required-fields');
 	    let mergedFields = CalendarMergeFields(calendar, fields, inputFields);
 	    const isoDate = CalendarDateFromFields(calendar, mergedFields, 'constrain');
 	    return CreateTemporalDate(isoDate, calendar);
 	  }
-	  static from(item) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  static from(item, options = undefined) {
 	    return ToTemporalMonthDay(item, options);
 	  }
 	}
@@ -17613,25 +18145,21 @@
 	  const Instant = GetIntrinsic('%Temporal.Instant%');
 	  return new Instant(SystemUTCEpochNanoSeconds());
 	};
-	const plainDateTimeISO = function () {
-	  let temporalTimeZoneLike = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : DefaultTimeZone();
+	const plainDateTimeISO = (temporalTimeZoneLike = DefaultTimeZone()) => {
 	  const timeZone = ToTemporalTimeZoneIdentifier(temporalTimeZoneLike);
 	  const isoDateTime = SystemDateTime(timeZone);
 	  return CreateTemporalDateTime(isoDateTime, 'iso8601');
 	};
-	const zonedDateTimeISO = function () {
-	  let temporalTimeZoneLike = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : DefaultTimeZone();
+	const zonedDateTimeISO = (temporalTimeZoneLike = DefaultTimeZone()) => {
 	  const timeZone = ToTemporalTimeZoneIdentifier(temporalTimeZoneLike);
 	  return CreateTemporalZonedDateTime(SystemUTCEpochNanoSeconds(), timeZone, 'iso8601');
 	};
-	const plainDateISO = function () {
-	  let temporalTimeZoneLike = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : DefaultTimeZone();
+	const plainDateISO = (temporalTimeZoneLike = DefaultTimeZone()) => {
 	  const timeZone = ToTemporalTimeZoneIdentifier(temporalTimeZoneLike);
 	  const isoDateTime = SystemDateTime(timeZone);
 	  return CreateTemporalDate(isoDateTime.isoDate, 'iso8601');
 	};
-	const plainTimeISO = function () {
-	  let temporalTimeZoneLike = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : DefaultTimeZone();
+	const plainTimeISO = (temporalTimeZoneLike = DefaultTimeZone()) => {
 	  const timeZone = ToTemporalTimeZoneIdentifier(temporalTimeZoneLike);
 	  const isoDateTime = SystemDateTime(timeZone);
 	  return CreateTemporalTime(isoDateTime.time);
@@ -17655,28 +18183,14 @@
 	});
 
 	class PlainTime {
-	  constructor() {
-	    let isoHour = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 0;
-	    let isoMinute = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
-	    let isoSecond = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 0;
-	    let isoMillisecond = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 0;
-	    let isoMicrosecond = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : 0;
-	    let isoNanosecond = arguments.length > 5 && arguments[5] !== undefined ? arguments[5] : 0;
-	    const hour = ToIntegerWithTruncation(isoHour);
-	    const minute = ToIntegerWithTruncation(isoMinute);
-	    const second = ToIntegerWithTruncation(isoSecond);
-	    const millisecond = ToIntegerWithTruncation(isoMillisecond);
-	    const microsecond = ToIntegerWithTruncation(isoMicrosecond);
-	    const nanosecond = ToIntegerWithTruncation(isoNanosecond);
-	    RejectTime(hour, minute, second, millisecond, microsecond, nanosecond);
-	    const time = {
-	      hour,
-	      minute,
-	      second,
-	      millisecond,
-	      microsecond,
-	      nanosecond
-	    };
+	  constructor(isoHour = 0, isoMinute = 0, isoSecond = 0, isoMillisecond = 0, isoMicrosecond = 0, isoNanosecond = 0) {
+	    const hour = SnapToInteger(isoHour, 'truncate', 'hour');
+	    const minute = SnapToInteger(isoMinute, 'truncate', 'minute');
+	    const second = SnapToInteger(isoSecond, 'truncate', 'second');
+	    const millisecond = SnapToInteger(isoMillisecond, 'truncate', 'millisecond');
+	    const microsecond = SnapToInteger(isoMicrosecond, 'truncate', 'microsecond');
+	    const nanosecond = SnapToInteger(isoNanosecond, 'truncate', 'nanosecond');
+	    const time = CreateTimeRecord(hour, minute, second, millisecond, microsecond, nanosecond);
 	    CreateTemporalTimeSlots(this, time);
 	  }
 	  get hour() {
@@ -17703,8 +18217,7 @@
 	    if (!IsTemporalTime(this)) throw new TypeError$1('invalid receiver');
 	    return GetSlot(this, TIME).nanosecond;
 	  }
-	  with(temporalTimeLike) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  with(temporalTimeLike, options = undefined) {
 	    if (!IsTemporalTime(this)) throw new TypeError$1('invalid receiver');
 	    if (Type$1(temporalTimeLike) !== 'Object') {
 	      throw new TypeError$1('invalid argument');
@@ -17712,21 +18225,23 @@
 	    RejectTemporalLikeObject(temporalTimeLike);
 	    const partialTime = ToTemporalTimeRecord(temporalTimeLike, 'partial');
 	    const fields = ToTemporalTimeRecord(this);
-	    let _ObjectAssign = ObjectAssign(fields, partialTime),
-	      hour = _ObjectAssign.hour,
-	      minute = _ObjectAssign.minute,
-	      second = _ObjectAssign.second,
-	      millisecond = _ObjectAssign.millisecond,
-	      microsecond = _ObjectAssign.microsecond,
-	      nanosecond = _ObjectAssign.nanosecond;
+	    let {
+	      hour,
+	      minute,
+	      second,
+	      millisecond,
+	      microsecond,
+	      nanosecond
+	    } = ObjectAssign(fields, partialTime);
 	    const overflow = GetTemporalOverflowOption(GetOptionsObject(options));
-	    var _ES$RegulateTime = RegulateTime(hour, minute, second, millisecond, microsecond, nanosecond, overflow);
-	    hour = _ES$RegulateTime.hour;
-	    minute = _ES$RegulateTime.minute;
-	    second = _ES$RegulateTime.second;
-	    millisecond = _ES$RegulateTime.millisecond;
-	    microsecond = _ES$RegulateTime.microsecond;
-	    nanosecond = _ES$RegulateTime.nanosecond;
+	    ({
+	      hour,
+	      minute,
+	      second,
+	      millisecond,
+	      microsecond,
+	      nanosecond
+	    } = RegulateTime(hour, minute, second, millisecond, microsecond, nanosecond, overflow));
 	    return new PlainTime(hour, minute, second, millisecond, microsecond, nanosecond);
 	  }
 	  add(temporalDurationLike) {
@@ -17737,13 +18252,11 @@
 	    if (!IsTemporalTime(this)) throw new TypeError$1('invalid receiver');
 	    return AddDurationToTime('subtract', this, temporalDurationLike);
 	  }
-	  until(other) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  until(other, options = undefined) {
 	    if (!IsTemporalTime(this)) throw new TypeError$1('invalid receiver');
 	    return DifferenceTemporalPlainTime('until', this, other, options);
 	  }
-	  since(other) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  since(other, options = undefined) {
 	    if (!IsTemporalTime(this)) throw new TypeError$1('invalid receiver');
 	    return DifferenceTemporalPlainTime('since', this, other, options);
 	  }
@@ -17778,8 +18291,7 @@
 	    other = ToTemporalTime(other);
 	    return CompareTimeRecord(GetSlot(this, TIME), GetSlot(other, TIME)) === 0;
 	  }
-	  toString() {
-	    let options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : undefined;
+	  toString(options = undefined) {
 	    if (!IsTemporalTime(this)) throw new TypeError$1('invalid receiver');
 	    const resolvedOptions = GetOptionsObject(options);
 	    const digits = GetTemporalFractionalSecondDigitsOption(resolvedOptions);
@@ -17787,10 +18299,11 @@
 	    const smallestUnit = GetTemporalUnitValuedOption(resolvedOptions, 'smallestUnit');
 	    ValidateTemporalUnitValue(smallestUnit, 'time');
 	    if (smallestUnit === 'hour') throw new RangeError$1('smallestUnit must be a time unit other than "hour"');
-	    const _ES$ToSecondsStringPr = ToSecondsStringPrecisionRecord(smallestUnit, digits),
-	      precision = _ES$ToSecondsStringPr.precision,
-	      unit = _ES$ToSecondsStringPr.unit,
-	      increment = _ES$ToSecondsStringPr.increment;
+	    const {
+	      precision,
+	      unit,
+	      increment
+	    } = ToSecondsStringPrecisionRecord(smallestUnit, digits);
 	    const time = RoundTime(GetSlot(this, TIME), increment, unit, roundingMode);
 	    return TimeRecordToString(time, precision);
 	  }
@@ -17798,17 +18311,14 @@
 	    if (!IsTemporalTime(this)) throw new TypeError$1('invalid receiver');
 	    return TimeRecordToString(GetSlot(this, TIME), 'auto');
 	  }
-	  toLocaleString() {
-	    let locales = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : undefined;
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  toLocaleString(locales = undefined, options = undefined) {
 	    if (!IsTemporalTime(this)) throw new TypeError$1('invalid receiver');
 	    return CreateDateTimeFormat(locales, options, 'time').format(this);
 	  }
 	  valueOf() {
 	    ValueOfThrows('PlainTime');
 	  }
-	  static from(item) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  static from(item, options = undefined) {
 	    return ToTemporalTime(item, options);
 	  }
 	  static compare(one, two) {
@@ -17820,20 +18330,14 @@
 	MakeIntrinsicClass(PlainTime, 'Temporal.PlainTime');
 
 	class PlainYearMonth {
-	  constructor(isoYear, isoMonth) {
-	    let calendar = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 'iso8601';
-	    let referenceISODay = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 1;
-	    const year = ToIntegerWithTruncation(isoYear);
-	    const month = ToIntegerWithTruncation(isoMonth);
+	  constructor(isoYear, isoMonth, calendar = 'iso8601', referenceISODay = 1) {
+	    const year = SnapToInteger(isoYear, 'truncate', 'isoYear');
+	    const month = SnapToInteger(isoMonth, 'truncate', 'isoMonth');
 	    calendar = RequireString(calendar);
 	    calendar = CanonicalizeCalendar(calendar);
-	    const day = ToIntegerWithTruncation(referenceISODay);
-	    RejectISODate(year, month, day);
-	    CreateTemporalYearMonthSlots(this, {
-	      year,
-	      month,
-	      day
-	    }, calendar);
+	    const day = SnapToInteger(referenceISODay, 'truncate', 'referenceISODay');
+	    const isoDate = CreateISODateRecord(year, month, day);
+	    CreateTemporalYearMonthSlots(this, isoDate, calendar);
 	  }
 	  get year() {
 	    if (!IsTemporalYearMonth(this)) throw new TypeError$1('invalid receiver');
@@ -17902,8 +18406,7 @@
 	      inLeapYear: true
 	    }).inLeapYear;
 	  }
-	  with(temporalYearMonthLike) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  with(temporalYearMonthLike, options = undefined) {
 	    if (!IsTemporalYearMonth(this)) throw new TypeError$1('invalid receiver');
 	    if (Type$1(temporalYearMonthLike) !== 'Object') {
 	      throw new TypeError$1('invalid argument');
@@ -17911,29 +18414,25 @@
 	    RejectTemporalLikeObject(temporalYearMonthLike);
 	    const calendar = GetSlot(this, CALENDAR);
 	    let fields = ISODateToFields(calendar, GetSlot(this, ISO_DATE), 'year-month');
-	    const partialYearMonth = PrepareCalendarFields(calendar, temporalYearMonthLike, ['year', 'month', 'monthCode'], [], 'partial');
+	    const partialYearMonth = PrepareCalendarFields(calendar, temporalYearMonthLike, 'year-month-fields', 'no-non-calendar-fields', 'partial');
 	    fields = CalendarMergeFields(calendar, fields, partialYearMonth);
 	    const overflow = GetTemporalOverflowOption(GetOptionsObject(options));
 	    const isoDate = CalendarYearMonthFromFields(calendar, fields, overflow);
 	    return CreateTemporalYearMonth(isoDate, calendar);
 	  }
-	  add(temporalDurationLike) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  add(temporalDurationLike, options = undefined) {
 	    if (!IsTemporalYearMonth(this)) throw new TypeError$1('invalid receiver');
 	    return AddDurationToYearMonth('add', this, temporalDurationLike, options);
 	  }
-	  subtract(temporalDurationLike) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  subtract(temporalDurationLike, options = undefined) {
 	    if (!IsTemporalYearMonth(this)) throw new TypeError$1('invalid receiver');
 	    return AddDurationToYearMonth('subtract', this, temporalDurationLike, options);
 	  }
-	  until(other) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  until(other, options = undefined) {
 	    if (!IsTemporalYearMonth(this)) throw new TypeError$1('invalid receiver');
 	    return DifferenceTemporalPlainYearMonth('until', this, other, options);
 	  }
-	  since(other) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  since(other, options = undefined) {
 	    if (!IsTemporalYearMonth(this)) throw new TypeError$1('invalid receiver');
 	    return DifferenceTemporalPlainYearMonth('since', this, other, options);
 	  }
@@ -17943,8 +18442,7 @@
 	    if (CompareISODate(GetSlot(this, ISO_DATE), GetSlot(other, ISO_DATE)) !== 0) return false;
 	    return CalendarEquals(GetSlot(this, CALENDAR), GetSlot(other, CALENDAR));
 	  }
-	  toString() {
-	    let options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : undefined;
+	  toString(options = undefined) {
 	    if (!IsTemporalYearMonth(this)) throw new TypeError$1('invalid receiver');
 	    const resolvedOptions = GetOptionsObject(options);
 	    const showCalendar = GetTemporalShowCalendarNameOption(resolvedOptions);
@@ -17954,9 +18452,7 @@
 	    if (!IsTemporalYearMonth(this)) throw new TypeError$1('invalid receiver');
 	    return TemporalYearMonthToString(this);
 	  }
-	  toLocaleString() {
-	    let locales = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : undefined;
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  toLocaleString(locales = undefined, options = undefined) {
 	    if (!IsTemporalYearMonth(this)) throw new TypeError$1('invalid receiver');
 	    return CreateDateTimeFormat(locales, options, 'date').format(this);
 	  }
@@ -17968,13 +18464,12 @@
 	    if (Type$1(item) !== 'Object') throw new TypeError$1('argument should be an object');
 	    const calendar = GetSlot(this, CALENDAR);
 	    const fields = ISODateToFields(calendar, GetSlot(this, ISO_DATE), 'year-month');
-	    const inputFields = PrepareCalendarFields(calendar, item, ['day'], [], []);
+	    const inputFields = PrepareCalendarFields(calendar, item, 'only-day', 'no-non-calendar-fields', 'no-required-fields');
 	    const mergedFields = CalendarMergeFields(calendar, fields, inputFields);
 	    const isoDate = CalendarDateFromFields(calendar, mergedFields, 'constrain');
 	    return CreateTemporalDate(isoDate, calendar);
 	  }
-	  static from(item) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  static from(item, options = undefined) {
 	    return ToTemporalYearMonth(item, options);
 	  }
 	  static compare(one, two) {
@@ -17987,8 +18482,7 @@
 
 	const customResolvedOptions = DateTimeFormat.prototype.resolvedOptions;
 	class ZonedDateTime {
-	  constructor(epochNanoseconds, timeZone) {
-	    let calendar = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 'iso8601';
+	  constructor(epochNanoseconds, timeZone, calendar = 'iso8601') {
 	    // Note: if the argument is not passed, ToBigInt(undefined) will throw. This check exists only
 	    //       to improve the error message.
 	    if (arguments.length < 1) {
@@ -17996,13 +18490,14 @@
 	    }
 	    epochNanoseconds = ToBigInt(epochNanoseconds);
 	    timeZone = RequireString(timeZone);
-	    const _ES$ParseTimeZoneIden = ParseTimeZoneIdentifier(timeZone),
-	      tzName = _ES$ParseTimeZoneIden.tzName,
-	      offsetMinutes = _ES$ParseTimeZoneIden.offsetMinutes;
+	    const {
+	      tzName,
+	      offsetMinutes
+	    } = ParseTimeZoneIdentifier(timeZone);
 	    if (offsetMinutes === undefined) {
 	      // if offsetMinutes is undefined, then tzName must be present
 	      const record = GetAvailableNamedTimeZoneIdentifier(tzName);
-	      if (!record) throw new RangeError$1("unknown time zone ".concat(tzName));
+	      if (!record) throw new RangeError$1(`unknown time zone ${tzName}`);
 	      timeZone = record.identifier;
 	    } else {
 	      timeZone = FormatOffsetTimeZoneIdentifier(offsetMinutes);
@@ -18119,7 +18614,7 @@
 	    const tomorrow = AddDaysToISODate(today, 1);
 	    const todayNs = GetStartOfDay(timeZone, today);
 	    const tomorrowNs = GetStartOfDay(timeZone, tomorrow);
-	    const diff = TimeDuration.fromEpochNsDiff(tomorrowNs, todayNs);
+	    const diff = TimeDuration.fromEpochNsDiff(todayNs, tomorrowNs);
 	    return TotalTimeDuration(diff, 'hour');
 	  }
 	  get daysInWeek() {
@@ -18161,8 +18656,7 @@
 	    if (!IsTemporalZonedDateTime(this)) throw new TypeError$1('invalid receiver');
 	    return GetOffsetNanosecondsFor(GetSlot(this, TIME_ZONE), GetSlot(this, EPOCHNANOSECONDS));
 	  }
-	  with(temporalZonedDateTimeLike) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  with(temporalZonedDateTimeLike, options = undefined) {
 	    if (!IsTemporalZonedDateTime(this)) throw new TypeError$1('invalid receiver');
 	    if (Type$1(temporalZonedDateTimeLike) !== 'Object') {
 	      throw new TypeError$1('invalid zoned-date-time-like');
@@ -18174,10 +18668,12 @@
 	    const offsetNs = GetOffsetNanosecondsFor(timeZone, epochNs);
 	    const isoDateTime = dateTime(this);
 	    let fields = ISODateToFields(calendar, isoDateTime.isoDate);
-	    fields = _objectSpread2(_objectSpread2(_objectSpread2({}, fields), isoDateTime.time), {}, {
+	    fields = {
+	      ...fields,
+	      ...isoDateTime.time,
 	      offset: FormatUTCOffsetNanoseconds(offsetNs)
-	    });
-	    const partialZonedDateTime = PrepareCalendarFields(calendar, temporalZonedDateTimeLike, ['year', 'month', 'monthCode', 'day'], ['hour', 'minute', 'second', 'millisecond', 'microsecond', 'nanosecond', 'offset'], 'partial');
+	    };
+	    const partialZonedDateTime = PrepareCalendarFields(calendar, temporalZonedDateTimeLike, 'date-fields', 'time-fields-with-offset', 'partial');
 	    fields = CalendarMergeFields(calendar, fields, partialZonedDateTime);
 	    const resolvedOptions = GetOptionsObject(options);
 	    const disambiguation = GetTemporalDisambiguationOption(resolvedOptions);
@@ -18188,8 +18684,7 @@
 	    const epochNanoseconds = InterpretISODateTimeOffset(newDateTime.isoDate, newDateTime.time, 'option', newOffsetNs, timeZone, disambiguation, offset, /* matchMinute = */false);
 	    return CreateTemporalZonedDateTime(epochNanoseconds, timeZone, calendar);
 	  }
-	  withPlainTime() {
-	    let temporalTime = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : undefined;
+	  withPlainTime(temporalTime = undefined) {
 	    if (!IsTemporalZonedDateTime(this)) throw new TypeError$1('invalid receiver');
 	    const timeZone = GetSlot(this, TIME_ZONE);
 	    const calendar = GetSlot(this, CALENDAR);
@@ -18199,7 +18694,10 @@
 	      epochNs = GetStartOfDay(timeZone, iso);
 	    } else {
 	      temporalTime = ToTemporalTime(temporalTime);
-	      const dt = CombineISODateAndTimeRecord(iso, GetSlot(temporalTime, TIME));
+	      const dt = {
+	        isoDate: iso,
+	        time: GetSlot(temporalTime, TIME)
+	      };
 	      epochNs = GetEpochNanosecondsFor(timeZone, dt, 'compatible');
 	    }
 	    return CreateTemporalZonedDateTime(epochNs, timeZone, calendar);
@@ -18214,23 +18712,19 @@
 	    calendar = ToTemporalCalendarIdentifier(calendar);
 	    return CreateTemporalZonedDateTime(GetSlot(this, EPOCHNANOSECONDS), GetSlot(this, TIME_ZONE), calendar);
 	  }
-	  add(temporalDurationLike) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  add(temporalDurationLike, options = undefined) {
 	    if (!IsTemporalZonedDateTime(this)) throw new TypeError$1('invalid receiver');
 	    return AddDurationToZonedDateTime('add', this, temporalDurationLike, options);
 	  }
-	  subtract(temporalDurationLike) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  subtract(temporalDurationLike, options = undefined) {
 	    if (!IsTemporalZonedDateTime(this)) throw new TypeError$1('invalid receiver');
 	    return AddDurationToZonedDateTime('subtract', this, temporalDurationLike, options);
 	  }
-	  until(other) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  until(other, options = undefined) {
 	    if (!IsTemporalZonedDateTime(this)) throw new TypeError$1('invalid receiver');
 	    return DifferenceTemporalZonedDateTime('until', this, other, options);
 	  }
-	  since(other) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  since(other, options = undefined) {
 	    if (!IsTemporalZonedDateTime(this)) throw new TypeError$1('invalid receiver');
 	    return DifferenceTemporalZonedDateTime('since', this, other, options);
 	  }
@@ -18285,7 +18779,7 @@
 	      // https://github.com/tc39/proposal-temporal/issues/3312
 	      if (thisNs.geq(endNs)) thisNs = endNs.minus(bigInt.one);
 	      const dayLengthNs = endNs.subtract(startNs);
-	      const dayProgressNs = TimeDuration.fromEpochNsDiff(thisNs, startNs);
+	      const dayProgressNs = TimeDuration.fromEpochNsDiff(startNs, thisNs);
 	      const roundedDayNs = dayProgressNs.round(dayLengthNs, roundingMode);
 	      epochNanoseconds = roundedDayNs.addToEpochNs(startNs);
 	    } else {
@@ -18312,8 +18806,7 @@
 	    if (!TimeZoneEquals(GetSlot(this, TIME_ZONE), GetSlot(other, TIME_ZONE))) return false;
 	    return CalendarEquals(GetSlot(this, CALENDAR), GetSlot(other, CALENDAR));
 	  }
-	  toString() {
-	    let options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : undefined;
+	  toString(options = undefined) {
 	    if (!IsTemporalZonedDateTime(this)) throw new TypeError$1('invalid receiver');
 	    const resolvedOptions = GetOptionsObject(options);
 	    const showCalendar = GetTemporalShowCalendarNameOption(resolvedOptions);
@@ -18324,19 +18817,18 @@
 	    const showTimeZone = GetTemporalShowTimeZoneNameOption(resolvedOptions);
 	    ValidateTemporalUnitValue(smallestUnit, 'time');
 	    if (smallestUnit === 'hour') throw new RangeError$1('smallestUnit must be a time unit other than "hour"');
-	    const _ES$ToSecondsStringPr = ToSecondsStringPrecisionRecord(smallestUnit, digits),
-	      precision = _ES$ToSecondsStringPr.precision,
-	      unit = _ES$ToSecondsStringPr.unit,
-	      increment = _ES$ToSecondsStringPr.increment;
+	    const {
+	      precision,
+	      unit,
+	      increment
+	    } = ToSecondsStringPrecisionRecord(smallestUnit, digits);
 	    return TemporalZonedDateTimeToString(this, precision, showCalendar, showTimeZone, showOffset, {
 	      unit,
 	      increment,
 	      roundingMode
 	    });
 	  }
-	  toLocaleString() {
-	    let locales = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : undefined;
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  toLocaleString(locales = undefined, options = undefined) {
 	    if (!IsTemporalZonedDateTime(this)) throw new TypeError$1('invalid receiver');
 	    const resolvedOptions = GetOptionsObject(options);
 
@@ -18358,7 +18850,7 @@
 	    const localeCalendarIdentifier = Call$1(customResolvedOptions, formatter, []).calendar;
 	    const calendarIdentifier = GetSlot(this, CALENDAR);
 	    if (calendarIdentifier !== 'iso8601' && localeCalendarIdentifier !== 'iso8601' && !CalendarEquals(localeCalendarIdentifier, calendarIdentifier)) {
-	      throw new RangeError$1("cannot format ZonedDateTime with calendar ".concat(calendarIdentifier) + " in locale with calendar ".concat(localeCalendarIdentifier));
+	      throw new RangeError$1(`cannot format ZonedDateTime with calendar ${calendarIdentifier}` + ` in locale with calendar ${localeCalendarIdentifier}`);
 	    }
 	    const Instant = GetIntrinsic('%Temporal.Instant%');
 	    return formatter.format(new Instant(GetSlot(this, EPOCHNANOSECONDS)));
@@ -18416,8 +18908,7 @@
 	    if (!IsTemporalZonedDateTime(this)) throw new TypeError$1('invalid receiver');
 	    return CreateTemporalDateTime(dateTime(this), GetSlot(this, CALENDAR));
 	  }
-	  static from(item) {
-	    let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : undefined;
+	  static from(item, options = undefined) {
 	    return ToTemporalZonedDateTime(item, options);
 	  }
 	  static compare(one, two) {
